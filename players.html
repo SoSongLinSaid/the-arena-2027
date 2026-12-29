@@ -32,7 +32,7 @@
     @media(max-width:900px){.roster-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.roster-hero{padding-left:8%;padding-right:8%}}
     @media(max-width:640px){.roster-hero{padding:65px 22px 35px}.roster-grid{grid-template-columns:1fr 1fr;gap:8px}.player-card{padding:15px;min-height:135px}.player-name{font-size:21px}.roster-section{padding:45px 22px}}
   </style>
-  <script src="app.js" defer></script>
+  <script src="arena-data.js" defer></script><script src="app.js" defer></script>
   <script src="players.js" defer></script>
 </head>
 <body>
@@ -43,7 +43,7 @@
     <a class="nav-link " href="results.html">RANKINGS</a>
     <a class="nav-link active" href="players.html">COMPETITORS</a>
   </nav>
-  <a class="header-status" href="index.html"><span class="status-dot"></span> SEASON STATUS <b>PRE-SEASON</b></a>
+  <a class="header-status" href="index.html"><span class="status-dot"></span> SEASON STATUS <b>LOADING</b></a>
 </header>
   <main>
     <section class="roster-hero">
@@ -52,7 +52,7 @@
       <p>Official competitor profiles will be published by the organiser. Each competitor is linked to results through a permanent Player ID.</p>
     </section>
     <section class="section roster-section">
-      <div class="demo-banner" id="demo-notice">DEVELOPMENT PREVIEW — FICTIONAL SAMPLE PLAYERS. NOT AN OFFICIAL COMPANY ROSTER.</div>
+      <div class="demo-banner" id="demo-notice" role="status">LOADING LIVE COMPETITOR DATA…</div>
       <div class="roster-toolbar"><span>COMPETITOR ROSTER</span><span id="player-count">LOADING</span></div>
       <div class="roster-grid" id="roster-grid" aria-live="polite"></div>
     </section>

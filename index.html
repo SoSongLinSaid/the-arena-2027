@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <script src="app.js" defer></script>
+  <script src="arena-data.js" defer></script><script src="app.js" defer></script>
 </head>
 <body>
   <div class="ambient ambient-one" aria-hidden="true"></div>
@@ -22,7 +22,7 @@
     </a>
     <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Toggle navigation"><span></span><span></span></button>
     <nav id="main-nav" class="main-nav" aria-label="Main navigation"><a class="nav-link" href="results.html">RANKINGS</a><a class="nav-link" href="players.html">COMPETITORS</a></nav>
-    <a class="header-status" href="#match"><span class="status-dot"></span> SEASON STATUS <b>PRE-SEASON</b></a>
+    <a class="header-status" href="#match"><span class="status-dot"></span> SEASON STATUS <b>LOADING</b></a>
   </header>
 
   <aside class="section-rail" aria-label="Homepage sections">
@@ -56,6 +56,7 @@
         <div><p class="eyebrow"><span class="eyebrow-line"></span> THE NEXT BATTLE</p><h2>MATCH <em>CENTER</em></h2></div>
         <span class="section-index">01 — 04</span>
       </div>
+      <p class="data-notice" id="home-data-status" role="status">Loading live competition data…</p>
       <div class="match-feature">
         <div class="match-art">
           <div class="match-art-lines" aria-hidden="true"></div>
@@ -68,8 +69,8 @@
           <h3>THE FIRST<br>CHALLENGE.</h3>
           <p>The opening match details will appear here once the competition schedule is confirmed. Get ready to make your mark.</p>
           <div class="match-divider"></div>
-          <div class="match-detail-grid"><div><span class="micro-label">MATCH DATE</span><strong>TO BE ANNOUNCED</strong></div><div><span class="micro-label">FORMAT</span><strong>TO BE ANNOUNCED</strong></div></div>
-          <a class="button button-outline is-disabled" href="#match" aria-disabled="true">MATCH RULES <span>↗</span></a>
+          <div class="match-detail-grid"><div><span class="micro-label">MATCH DATE</span><strong id="match-date">TO BE ANNOUNCED</strong></div><div><span class="micro-label">FORMAT</span><strong id="match-format">TO BE ANNOUNCED</strong></div></div>
+          <details id="match-rules" class="match-rules" hidden><summary class="button button-outline">MATCH RULES <span>+</span></summary><ol id="match-rules-list"></ol></details><a id="match-tutorial" class="button button-outline" target="_blank" rel="noopener noreferrer" hidden>WATCH TUTORIAL <span>↗</span></a>
         </div>
       </div>
       <div class="match-footnote"><span class="red-square"></span> OFFICIAL MATCH INFORMATION WILL BE PUBLISHED BY THE ORGANISERS.</div>
@@ -100,8 +101,8 @@
 
     <section class="section stats-section" id="prize">
       <div class="prize-panel">
-        <div class="prize-copy"><p class="eyebrow"><span class="eyebrow-line"></span> THE STAKES</p><h2>PLAY FOR<br><em>MORE.</em></h2><p>The annual prize pool is set. The final allocation will be announced by the organisers.</p><span class="prize-note">ANNUAL TOTAL · ALLOCATION PENDING</span></div>
-        <div class="prize-value"><span class="currency">RM</span><strong>1,000</strong><span class="prize-caption">2027 TOTAL PRIZE POOL</span><div class="prize-seal">THE<br>ARENA<br><b>27</b></div></div>
+        <div class="prize-copy"><p class="eyebrow"><span class="eyebrow-line"></span> THE STAKES</p><h2>PLAY FOR<br><em>MORE.</em></h2><p>The annual prize pool and allocation will be announced by the organiser.</p><span class="prize-note">ANNUAL TOTAL · ALLOCATION PENDING</span></div>
+        <div class="prize-value"><span class="currency">RM</span><strong>—</strong><span class="prize-caption">2027 TOTAL PRIZE POOL</span><div class="prize-seal">THE<br>ARENA<br><b>27</b></div></div>
       </div>
       <div class="season-stats"><div><span class="micro-label">SEASONS</span><strong>04</strong><small>QUARTERLY</small></div><div><span class="micro-label">MATCHES</span><strong>52</strong><small>APPROX. ANNUAL PLAN</small></div><div><span class="micro-label">CHAMPIONS</span><strong>04</strong><small>SEASON TITLES</small></div><div><span class="micro-label">ONE GOAL</span><strong>#01</strong><small>CLAIM THE TOP</small></div></div>
     </section>
@@ -111,12 +112,12 @@
         <div><p class="eyebrow"><span class="eyebrow-line"></span> EARN YOUR PLACE</p><h2>THE <em>RANKINGS</em></h2></div>
         <span class="section-index">03 — 04</span>
       </div>
-      <div class="leaderboard-empty">
+      <div class="leaderboard-empty" id="home-rankings-empty">
         <div class="empty-symbol" aria-hidden="true">01<span>—</span>00</div>
         <div><h3>THE BOARD IS<br><em>WAITING.</em></h3><p>Official rankings will appear after the first results are verified and published.</p></div>
         <span class="pill pill-muted">RESULTS NOT RELEASED</span>
       </div>
-      <div class="leaderboard-footer"><span>FAIR PLAY. VERIFIED RESULTS. OFFICIAL RANKINGS.</span><span>THE ARENA 2027 <b>·</b> ALL RIGHTS RESERVED</span></div>
+      <div id="home-rankings-live" class="home-ranking-list" hidden></div><div class="leaderboard-footer"><span>FAIR PLAY. VERIFIED RESULTS. OFFICIAL RANKINGS.</span><span>THE ARENA 2027 <b>·</b> ALL RIGHTS RESERVED</span></div>
     </section>
   </main>
   <footer class="site-footer"><a class="brand" href="#top"><span class="brand-mark">A<span>/</span></span><span class="brand-copy"><strong>THE ARENA</strong><small>SEASON 2027</small></span></a><p>NO MERCY. ONLY RANK.</p><a href="#top" class="back-top">BACK TO TOP ↑</a></footer>

@@ -21,7 +21,7 @@ An internal department gaming championship platform concept for 2027.
 ## Data and administration
 The first data backend is Google Sheets + Google Apps Script. There is one organiser/admin. The spreadsheet remains private; the Apps Script web app exposes a read-only JSON response containing published public-safe data.
 
-The live spreadsheet and deployed endpoint have not yet been connected. Until then, the website continues to use its local fictional demo dataset.
+The frontend now uses the deployed read-only Apps Script endpoint on each page load. The local JSON is an empty data-contract template, not a production fallback. See the [Organiser guide](docs/ORGANISER-GUIDE.md) for daily roster, match, results, awards and scoring maintenance.
 
 ## Security note
 Do not commit employee-sensitive information, credentials, API keys, or private Google Sheets access tokens. A public read-only endpoint must contain only information approved for public display. Confirm company access and hosting requirements before launch.

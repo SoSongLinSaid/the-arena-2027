@@ -60,7 +60,7 @@ Check that:
 
 ## 5. Connect the website
 
-The website currently uses `data/competition.json` as a demo fallback. The next integration step is to add the deployed `/exec` URL to the website's data configuration and update its data loader to use the live endpoint through the JSONP callback, falling back to local demo data only during development.
+The website uses the deployed `/exec` URL in `arena-data.js` via the JSONP callback. It validates live data and never falls back to fictional results. The local JSON file is a data-contract template only. Use the [Organiser guide](ORGANISER-GUIDE.md) for everyday maintenance; no redeployment is needed after ordinary Sheet changes.
 
 Do not commit private credentials. The public read-only endpoint URL is not a credential, but it should still be treated as the address of the public dataset.
 

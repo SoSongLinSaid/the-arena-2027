@@ -41,176 +41,18 @@
       "status": "planned"
     }
   ],
-  "players": [
-    {
-      "id": "P001",
-      "displayName": "ACE TAN",
-      "department": "OPERATIONS",
-      "avatarUrl": null,
-      "active": true,
-      "recordType": "sample"
-    },
-    {
-      "id": "P002",
-      "displayName": "NOVA LIM",
-      "department": "FINANCE",
-      "avatarUrl": null,
-      "active": true,
-      "recordType": "sample"
-    },
-    {
-      "id": "P003",
-      "displayName": "KAI WONG",
-      "department": "ENGINEERING",
-      "avatarUrl": null,
-      "active": true,
-      "recordType": "sample"
-    },
-    {
-      "id": "P004",
-      "displayName": "JAYDEN LEE",
-      "department": "OPERATIONS",
-      "avatarUrl": null,
-      "active": true,
-      "recordType": "sample"
-    },
-    {
-      "id": "P005",
-      "displayName": "RYAN CHAN",
-      "department": "MARKETING",
-      "avatarUrl": null,
-      "active": true,
-      "recordType": "sample"
-    },
-    {
-      "id": "P006",
-      "displayName": "ETHAN GOH",
-      "department": "FINANCE",
-      "avatarUrl": null,
-      "active": true,
-      "recordType": "sample"
-    },
-    {
-      "id": "P007",
-      "displayName": "DANIEL ONG",
-      "department": "ENGINEERING",
-      "avatarUrl": null,
-      "active": true,
-      "recordType": "sample"
-    },
-    {
-      "id": "P008",
-      "displayName": "MARCUS YAP",
-      "department": "MARKETING",
-      "avatarUrl": null,
-      "active": true,
-      "recordType": "sample"
-    }
-  ],
-  "matches": [
-    {
-      "id": "M001",
-      "seasonId": "S01",
-      "week": 1,
-      "title": "THE OPENING TRIAL",
-      "description": "Fictional sample match used to test result publishing and leaderboard calculations.",
-      "rules": [
-        "Sample rule A",
-        "Sample rule B"
-      ],
-      "tutorialUrl": null,
-      "scheduledAt": null,
-      "status": "published",
-      "recordType": "sample"
-    }
-  ],
-  "results": [
-    {
-      "matchId": "M001",
-      "playerId": "P001",
-      "placement": 1,
-      "points": 10,
-      "status": "published",
-      "recordType": "sample"
-    },
-    {
-      "matchId": "M001",
-      "playerId": "P002",
-      "placement": 2,
-      "points": 8,
-      "status": "published",
-      "recordType": "sample"
-    },
-    {
-      "matchId": "M001",
-      "playerId": "P003",
-      "placement": 3,
-      "points": 6,
-      "status": "published",
-      "recordType": "sample"
-    },
-    {
-      "matchId": "M001",
-      "playerId": "P004",
-      "placement": 4,
-      "points": 5,
-      "status": "published",
-      "recordType": "sample"
-    },
-    {
-      "matchId": "M001",
-      "playerId": "P005",
-      "placement": 5,
-      "points": 4,
-      "status": "published",
-      "recordType": "sample"
-    },
-    {
-      "matchId": "M001",
-      "playerId": "P006",
-      "placement": 6,
-      "points": 3,
-      "status": "published",
-      "recordType": "sample"
-    },
-    {
-      "matchId": "M001",
-      "playerId": "P007",
-      "placement": 7,
-      "points": 2,
-      "status": "published",
-      "recordType": "sample"
-    },
-    {
-      "matchId": "M001",
-      "playerId": "P008",
-      "placement": 8,
-      "points": 1,
-      "status": "published",
-      "recordType": "sample"
-    }
-  ],
+  "players": [],
+  "matches": [],
+  "results": [],
   "awards": [],
   "scoring": {
-    "status": "demo-only",
-    "pointsByPlacement": {
-      "1": 10,
-      "2": 8,
-      "3": 6,
-      "4": 5,
-      "5": 4,
-      "6": 3,
-      "7": 2,
-      "8": 1
-    },
-    "tieBreakers": [
-      "Higher number of first-place finishes (demo rule only)"
-    ]
+    "status": "pending",
+    "pointsByPlacement": {},
+    "tieBreakers": []
   },
   "publication": {
     "lastUpdated": null,
     "status": "pre-season"
   },
-  "datasetMode": "demo",
-  "demoDataNotice": "All competitor names, match details, placements, and points are fictional sample data for development. Replace before official publication. Demo scoring is not the approved competition scoring policy."
+  "datasetMode": "template"
 }
