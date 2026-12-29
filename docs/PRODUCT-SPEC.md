@@ -5,13 +5,15 @@ A browsable internal competition website for weekly department challenges, quart
 
 ## Confirmed direction
 - Project name: THE ARENA 2027.
-- Tagline direction: NO MERCY. ONLY RANK.
+- Tagline: NO MERCY. ONLY RANK.
 - Four seasons per year, approximately 13 weekly matches per season.
 - Public browsing without employee login or self-service registration.
 - The organiser pre-creates and maintains the competitor roster.
-- Competition nicknames are assigned by the organiser initially and may be amended by the organiser later.
-- Match results, historical scores, and leaderboards are fully public; no result masking or top-three-only restriction.
-- Only the organiser/admin needs authenticated access to create or edit players, matches, and results.
+- Competition nicknames are assigned and maintained by the organiser.
+- Match results, historical scores, and leaderboards are public.
+- Exactly one administrator: the organiser. No additional admin roles or multi-admin workflow.
+- The organiser edits competition data through a private Google Spreadsheet.
+- Google Apps Script provides a read-only JSON endpoint for the public website.
 - Weekly match pages include descriptions, rules, and optional tutorial videos.
 - Results feed individual scores and leaderboards.
 - Quarterly and annual standings are required.
@@ -35,7 +37,11 @@ Quarterly match history, season leaderboard, champion, and awards.
 Published quarterly champions and annual award recipients.
 
 ## Data and publishing
-Google Sheets is the proposed initial content and results source. The frontend must consume only safe read-only data. Never place service-account credentials, private API keys, or write tokens in client-side code.
+- Google Sheets is the organiser's private data editor.
+- Apps Script returns a public-safe JSON dataset using a read-only endpoint.
+- Only published matches, published results, published awards, and active competitors should be exposed.
+- Never place spreadsheet credentials, OAuth tokens, or edit tokens in client-side code.
+- See [Google Sheets Setup](GOOGLE-SHEETS-SETUP.md) and [Admin Architecture](ADMIN-ARCHITECTURE.md).
 
 ## Decisions still required
 - Final scoring system and tie-breaker rules.
@@ -44,14 +50,7 @@ Google Sheets is the proposed initial content and results source. The frontend m
 - Whether the RM1,000 is one annual pool shared across quarters or includes a separate annual final.
 - Final player roster, department labels, and approved public nicknames.
 - Match scheduling and publication workflow.
-- Multi-admin support is required. Proposed roles: Owner, Admin, and future Editor; access is invitation-only. See [Admin Architecture](ADMIN-ARCHITECTURE.md).
-- Whether the website is genuinely restricted to company users. GitHub Pages on a public repository is publicly accessible; private-repository Pages availability and access controls depend on the GitHub plan and organisation settings.
-
-## Administration direction
-- Multiple administrators must be supported by the backend architecture.
-- Public self-registration remains disabled; the Owner invites administrators.
-- Role-based permissions and database-enforced authorization are required before enabling real admin writes.
-- The proposed backend is Supabase Auth + PostgreSQL + RLS; integration is not yet active.
+- Whether the website is genuinely restricted to company users. A public JSON endpoint and public static website can be accessed by anyone who has the URL; confirm company policy before adding employee information.
 
 ## MVP acceptance criteria
 - Home page clearly identifies the active season and current match.
