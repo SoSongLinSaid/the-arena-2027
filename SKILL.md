@@ -3,7 +3,7 @@
 **Tagline:** NO MERCY. ONLY RANK.
 
 ## Purpose
-Design and build a browser-based internal department competition platform. Employees can browse weekly challenges, read rules, watch tutorials, follow match results, and track quarterly and annual standings. The experience should feel like a cinematic underground gaming arena, not a conventional corporate dashboard.
+Design and build a browser-based internal department competition platform. Employees can browse weekly challenges, read rules, watch tutorials, follow match results, and track quarterly and annual standings. The experience should feel like a cinematic esports tournament, not a conventional corporate dashboard.
 
 ## Product principles
 - Public browsing requires no employee account or login.
@@ -21,25 +21,45 @@ Design and build a browser-based internal department competition platform. Emplo
 - The currently stated total annual prize pool is RM1,000.
 - Number and value of prizes, scoring rules, tie-breakers, and consolation awards require owner confirmation.
 
-## Visual identity
-Direction: Dark Cinematic Gaming Interface with a restrained underground tournament atmosphere.
+## Visual identity — approved direction
+**Dark Cinematic Esports Tournament.** This is the approved design direction. It must remain consistent across all pages.
+
+### Visual character
+- Cinematic, competitive, tense, and immersive.
+- Deep near-black arena environment with controlled dramatic lighting.
+- Blood-red accents for active competition and key actions.
+- Restrained metallic gold for champions, podiums, and confirmed prize information.
+- Strong, modern display typography paired with highly readable body text.
+- Composition should feel like a real esports event identity, not a generic SaaS dashboard.
+
+### Explicit exclusions
+- No cyberpunk/neon livestream aesthetic.
+- No luxury/premium championship visual direction.
+- No brutalist underground visual direction.
+- Avoid excessive glow, noisy gradients, decorative HUD elements, and generic card grids.
 
 ### Initial colour tokens
 | Token | Value | Use |
 |---|---|---|
-| Background | #08090C | Main page background |
-| Surface | #14161B | Cards and panels |
+| Background / Void | #08090C | Main page background |
+| Surface / Carbon | #14161B | Panels and content surfaces |
 | Primary red | #E32636 | Active states and key calls to action |
-| Metallic gold | #D7B46A | Champion and prize accents |
+| Metallic gold | #D7B46A | Champion and prize accents only |
 | Primary text | #F2F2F2 | Main content |
 | Secondary text | #92949C | Supporting content |
-
-Use red and gold selectively. Preserve contrast and readability. Avoid excessive glow, noisy gradients, and overdecorated esports clichés.
 
 ### Typography
 - Use a bold condensed display face for major headlines.
 - Use a modern sans-serif for body copy and controls.
-- Use monospaced numerals for scores, rankings, and statistics.
+- Use tabular or monospaced numerals for scores, rankings, and statistics.
+- Choose fonts deliberately and verify legibility at mobile sizes.
+
+## Design skills workflow
+- Anthropic Frontend Design: design planning, visual direction, typography, layout, and frontend craft.
+- UI UX Pro Max: design-system research, UI patterns, and UX heuristics.
+- Emil Kowalski Skills: purposeful motion, interaction feedback, and animation quality.
+- Impeccable: design critique, responsive/accessibility audit, and polish.
+Read `docs/DESIGN-SKILLS.md` for upstream links, installation guidance, responsibilities, and the required page workflow. External skills must not override this project brief or its approved Dark Cinematic direction.
 
 ## Experience and information architecture
 1. Home / Current Season — season status, current match, prize pool, leaderboard preview, and progress.
@@ -50,9 +70,10 @@ Use red and gold selectively. Preserve contrast and readability. Avoid excessive
 
 ## Core homepage modules
 - Cinematic hero with season identity and current week.
-- Current weekly match card with a clear route to rules and tutorial.
+- Current weekly match as the primary focal point.
+- Clear route to rules and tutorial.
 - Vertical or horizontal season timeline showing weekly matches.
-- Current season prize pool.
+- Current season prize pool, using confirmed figures only.
 - Top competitors and link to the full leaderboard.
 - Season progress indicator.
 
@@ -63,7 +84,6 @@ Initial prototype may use Google Sheets as a managed source. Suggested logical t
 - Matches: match ID, season ID, week number, title, description, rules, tutorial URL, scheduled date, status.
 - Results: match ID, player ID, placement, points, result status.
 - Awards: season ID, player ID, award type, prize amount, publication status.
-
 Do not expose private sheet credentials in frontend JavaScript. Use a safe read-only published data source or a server-side/API layer. Validate and sanitize all displayed content.
 
 ## Administration and security
@@ -76,12 +96,12 @@ Do not expose private sheet credentials in frontend JavaScript. Use a safe read-
 ## Technology direction
 - Begin with a lightweight responsive frontend.
 - GitHub repository is the source of truth for code and project documentation.
-- GitHub Pages may host static public assets, subject to the organisation's access and privacy requirements.
+- GitHub Pages may host static public assets, subject to organisation access and privacy requirements.
 - Google Sheets may be used for early data management, but credentials must never be placed in browser code.
 - Keep the architecture replaceable so a backend/database can be introduced later.
 
 ## Motion and interaction
-- Use subtle hover states and restrained red edge lighting.
+- Use subtle, purposeful interaction feedback.
 - Animate score changes only when useful and respect reduced-motion preferences.
 - Weekly unlock visuals may communicate publication status, but must not imply real access control.
 - Champion reveal and rivalry comparisons are optional future enhancements.
@@ -95,7 +115,8 @@ Do not expose private sheet credentials in frontend JavaScript. Use a safe read-
 
 ## Working method
 - Before implementation, confirm unresolved competition rules with the project owner.
-- Build the visual system before adding complex features.
+- Plan the visual system before adding complex features.
+- Use the design-skill workflow documented in `docs/DESIGN-SKILLS.md`.
 - Keep components reusable and data-driven.
 - Document decisions and update this skill when the project direction changes.
 - Never invent player names, results, rankings, or prize allocations.
