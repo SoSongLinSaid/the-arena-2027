@@ -44,64 +44,64 @@
   "players": [
     {
       "id": "P001",
-      "displayName": "SAMPLE PLAYER 01",
-      "department": "DEPARTMENT A",
+      "displayName": "ACE TAN",
+      "department": "OPERATIONS",
       "avatarUrl": null,
       "active": true,
       "recordType": "sample"
     },
     {
       "id": "P002",
-      "displayName": "SAMPLE PLAYER 02",
-      "department": "DEPARTMENT B",
+      "displayName": "NOVA LIM",
+      "department": "FINANCE",
       "avatarUrl": null,
       "active": true,
       "recordType": "sample"
     },
     {
       "id": "P003",
-      "displayName": "SAMPLE PLAYER 03",
-      "department": "DEPARTMENT C",
+      "displayName": "KAI WONG",
+      "department": "ENGINEERING",
       "avatarUrl": null,
       "active": true,
       "recordType": "sample"
     },
     {
       "id": "P004",
-      "displayName": "SAMPLE PLAYER 04",
-      "department": "DEPARTMENT A",
+      "displayName": "JAYDEN LEE",
+      "department": "OPERATIONS",
       "avatarUrl": null,
       "active": true,
       "recordType": "sample"
     },
     {
       "id": "P005",
-      "displayName": "SAMPLE PLAYER 05",
-      "department": "DEPARTMENT D",
+      "displayName": "RYAN CHAN",
+      "department": "MARKETING",
       "avatarUrl": null,
       "active": true,
       "recordType": "sample"
     },
     {
       "id": "P006",
-      "displayName": "SAMPLE PLAYER 06",
-      "department": "DEPARTMENT B",
+      "displayName": "ETHAN GOH",
+      "department": "FINANCE",
       "avatarUrl": null,
       "active": true,
       "recordType": "sample"
     },
     {
       "id": "P007",
-      "displayName": "SAMPLE PLAYER 07",
-      "department": "DEPARTMENT C",
+      "displayName": "DANIEL ONG",
+      "department": "ENGINEERING",
       "avatarUrl": null,
       "active": true,
       "recordType": "sample"
     },
     {
       "id": "P008",
-      "displayName": "SAMPLE PLAYER 08",
-      "department": "DEPARTMENT D",
+      "displayName": "MARCUS YAP",
+      "department": "MARKETING",
       "avatarUrl": null,
       "active": true,
       "recordType": "sample"
@@ -212,5 +212,5 @@
     "status": "pre-season"
   },
   "datasetMode": "demo",
-  "demoDataNotice": "All player names, match details, placements, and points in this file are fictional sample data for development. Replace before official publication. Demo scoring is not the approved competition scoring policy."
+  "demoDataNotice": "All competitor names, match details, placements, and points are fictional sample data for development. Replace before official publication. Demo scoring is not the approved competition scoring policy."
 }
