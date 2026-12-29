@@ -24,6 +24,7 @@ document.querySelectorAll(".season-tab").forEach((tab) => {
 const menuToggle = document.querySelector(".menu-toggle");
 const mainNav = document.querySelector("#main-nav");
 
+if (menuToggle && mainNav) {
 menuToggle.addEventListener("click", () => {
   const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
   menuToggle.setAttribute("aria-expanded", String(!isOpen));
@@ -36,6 +37,7 @@ mainNav.querySelectorAll("a").forEach((link) => {
     menuToggle.setAttribute("aria-expanded", "false");
   });
 });
+}
 
 // Load the published competition dataset. The page remains usable if the file is unavailable.
 async function loadCompetitionData() {
