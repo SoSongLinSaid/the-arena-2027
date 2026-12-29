@@ -44,8 +44,14 @@ Google Sheets is the proposed initial content and results source. The frontend m
 - Whether the RM1,000 is one annual pool shared across quarters or includes a separate annual final.
 - Final player roster, department labels, and approved public nicknames.
 - Match scheduling and publication workflow.
-- Whether additional trusted admins are needed beyond the organiser.
+- Multi-admin support is required. Proposed roles: Owner, Admin, and future Editor; access is invitation-only. See [Admin Architecture](ADMIN-ARCHITECTURE.md).
 - Whether the website is genuinely restricted to company users. GitHub Pages on a public repository is publicly accessible; private-repository Pages availability and access controls depend on the GitHub plan and organisation settings.
+
+## Administration direction
+- Multiple administrators must be supported by the backend architecture.
+- Public self-registration remains disabled; the Owner invites administrators.
+- Role-based permissions and database-enforced authorization are required before enabling real admin writes.
+- The proposed backend is Supabase Auth + PostgreSQL + RLS; integration is not yet active.
 
 ## MVP acceptance criteria
 - Home page clearly identifies the active season and current match.
