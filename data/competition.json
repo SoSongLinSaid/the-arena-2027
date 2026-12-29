@@ -1,0 +1,29 @@
+{
+  "competition": {
+    "name": "THE ARENA",
+    "year": 2027,
+    "tagline": "NO MERCY. ONLY RANK.",
+    "currency": "MYR",
+    "annualPrizePool": 1000,
+    "prizeAllocationStatus": "pending"
+  },
+  "seasons": [
+    { "id": "S01", "quarter": 1, "label": "Season 01", "startMonth": 1, "endMonth": 3, "status": "planned" },
+    { "id": "S02", "quarter": 2, "label": "Season 02", "startMonth": 4, "endMonth": 6, "status": "planned" },
+    { "id": "S03", "quarter": 3, "label": "Season 03", "startMonth": 7, "endMonth": 9, "status": "planned" },
+    { "id": "S04", "quarter": 4, "label": "Season 04", "startMonth": 10, "endMonth": 12, "status": "planned" }
+  ],
+  "players": [],
+  "matches": [],
+  "results": [],
+  "awards": [],
+  "scoring": {
+    "status": "pending",
+    "pointsByPlacement": {},
+    "tieBreakers": []
+  },
+  "publication": {
+    "lastUpdated": null,
+    "status": "pre-season"
+  }
+}
