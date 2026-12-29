@@ -26,8 +26,11 @@ async function initResults(){
   }
   if(data.datasetMode!=="demo")byId("demo-banner").hidden=true;
   const filter=byId("season-filter");
+  let selectedWeek=1;
+  let expandedWeek=null;
   const render=()=>{
     const seasonId=filter.value;
+    const season=data.seasons.find(s=>s.id===seasonId);
     const matches=(data.matches||[]).filter(m=>m.seasonId===seasonId&&m.status==="published");
     const matchIds=new Set(matches.map(m=>m.id));
     const players=(data.players||[]).filter(p=>p.active);
@@ -36,23 +39,34 @@ async function initResults(){
       const own=results.filter(r=>r.playerId===player.id);
       return {...player,matches:own.length,points:own.reduce((sum,r)=>sum+Number(r.points||0),0)};
     }).sort((a,b)=>b.points-a.points||a.displayName.localeCompare(b.displayName));
-    byId("season-label").textContent=(data.seasons.find(s=>s.id===seasonId)?.label||seasonId).toUpperCase();
+    byId("season-label").textContent=(season?.label||seasonId).toUpperCase();
     byId("result-count").textContent=String(results.length).padStart(2,"0");
     byId("leader-points").textContent=results.length?String(totals[0]?.points??"—"):"—";
-    const tbody=byId("ranking-body");
-    tbody.innerHTML=results.length?totals.map((p,i)=>`<tr><td class="rank">${String(i+1).padStart(2,"0")}</td><td class="player">${safe(p.displayName)}</td><td class="department">${safe(p.department)}</td><td>${p.matches}</td><td class="points">${p.points}</td></tr>`).join(""):'<tr><td colspan="5">No published results for this season yet.</td></tr>';
+    byId("ranking-body").innerHTML=results.length?totals.map((p,i)=>`<tr><td class="rank">${String(i+1).padStart(2,"0")}</td><td class="player">${safe(p.displayName)}</td><td class="department">${safe(p.department)}</td><td>${p.matches}</td><td class="points">${p.points}</td></tr>`).join(""):'<tr><td colspan="5">No published results for this season yet.</td></tr>';
     const target=byId("match-results-list");
-    if(!matches.length){target.textContent="No published matches for this season yet.";return;}
-    target.innerHTML=matches.map(match=>{
-      const rows=results.filter(r=>r.matchId===match.id).sort((a,b)=>a.placement-b.placement);
-      const resultRows=rows.map(r=>{
-        const player=players.find(p=>p.id===r.playerId);
-        return `<tr><td>${String(r.placement).padStart(2,"0")}</td><td>${safe(player?.displayName||r.playerId)}</td><td>${safe(player?.department||"—")}</td><td>${r.points} PTS</td></tr>`;
-      }).join("");
-      return `<article class="match-result-card"><div class="match-result-heading"><span>WEEK ${String(match.week).padStart(2,"0")} · ${safe(match.id)}</span><h3>${safe(match.title)}</h3><p>${safe(match.description)}</p></div><div class="table-wrap"><table class="ranking-table"><thead><tr><th>PLACE</th><th>COMPETITOR</th><th>DEPARTMENT</th><th>SCORE</th></tr></thead><tbody>${resultRows}</tbody></table></div></article>`;
-    }).join("");
+    const weeks=Array.from({length:13},(_,i)=>i+1);
+    if(!weeks.includes(selectedWeek))selectedWeek=1;
+    const selectedMatch=matches.find(m=>Number(m.week)===selectedWeek);
+    const weekResults=selectedMatch?results.filter(r=>r.matchId===selectedMatch.id).sort((a,b)=>a.placement-b.placement):[];
+    const podium=weekResults.slice(0,3).map(r=>({...r,player:players.find(p=>p.id===r.playerId)}));
+    const monthRange={S01:"JAN — MAR",S02:"APR — JUN",S03:"JUL — SEP",S04:"OCT — DEC"}[seasonId]||"";
+    target.className="season-match-panel";
+    target.innerHTML=`
+      <div class="season-match-top"><span>${safe((season?.label||seasonId).toUpperCase())} / ${monthRange}</span><span>13 WEEKLY MATCHES</span></div>
+      <div class="season-match-track" role="group" aria-label="Select a match week">${weeks.map(week=>{
+        const match=matches.find(m=>Number(m.week)===week);
+        return `<button type="button" class="season-week ${week===selectedWeek?"active":""} ${match?"has-result":""}" data-week="${week}" aria-pressed="${week===selectedWeek}">${String(week).padStart(2,"0")}</button>`;
+      }).join("")}</div>
+      <div class="week-detail">
+        <div class="week-detail-head"><div><div class="micro-label">WEEK ${String(selectedWeek).padStart(2,"0")} / MATCH REPORT</div><h3>${safe(selectedMatch?.title||"MATCH DETAILS PENDING")}</h3><p>${safe(selectedMatch?.description||"This weekly match has not been published. Results will appear here after the organiser verifies and publishes the scores.")}</p></div><span class="week-state">${selectedMatch?"RESULT PUBLISHED":"AWAITING RESULTS"}</span></div>
+        ${selectedMatch&&podium.length?`<div class="podium-grid">${podium.map((r,i)=>`<div class="podium-card ${i===0?"first":""}"><div class="podium-place">0${r.placement}</div><div class="podium-name">${safe(r.player?.displayName||r.playerId)}</div><div class="podium-dept">${safe(r.player?.department||"")}</div><div class="podium-points">${r.points} POINTS</div></div>`).join("")}</div>`: '<div class="week-empty">No verified results are available for this week yet.</div>'}
+        ${selectedMatch&&weekResults.length>3?`<button type="button" class="expand-results" id="expand-week-results" aria-expanded="${expandedWeek===selectedWeek}"><span>${expandedWeek===selectedWeek?"HIDE":"EXPAND"} FULL MATCH RESULTS · ${weekResults.length} COMPETITORS</span><span>${expandedWeek===selectedWeek?"−":"+"}</span></button><div class="full-results" ${expandedWeek===selectedWeek?"":"hidden"}><div class="table-wrap"><table class="ranking-table"><thead><tr><th>PLACE</th><th>COMPETITOR</th><th>DEPARTMENT</th><th>SCORE</th></tr></thead><tbody>${weekResults.map(r=>{const p=players.find(player=>player.id===r.playerId);return `<tr><td class="rank">${String(r.placement).padStart(2,"0")}</td><td class="player">${safe(p?.displayName||r.playerId)}</td><td class="department">${safe(p?.department||"—")}</td><td class="points">${r.points} PTS</td></tr>`;}).join("")}</tbody></table></div></div>`:selectedMatch?'<div class="week-empty">The published match currently has fewer than four result entries.</div>':""}
+      </div>`;
+    target.querySelectorAll("[data-week]").forEach(button=>button.addEventListener("click",()=>{selectedWeek=Number(button.dataset.week);expandedWeek=null;render();}));
+    const expand=byId("expand-week-results");
+    if(expand)expand.addEventListener("click",()=>{expandedWeek=expandedWeek===selectedWeek?null:selectedWeek;render();});
   };
-  filter.addEventListener("change",render);
+  filter.addEventListener("change",()=>{selectedWeek=1;expandedWeek=null;render();});
   render();
 }
 initResults();
