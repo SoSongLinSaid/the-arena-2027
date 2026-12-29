@@ -19,6 +19,11 @@
     .roster-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
     .player-card{border:1px solid var(--line);background:linear-gradient(145deg,#17191e,#101115);padding:20px;min-height:150px;position:relative}
     .player-card:before{content:"";position:absolute;left:0;top:0;width:3px;height:100%;background:var(--red)}
+    .player-avatar{width:100%;aspect-ratio:1.55;display:grid;place-items:center;margin-bottom:17px;background:radial-gradient(circle at 50% 35%,#41444b,#17191e 68%);border:1px solid #343740;color:#f1f1f1;font:900 clamp(35px,4vw,52px)/1 var(--display);letter-spacing:2px;position:relative;overflow:hidden}
+    .player-avatar:after{content:"";position:absolute;inset:auto 0 0;height:35%;background:linear-gradient(transparent,rgba(0,0,0,.55))}
+    .avatar-1,.avatar-5{background:radial-gradient(circle at 50% 35%,#54333a,#191316 70%)}
+    .avatar-2,.avatar-6{background:radial-gradient(circle at 50% 35%,#34444a,#12191d 70%)}
+    .avatar-3,.avatar-7{background:radial-gradient(circle at 50% 35%,#504536,#191711 70%)}
     .player-id{font:9px var(--mono);color:var(--red);letter-spacing:1px}
     .player-name{font:700 25px/.95 var(--display);margin:20px 0 9px;overflow-wrap:anywhere}
     .player-dept{font:9px var(--mono);color:var(--ash);letter-spacing:.8px}
