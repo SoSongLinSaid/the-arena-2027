@@ -15,9 +15,13 @@ An internal department gaming championship platform concept for 2027.
 - [Project Skill](SKILL.md)
 - [Product Requirements](docs/PRODUCT-SPEC.md)
 - [Visual Design System](docs/DESIGN-SYSTEM.md)
+- [Admin and Data Architecture](docs/ADMIN-ARCHITECTURE.md)
+- [Google Sheets Setup](docs/GOOGLE-SHEETS-SETUP.md)
 
-## Status
-Planning and design foundation. Competition scoring, prize allocation, access policy, and administration workflow remain to be confirmed.
+## Data and administration
+The first data backend is Google Sheets + Google Apps Script. There is one organiser/admin. The spreadsheet remains private; the Apps Script web app exposes a read-only JSON response containing published public-safe data.
+
+The live spreadsheet and deployed endpoint have not yet been connected. Until then, the website continues to use its local fictional demo dataset.
 
 ## Security note
-Do not commit employee-sensitive information, credentials, API keys, or private Google Sheets access tokens. Public browsing and internal-only access must be evaluated before deployment.
+Do not commit employee-sensitive information, credentials, API keys, or private Google Sheets access tokens. A public read-only endpoint must contain only information approved for public display. Confirm company access and hosting requirements before launch.
