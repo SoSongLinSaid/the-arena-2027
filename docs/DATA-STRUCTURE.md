@@ -17,7 +17,11 @@ Keep competition facts separate from page layout. The first prototype uses `data
 | publication | Dataset freshness and publication state | lastUpdated, status |
 
 ## Publication and security rules
-- Only approved public display names and department labels may be published.
+- The organiser pre-creates the roster; there is no public self-registration in the MVP.
+- Use a stable internal player ID (for example, `P001`) to link results to a player; do not use names as database keys.
+- Publish the approved competition nickname and department label only. Do not expose employee numbers, private contact details, or internal notes.
+- Public visitors can view all published match results, historical scores, and leaderboards without signing in.
+- Admin write operations must be protected by server-side authentication and authorization; never rely on hiding an admin page or hardcoding a password in frontend JavaScript.
 - Do not include employee numbers, private contact details, credentials, or internal-only notes.
 - Results must be marked verified before appearing in public rankings.
 - Keep scoring rules configurable until the organiser confirms them.
