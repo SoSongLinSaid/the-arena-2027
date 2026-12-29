@@ -8,12 +8,105 @@
     "prizeAllocationStatus": "pending"
   },
   "seasons": [
-    { "id": "S01", "quarter": 1, "label": "Season 01", "startMonth": 1, "endMonth": 3, "status": "planned" },
-    { "id": "S02", "quarter": 2, "label": "Season 02", "startMonth": 4, "endMonth": 6, "status": "planned" },
-    { "id": "S03", "quarter": 3, "label": "Season 03", "startMonth": 7, "endMonth": 9, "status": "planned" },
-    { "id": "S04", "quarter": 4, "label": "Season 04", "startMonth": 10, "endMonth": 12, "status": "planned" }
+    {
+      "id": "S01",
+      "quarter": 1,
+      "label": "Season 01",
+      "startMonth": 1,
+      "endMonth": 3,
+      "status": "planned"
+    },
+    {
+      "id": "S02",
+      "quarter": 2,
+      "label": "Season 02",
+      "startMonth": 4,
+      "endMonth": 6,
+      "status": "planned"
+    },
+    {
+      "id": "S03",
+      "quarter": 3,
+      "label": "Season 03",
+      "startMonth": 7,
+      "endMonth": 9,
+      "status": "planned"
+    },
+    {
+      "id": "S04",
+      "quarter": 4,
+      "label": "Season 04",
+      "startMonth": 10,
+      "endMonth": 12,
+      "status": "planned"
+    }
   ],
-  "players": [],
+  "players": [
+    {
+      "id": "P001",
+      "displayName": "SAMPLE PLAYER 01",
+      "department": "DEPARTMENT A",
+      "avatarUrl": null,
+      "active": true,
+      "recordType": "sample"
+    },
+    {
+      "id": "P002",
+      "displayName": "SAMPLE PLAYER 02",
+      "department": "DEPARTMENT B",
+      "avatarUrl": null,
+      "active": true,
+      "recordType": "sample"
+    },
+    {
+      "id": "P003",
+      "displayName": "SAMPLE PLAYER 03",
+      "department": "DEPARTMENT C",
+      "avatarUrl": null,
+      "active": true,
+      "recordType": "sample"
+    },
+    {
+      "id": "P004",
+      "displayName": "SAMPLE PLAYER 04",
+      "department": "DEPARTMENT A",
+      "avatarUrl": null,
+      "active": true,
+      "recordType": "sample"
+    },
+    {
+      "id": "P005",
+      "displayName": "SAMPLE PLAYER 05",
+      "department": "DEPARTMENT D",
+      "avatarUrl": null,
+      "active": true,
+      "recordType": "sample"
+    },
+    {
+      "id": "P006",
+      "displayName": "SAMPLE PLAYER 06",
+      "department": "DEPARTMENT B",
+      "avatarUrl": null,
+      "active": true,
+      "recordType": "sample"
+    },
+    {
+      "id": "P007",
+      "displayName": "SAMPLE PLAYER 07",
+      "department": "DEPARTMENT C",
+      "avatarUrl": null,
+      "active": true,
+      "recordType": "sample"
+    },
+    {
+      "id": "P008",
+      "displayName": "SAMPLE PLAYER 08",
+      "department": "DEPARTMENT D",
+      "avatarUrl": null,
+      "active": true,
+      "recordType": "sample"
+    }
+  ],
   "matches": [],
   "results": [],
   "awards": [],
@@ -25,5 +118,7 @@
   "publication": {
     "lastUpdated": null,
     "status": "pre-season"
-  }
+  },
+  "datasetMode": "demo",
+  "demoDataNotice": "All player names and records in this file are fictional sample data for development. Replace before official publication."
 }
