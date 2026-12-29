@@ -29,6 +29,19 @@ Keep competition facts separate from page layout. The first prototype uses `data
 - If Google Sheets is used, publish through a read-only endpoint or a server-side integration. Do not expose an editable sheet or privileged credentials.
 - The RM1,000 figure is the stated annual total only. Do not calculate or display quarterly prize allocations until confirmed.
 
+## Player field definitions
+
+| Field | Type | Required | Purpose |
+|---|---|---:|---|
+| id | string | Yes | Stable internal key such as P001; never recycle an ID |
+| displayName | string | Yes | Public competition nickname |
+| department | string | Yes | Public department label; use a consistent spelling |
+| avatarUrl | string or null | No | Optional public image URL; leave null until an approved image exists |
+| active | boolean | Yes | Controls whether the player is active in the competition |
+| recordType | string | Demo data only | Marks fictional development records as sample data |
+
+The current eight-player roster is fictional sample data. Replace it with the organiser-approved list before official publication. A ready-to-fill CSV is available at `data/player-roster-template.csv`.
+
 ## Current state
 The initial JSON file contains the confirmed event metadata and four planned season labels. Players, matches, results, awards, and scoring values are intentionally empty or pending.
 
