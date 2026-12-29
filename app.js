@@ -36,3 +36,37 @@ mainNav.querySelectorAll("a").forEach((link) => {
     menuToggle.setAttribute("aria-expanded", "false");
   });
 });
+
+// Load the published competition dataset. The page remains usable if the file is unavailable.
+async function loadCompetitionData() {
+  try {
+    const response = await fetch("data/competition.json", { cache: "no-store" });
+    if (!response.ok) throw new Error(`Dataset request failed: ${response.status}`);
+    const data = await response.json();
+
+    const prizeValue = document.querySelector(".prize-value strong");
+    const prizeCurrency = document.querySelector(".prize-value .currency");
+    const prizeNote = document.querySelector(".prize-note");
+    if (prizeValue && Number.isFinite(data.competition?.annualPrizePool)) {
+      prizeValue.textContent = Number(data.competition.annualPrizePool).toLocaleString("en-MY");
+    }
+    if (prizeCurrency) prizeCurrency.textContent = data.competition?.currency === "MYR" ? "RM" : (data.competition?.currency || "RM");
+    if (prizeNote && data.competition?.prizeAllocationStatus === "pending") {
+      prizeNote.textContent = "ANNUAL TOTAL · ALLOCATION PENDING";
+    }
+
+    const seasonNames = new Map((data.seasons || []).map((season) => [Number(season.quarter), season]));
+    document.querySelectorAll(".season-tab").forEach((tab) => {
+      const season = seasonNames.get(Number(tab.dataset.season));
+      if (!season) return;
+      tab.setAttribute("aria-label", `${season.label}, quarter ${season.quarter}`);
+    });
+
+    document.documentElement.dataset.dataStatus = "loaded";
+  } catch (error) {
+    console.warn("Competition data could not be loaded; static fallback content remains visible.", error);
+    document.documentElement.dataset.dataStatus = "fallback";
+  }
+}
+
+loadCompetitionData();
