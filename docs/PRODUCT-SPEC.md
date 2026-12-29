@@ -7,7 +7,11 @@ A browsable internal competition website for weekly department challenges, quart
 - Project name: THE ARENA 2027.
 - Tagline direction: NO MERCY. ONLY RANK.
 - Four seasons per year, approximately 13 weekly matches per season.
-- Public browsing without employee login.
+- Public browsing without employee login or self-service registration.
+- The organiser pre-creates and maintains the competitor roster.
+- Competition nicknames are assigned by the organiser initially and may be amended by the organiser later.
+- Match results, historical scores, and leaderboards are fully public; no result masking or top-three-only restriction.
+- Only the organiser/admin needs authenticated access to create or edit players, matches, and results.
 - Weekly match pages include descriptions, rules, and optional tutorial videos.
 - Results feed individual scores and leaderboards.
 - Quarterly and annual standings are required.
@@ -38,9 +42,9 @@ Google Sheets is the proposed initial content and results source. The frontend m
 - Whether all 13 matches count or whether drops/bonus rounds are allowed.
 - Prize distribution across four quarters and annual awards.
 - Whether the RM1,000 is one annual pool shared across quarters or includes a separate annual final.
-- Player identity policy: full names, nicknames, or employee IDs (avoid exposing sensitive identifiers).
+- Final player roster, department labels, and approved public nicknames.
 - Match scheduling and publication workflow.
-- Who can administer content and results.
+- Whether additional trusted admins are needed beyond the organiser.
 - Whether the website is genuinely restricted to company users. GitHub Pages on a public repository is publicly accessible; private-repository Pages availability and access controls depend on the GitHub plan and organisation settings.
 
 ## MVP acceptance criteria
