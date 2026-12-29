@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08090c">
+  <title>Competitors — THE ARENA 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .roster-hero{padding:90px 12.5% 55px;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 80% 10%,rgba(227,38,54,.16),transparent 38%)}
+    .roster-hero h1{font:900 clamp(64px,9vw,110px)/.82 var(--display);margin:0;letter-spacing:-2px}
+    .roster-hero h1 em{font-style:normal;color:var(--red)}
+    .roster-hero p:last-child{color:var(--ash);font-size:12px;line-height:1.8;max-width:520px}
+    .roster-section{padding-top:55px}
+    .roster-toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;color:var(--ash);font:10px var(--mono);letter-spacing:1px}
+    .roster-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+    .player-card{border:1px solid var(--line);background:linear-gradient(145deg,#17191e,#101115);padding:20px;min-height:150px;position:relative}
+    .player-card:before{content:"";position:absolute;left:0;top:0;width:3px;height:100%;background:var(--red)}
+    .player-id{font:9px var(--mono);color:var(--red);letter-spacing:1px}
+    .player-name{font:700 25px/.95 var(--display);margin:20px 0 9px;overflow-wrap:anywhere}
+    .player-dept{font:9px var(--mono);color:var(--ash);letter-spacing:.8px}
+    .demo-banner{border:1px solid rgba(215,180,106,.3);padding:13px 16px;color:var(--gold);font:9px/1.7 var(--mono);letter-spacing:.6px;margin-bottom:22px}
+    .roster-empty{padding:35px;border:1px solid var(--line);color:var(--ash);font-size:12px}
+    @media(max-width:900px){.roster-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.roster-hero{padding-left:8%;padding-right:8%}}
+    @media(max-width:640px){.roster-hero{padding:65px 22px 35px}.roster-grid{grid-template-columns:1fr 1fr;gap:8px}.player-card{padding:15px;min-height:135px}.player-name{font-size:21px}.roster-section{padding:45px 22px}}
+  </style>
+  <script src="players.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark">A<span>/</span></span><span class="brand-copy"><strong>THE ARENA</strong><small>SEASON 2027</small></span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a class="nav-link" href="index.html#season">THE SEASON</a>
+      <a class="nav-link" href="index.html#match">MATCH CENTER</a>
+      <a class="nav-link" href="index.html#leaderboard">RANKINGS</a>
+      <a class="nav-link active" href="players.html">COMPETITORS</a>
+    </nav>
+    <a class="header-status" href="index.html"><span class="status-dot"></span> SEASON STATUS <b>PRE-SEASON</b></a>
+  </header>
+  <main>
+    <section class="roster-hero">
+      <p class="eyebrow"><span class="eyebrow-line"></span> THE PEOPLE IN THE ARENA</p>
+      <h1>MEET THE <em>COMPETITORS.</em></h1>
+      <p>Official competitor profiles will be published by the organiser. Each competitor is linked to results through a permanent Player ID.</p>
+    </section>
+    <section class="section roster-section">
+      <div class="demo-banner" id="demo-notice">DEVELOPMENT PREVIEW — FICTIONAL SAMPLE PLAYERS. NOT AN OFFICIAL COMPANY ROSTER.</div>
+      <div class="roster-toolbar"><span>COMPETITOR ROSTER</span><span id="player-count">LOADING</span></div>
+      <div class="roster-grid" id="roster-grid" aria-live="polite"></div>
+    </section>
+  </main>
+  <footer class="site-footer"><a class="brand" href="index.html"><span class="brand-mark">A<span>/</span></span><span class="brand-copy"><strong>THE ARENA</strong><small>SEASON 2027</small></span></a><p>NO MERCY. ONLY RANK.</p><a href="#top" class="back-top">COMPETITORS</a></footer>
+</body>
+</html>
