@@ -46,7 +46,7 @@ The script is bound to the spreadsheet and reads its tabs. It exposes only a GET
 5. Deploy and complete Google's authorization flow.
 6. Copy the Web app URL ending in `/exec`.
 
-The public endpoint is read-only, but anyone who can access it can read the published response. Only put public-approved information in the published dataset.
+The public endpoint is read-only, but anyone who can access it can read the published response. The script supports JSONP using a simple callback name in the `prefix` query parameter so a browser can load the response without relying on cross-origin fetch. JSONP executes returned JavaScript, so use it only for non-sensitive, public-approved data. Only put public-approved information in the published dataset.
 
 ## 4. Test the endpoint
 
@@ -60,7 +60,7 @@ Check that:
 
 ## 5. Connect the website
 
-The website currently uses `data/competition.json` as a demo fallback. The next integration step is to add the deployed `/exec` URL to the website's data configuration and update its data loader to use the live endpoint first, falling back to local demo data only during development.
+The website currently uses `data/competition.json` as a demo fallback. The next integration step is to add the deployed `/exec` URL to the website's data configuration and update its data loader to use the live endpoint through the JSONP callback, falling back to local demo data only during development.
 
 Do not commit private credentials. The public read-only endpoint URL is not a credential, but it should still be treated as the address of the public dataset.
 
