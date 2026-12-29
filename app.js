@@ -72,3 +72,22 @@ async function loadCompetitionData() {
 }
 
 loadCompetitionData();
+
+const sectionRailLinks = [...document.querySelectorAll(".section-rail-link")];
+if (sectionRailLinks.length) {
+  const sections = sectionRailLinks.map(link => document.getElementById(link.dataset.section)).filter(Boolean);
+  const setActiveSection = (id) => {
+    sectionRailLinks.forEach(link => {
+      const active = link.dataset.section === id;
+      link.classList.toggle("active", active);
+      if (active) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  };
+  const observer = new IntersectionObserver(entries => {
+    const visible = entries.filter(entry => entry.isIntersecting).sort((a,b) => b.intersectionRatio - a.intersectionRatio)[0];
+    if (visible) setActiveSection(visible.target.id);
+  }, { rootMargin: "-25% 0px -55% 0px", threshold: [0, .15, .35, .6] });
+  sections.forEach(section => observer.observe(section));
+  sectionRailLinks.forEach(link => link.addEventListener("click", () => setActiveSection(link.dataset.section)));
+}
