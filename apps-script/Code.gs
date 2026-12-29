@@ -45,7 +45,7 @@ function doGet(e) {
     var payload = JSON.stringify(data);
     var callback = e && e.parameter ? String(e.parameter.prefix || "") : "";
     if (callback) {
-      if (!/^[A-Za-z_$][0-9A-Za-z_$]*(\\.[A-Za-z_$][0-9A-Za-z_$]*)*$/.test(callback)) {
+      if (!/^[A-Za-z_$][0-9A-Za-z_$]*$/.test(callback)) {
         return jsonOutput_({ error: "INVALID_CALLBACK" });
       }
       return ContentService.createTextOutput(callback + "(" + payload + ");")
