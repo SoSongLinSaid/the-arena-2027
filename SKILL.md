@@ -22,7 +22,7 @@ Design and build a browser-based internal department competition platform. Emplo
 - Number and value of prizes, scoring rules, tie-breakers, and consolation awards require owner confirmation.
 
 ## Visual identity — approved direction
-**Dark Cinematic Esports Tournament.** This is the approved design direction. It must remain consistent across all pages.
+**Dark Cinematic Esports Tournament.** This is the approved design direction. Keep the shared site shell dark. Game-specific artwork, match cards and guides can adopt each game's own colours and visual style.
 
 ### Visual character
 - Cinematic, competitive, tense, and immersive.

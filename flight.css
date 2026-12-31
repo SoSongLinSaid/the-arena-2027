@@ -1,0 +1,77 @@
+/* Only the opening match gets this palette. The existing week switch toggles opening-art. */
+.opening-art,.opening-art + .match-info,.flight {
+  --ink:#382b30; --cream:#fff6cf; --sky:#50d6f4; --grass:#9de443; --sun:#ffce38;
+  --pixel:"Jersey 10",var(--display); color:var(--ink);
+}
+.match-art.opening-art {background:var(--sky) url("assets/flight-day.webp") 60% 50%/cover no-repeat}
+.opening-art:after,.opening-art .match-art-caption {display:none}
+.opening-art .match-number {background:var(--cream);color:var(--ink);padding:7px 10px;border:3px solid;box-shadow:3px 3px var(--ink);text-align:center;top:14px;left:14px}
+.opening-art .match-number b {font:38px/.85 var(--pixel);color:inherit}
+.opening-art + .match-info,.flight .event-column,.flight .event-facts {
+  background:var(--cream);color:var(--ink);border:4px solid var(--ink);box-shadow:inset 0 5px #fffce8,inset 0 -6px #edcb85;
+  --ash:#57433a;--chalk:var(--ink);--line:#cfb875;--red:#386b1f;
+}
+.opening-art + .match-info h3,.flight h1 {
+  font:normal clamp(56px,5.5vw,88px)/.85 var(--pixel);letter-spacing:0;text-transform:uppercase;
+  color:var(--sun);-webkit-text-stroke:4px var(--ink);paint-order:stroke fill;text-shadow:0 4px var(--ink);
+}
+.opening-art + .match-info p,.flight .event-content p,.flight .event-rule-list span,.flight #published-event-rules-list {color:#49392e;font-size:15px;line-height:1.55}
+.opening-art + .match-info .pill {background:var(--grass);border:2px solid;color:inherit}
+.opening-art + .match-info .match-state i {background:#39751f;border-radius:0}
+.opening-art + .match-info .match-detail-grid strong {font-size:12px;overflow-wrap:anywhere}
+.opening-art + .match-info .match-divider {border-top:2px dashed #b49662;background:none}
+.opening-art + .match-info .button,.flight .event-hero .button {
+  font:normal 24px/1 var(--pixel);letter-spacing:.5px;background:var(--grass);color:var(--ink);border:3px solid;box-shadow:inset 0 4px #ffffff85,inset 0 -5px #0002,3px 4px var(--ink);padding:10px 15px;
+}
+.opening-art + .match-info .button-primary {background:var(--sun)}
+.opening-art + .match-info .button span {color:inherit}
+.opening-art + .match-info .button:hover,.flight .event-hero .button:hover {transform:translateY(-2px);filter:brightness(1.08)}
+.flight a:focus-visible,.opening-art + .match-info a:focus-visible {outline:3px solid #05559c;outline-offset:5px}
+.flight .event-hero {
+  position:relative;isolation:isolate;min-height:clamp(480px,43vw,720px);padding:44px 10%;
+  background:var(--sky);border-bottom:6px solid #508326;
+}
+.flight .event-hero:before {content:"";position:absolute;inset:0 0 0 30%;z-index:-1;background:url("assets/flight-day.webp") 60% center/cover no-repeat;mask-image:linear-gradient(90deg,transparent,#000 22%)}
+.flight .event-hero-copy {width:37%;--chalk:var(--ink)}
+.flight .event-hero-copy .back-top,.flight .eyebrow,.flight .event-hero-copy>p:not(.eyebrow) {color:var(--ink);font-weight:700}
+.flight .event-hero-copy .back-top {font-size:12px}
+.flight .eyebrow {font:normal 20px/1 var(--pixel);letter-spacing:1px}
+.flight .eyebrow-line {background:currentColor}
+.flight h1 {font-size:clamp(94px,10vw,164px);line-height:.72;-webkit-text-stroke-width:7px;text-shadow:0 7px var(--ink)}
+.flight h1 em {color:white}
+.flight .event-tagline {font:normal 24px/1 var(--pixel)!important}
+.flight .event-facts {margin:0 9%;position:relative;box-shadow:0 5px #382b30}
+.flight .event-facts strong,.flight .event-steps li:before {font:normal 36px/.95 var(--pixel)}
+.flight .event-facts small,.flight .micro-label {font-size:12px}
+.flight .event-content {padding:34px 9% 60px;background:#b3e96c;gap:24px;align-items:start}
+.flight .event-column {padding:clamp(18px,2.5vw,38px);overflow-wrap:anywhere}
+.flight .event-content h2 {font:normal clamp(44px,4vw,68px)/.9 var(--pixel)}
+.flight .event-content .text-link {color:#245c27;font-size:12px;text-decoration:underline}
+.flight .event-note {color:#573914!important;border-color:#bd7912;font-size:14px!important}
+.flight .event-results-intro {color:white}
+.flight {background:#b3e96c}
+.flight .event-results-intro {background:var(--void);margin:0;padding:40px 9%}
+.flight .event-results-intro .eyebrow {color:white}
+@media(max-width:900px){
+ .flight .event-hero {padding:35px 5%}
+ .flight .event-hero-copy {width:42%}
+ .flight .event-facts {margin:0 4%}
+ .flight .event-content {padding-inline:4%}
+ .opening-art + .match-info {padding:25px 20px}
+}
+@media(max-width:740px){
+ .flight .event-hero {display:block;padding:0;min-height:0}
+ .flight .event-hero:before {display:block;position:static;aspect-ratio:1.8;mask-image:none;background-position:center 48%}
+ .flight .event-hero-copy {width:100%;max-width:none;padding:22px 6% 30px}
+ .flight .event-hero-copy .back-top {margin-bottom:16px}
+ .flight .event-hero-copy .eyebrow {margin-bottom:16px;font-size:17px}
+ .flight h1 {font-size:clamp(49px,12vw,82px);line-height:.95;-webkit-text-stroke-width:4px;text-shadow:0 4px var(--ink);margin:10px 0 16px}
+ .flight h1 br {display:none}
+ .flight h1 em {margin-left:.18em}
+ .flight .event-facts {grid-template-columns:1fr 1fr}
+ .flight .event-facts>div {padding:16px 12px}
+ .flight .event-content {grid-template-columns:1fr}
+ .flight .event-facts strong {font-size:30px}
+ .opening-art + .match-info h3 {font-size:50px}
+ .opening-art + .match-info .button {font-size:21px}
+}

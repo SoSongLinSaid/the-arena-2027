@@ -45,3 +45,6 @@ Dark Cinematic / Underground Championship. The site should feel tense, premium, 
 
 ## Initial design references
 Explore current patterns such as dark editorial interfaces, refined neo-brutalism, selective glass surfaces, bento composition, and restrained kinetic typography. Use these as inspiration, not as rigid templates.
+
+## Game themes
+Keep navigation, rankings and season branding dark. Match artwork and descriptions follow the featured game. Flappy Bird uses cyan skies, green obstacles, a yellow bird and cream panels. Scope its theme to the opening card and the guide in `flight.css`.
