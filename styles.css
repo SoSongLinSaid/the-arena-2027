@@ -12,3 +12,76 @@
 
 /* Live data states and controls; retain the existing cinematic palette. */
 [hidden]{display:none!important}.data-notice{color:var(--gold);font:10px/1.5 var(--mono);margin:0 0 14px}.week-point{background:none;border:0;padding:0;cursor:pointer}.week-point:focus-visible,.season-week:focus-visible,.season-tab:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}.week-point.published:not(.current) i,.published-dot{background:var(--red);border-color:var(--red)}.week-point.completed:not(.current) i{background:var(--gold);border-color:var(--gold)}.match-rules{width:100%;margin:0 0 10px}.match-rules summary{cursor:pointer;width:fit-content;list-style:none}.match-rules ol{padding-left:20px;color:var(--chalk);font-size:12px;line-height:1.8;overflow-wrap:anywhere}.match-rules li{margin:8px 0}.match-info h3{overflow-wrap:anywhere}.home-ranking-list{border-top:1px solid var(--line)}.home-ranking-row{display:grid;grid-template-columns:50px 1fr auto;gap:15px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}.home-ranking-row>span{font:700 26px var(--display);color:var(--red)}.home-ranking-row>strong{overflow-wrap:anywhere}.home-ranking-row>b{font:600 13px var(--mono);color:var(--gold)}.home-ranking-list>.text-link{display:inline-block;margin-top:20px}.player-avatar>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.player-avatar>span{position:relative}.roster-empty{grid-column:1/-1}.match-info>p{overflow-wrap:anywhere}@media(max-width:640px){.home-ranking-row{grid-template-columns:32px 1fr auto;gap:9px}.home-ranking-row>b{font-size:10px}.timeline-bottom{gap:10px}}
+
+/* Opening challenge — original arena promotional artwork, no game sprites. */
+.opening-art{background:linear-gradient(90deg,rgba(8,9,12,.68),rgba(8,9,12,.04) 66%),url("assets/flappy-bird-banner.webp") 64% center/cover no-repeat}
+.opening-art:before,.opening-art .match-art-lines,.opening-art .match-art-cross{display:none}
+.opening-art .match-number{font-size:10px;top:24px;left:24px;color:#d6d3d2}
+.opening-art .match-number b{font-size:48px;letter-spacing:-1px}
+.opening-art .match-art-caption{color:#e9dfd8;left:24px;bottom:20px;text-shadow:0 2px 8px #000}
+.opening-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.opening-actions .button{gap:14px}
+.event-hero{min-height:510px;display:flex;align-items:center;padding:65px 12.5%;background:linear-gradient(90deg,#08090c 0%,rgba(8,9,12,.9) 21%,rgba(8,9,12,.38) 49%,transparent 85%),linear-gradient(0deg,#08090c,transparent 28%),url("assets/flappy-bird-banner.webp") 66% center/cover no-repeat;border-bottom:1px solid var(--line)}
+.event-hero-copy{max-width:520px;position:relative}
+.event-hero-copy .back-top{display:inline-block;margin-bottom:30px;color:var(--chalk)}
+.event-hero h1,.hall-hero h1{font:900 clamp(76px,12vw,150px)/.81 var(--display);letter-spacing:-2px;margin:18px 0 25px}
+.event-hero h1 em,.hall-hero h1 em,.event-content h2 em,.event-results-intro h2 em{color:var(--red);font-style:normal}
+.event-tagline{font:700 20px var(--display)!important;color:var(--chalk)!important;letter-spacing:.7px}
+.event-hero-copy>p:not(.eyebrow){font-size:14px;line-height:1.65;color:#d1cfd1;max-width:340px;margin:12px 0 22px}
+.event-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0 12.5%;border:1px solid var(--line);border-top:2px solid var(--red);background:#111317}
+.event-facts>div{display:grid;gap:9px;padding:24px;align-content:start;min-width:0;border-right:1px solid var(--line)}
+.event-facts>div:last-child{border:0}
+.event-facts strong{font:800 clamp(25px,3.5vw,39px)/1 var(--display);overflow-wrap:anywhere}
+.event-facts small{color:var(--ash);font-size:11px;line-height:1.4}
+.event-content{display:grid;grid-template-columns:1fr 1fr;gap:36px;padding-top:72px;padding-bottom:52px}
+.event-column{min-width:0}
+.event-content h2,.event-results-intro h2{font:800 clamp(42px,5vw,62px)/.95 var(--display);margin:12px 0 22px}
+.event-content p,.event-results-intro p{color:#b9b9c0;font-size:14px;line-height:1.65}
+.event-steps{list-style:none;margin:26px 0;padding:0;counter-reset:steps}
+.event-steps li{counter-increment:steps;display:flex;align-items:flex-start;gap:16px;border-top:1px solid var(--line);padding:20px 0}
+.event-steps li:before{content:counter(steps,decimal-leading-zero);font:800 34px/.9 var(--display);color:var(--red)}
+.event-steps strong,.event-rule-list strong{display:block;font:700 22px/1.1 var(--display);color:var(--chalk);margin-bottom:6px}
+.event-steps p{margin:0}
+.event-rule-panel{border:1px solid var(--line);padding:31px;background:linear-gradient(145deg,#19191e,#101115)}
+.event-rule-list{padding:0;list-style:none;margin:10px 0 20px}
+.event-rule-list li{padding:15px 0;border-top:1px solid var(--line)}
+.event-rule-list span,#published-event-rules-list{font-size:13px;line-height:1.6;color:#b9b9c0}
+.event-note{border-left:2px solid var(--gold);padding-left:12px;color:var(--gold)!important;font-size:12px!important}
+#published-event-rules h3{font:700 20px var(--display);margin:12px 0}
+#published-event-rules-list{padding-left:19px}
+.event-results-intro{margin:0 12.5% 65px;padding:28px 0;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:25px}
+.event-results-intro h2{margin-bottom:10px}
+.event-results-intro p{max-width:480px;margin:0}
+.hall-hero{padding:82px 12.5% 48px;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 76% 0,rgba(227,38,54,.17),transparent 47%)}
+.hall-hero h1{font-size:clamp(68px,10vw,126px)}
+.hall-hero>p:last-child{color:#b9b9c0;max-width:550px;font-size:14px;line-height:1.65}
+.hall-section{padding-top:45px;max-width:1200px;margin:auto}
+.hall-empty{padding:35px;border:1px solid var(--line);background:linear-gradient(145deg,#17191e,#0e1014)}
+.hall-empty h2{font:800 clamp(30px,5vw,50px)/1 var(--display);margin:0 0 12px}
+.hall-empty p{color:var(--ash);font-size:14px;line-height:1.6;margin:0 0 20px}
+.hall-timeline,.hall-places{list-style:none;padding:0;margin:0}
+.hall-timeline{position:relative;padding-left:40px}
+.hall-timeline:before{content:"";position:absolute;top:10px;bottom:0;left:10px;border-left:1px solid #52464a}
+.hall-entry{position:relative;margin:0 0 46px}
+.hall-entry-marker{position:absolute;top:30px;left:-35px;width:11px;height:11px;background:var(--red);border:2px solid var(--void);box-shadow:0 0 0 1px var(--red);border-radius:50%}
+.hall-event-header{min-height:132px;background:linear-gradient(120deg,#1c1c22,#101115);border:1px solid var(--line);border-left:3px solid var(--red);padding:23px 27px;display:flex;justify-content:space-between;align-items:flex-end;gap:15px}
+.hall-event-header.hall-opening{background:linear-gradient(90deg,#121013 0%,rgba(8,9,12,.8) 40%,rgba(8,9,12,.2)),url("assets/flappy-bird-banner.webp") 63% center/cover}
+.hall-event-header h2{font:800 clamp(34px,5vw,55px)/.95 var(--display);margin:10px 0;overflow-wrap:anywhere}
+.hall-event-date{font:10px var(--mono);color:#c0bfc3;margin:0}
+.hall-event-header .eyebrow{margin:0}
+.hall-places{border:1px solid var(--line);border-top:0;background:#111317}
+.hall-place{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:18px;padding:18px 24px;align-items:center;border-bottom:1px solid var(--line)}
+.hall-place:last-child{border:0}
+.hall-champion{background:linear-gradient(90deg,rgba(215,180,106,.13),transparent);border-left:2px solid var(--gold)}
+.hall-rank{font:800 29px/1 var(--display);color:#a5a6af;font-variant-numeric:tabular-nums}
+.hall-champion .hall-rank{color:var(--gold)}
+.hall-person{display:flex;align-items:center;gap:12px;min-width:0}
+.hall-person img{width:42px;height:42px;object-fit:cover;border:1px solid var(--line)}
+.hall-person strong{font:700 22px/1.05 var(--display);display:block;overflow-wrap:anywhere}
+.hall-person span,.hall-rounds{display:block;color:var(--ash);font:10px/1.5 var(--mono);overflow-wrap:anywhere}
+.hall-score{text-align:right;display:grid;gap:5px;justify-items:end}
+.hall-score>strong{font:800 24px/1 var(--display);color:var(--chalk)}
+.hall-score small,.hall-game-score{font:10px var(--mono);color:var(--gold)}
+.hall-return{display:inline-block;margin-top:15px}
+@media(max-width:900px){.event-hero,.hall-hero{padding-left:8%;padding-right:8%}.event-facts,.event-results-intro{margin-left:8%;margin-right:8%}.event-facts>div{padding:18px}.event-content{gap:24px}.main-nav{gap:15px}}
+@media(max-width:640px){.opening-art{min-height:235px;background-position:66% center}.opening-art .match-number{left:18px;top:18px}.opening-art .match-art-caption{left:18px}.opening-actions .button{flex:1 1 auto}.event-hero{min-height:490px;padding:36px 22px;background-position:70% center;background-image:linear-gradient(90deg,rgba(8,9,12,.93),rgba(8,9,12,.59) 58%,rgba(8,9,12,.18)),linear-gradient(0deg,#08090c,transparent 30%),url("assets/flappy-bird-banner.webp")}.event-hero h1{font-size:clamp(80px,20vw,112px)}.event-facts{margin:0 22px;grid-template-columns:1fr 1fr}.event-facts>div{padding:18px 14px;border-bottom:1px solid var(--line)}.event-facts>div:nth-child(2){border-right:0}.event-facts>div:nth-child(3),.event-facts>div:nth-child(4){border-bottom:0}.event-content{grid-template-columns:1fr;padding-top:48px;padding-bottom:40px}.event-rule-panel{padding:23px}.event-results-intro{margin:0 22px 45px;display:block}.event-results-intro .opening-actions{margin-top:22px}.hall-hero{padding:52px 22px 36px}.hall-section{padding:32px 18px 50px}.hall-timeline{padding-left:23px}.hall-timeline:before{left:4px}.hall-entry-marker{left:-23px;width:9px;height:9px}.hall-event-header{padding:19px 15px;align-items:flex-start;flex-direction:column;min-height:112px}.hall-place{grid-template-columns:30px minmax(0,1fr) auto;gap:9px;padding:14px 12px}.hall-rank{font-size:24px}.hall-person strong{font-size:19px}.hall-person img{width:29px;height:29px}.hall-score>strong{font-size:20px}.hall-score small,.hall-game-score,.hall-rounds{font-size:8px}.hall-person span{font-size:8px}.hall-empty{padding:24px}}

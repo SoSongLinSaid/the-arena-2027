@@ -66,7 +66,7 @@ Read `docs/DESIGN-SKILLS.md` for upstream links, installation guidance, responsi
 2. Weekly Match Detail — title, description, rules, tutorial video, schedule, and published results.
 3. Leaderboard — player totals, rank, score changes, and season filter.
 4. Season Overview — match timeline and quarterly standings.
-5. Hall of Fame — confirmed past champions and awards.
+5. Hall of Fame — chronological vertical timeline of published match records; show at most five official finishers per match.
 
 ## Core homepage modules
 - Cinematic hero with season identity and current week.
@@ -104,7 +104,7 @@ Do not expose private sheet credentials in frontend JavaScript. Use a safe read-
 - Use subtle, purposeful interaction feedback.
 - Animate score changes only when useful and respect reduced-motion preferences.
 - Weekly unlock visuals may communicate publication status, but must not imply real access control.
-- Champion reveal and rivalry comparisons are optional future enhancements.
+- No countdown, live battle board, or achievement system for the first challenge.
 
 ## Accessibility and quality
 - Maintain readable contrast and keyboard-accessible controls.

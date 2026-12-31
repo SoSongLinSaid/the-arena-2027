@@ -34,7 +34,14 @@ Rank, player display name, season points, match participation, and annual total.
 Quarterly match history, season leaderboard, champion, and awards.
 
 ### Hall of Fame
-Published quarterly champions and annual award recipients.
+A vertical timeline ordered by season and match week, showing at most the top five officially published finishers per match. The ranking page continues showing season and annual standings.
+
+## Opening challenge — S01, Week 01
+- Flappy Bird, using the designated external game at https://flappybird.io/.
+- One week of individual practice followed by an in-person competition on a date to be announced. Three official rounds.
+- The match scoring method, tie-breakers, venue, equipment and Arena Points allocation remain unconfirmed. Points allocation is to be planned based on participant count.
+- No countdown, live battle board or achievement system.
+- Original campaign banner is promotional artwork, not game assets; the game is linked, not cloned or embedded.
 
 ## Data and publishing
 - Google Sheets is the organiser's private data editor.

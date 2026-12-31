@@ -18,6 +18,14 @@ All public records must be approved for public viewing. The published URL is not
 | awards | Publish chosen award recipients | Unique award ID, season ID (`S01`–`S04` or `ANNUAL`), published player ID, title, public description, `status` = `published`. |
 | scoring | Record approved scoring system | `status` = `pending` until approved. Points and tie-breakers are JSON text; example structure: `{"1":10,"2":8}` and `["Rule"]`. These examples are not the official scoring policy. |
 
+## First match: Flappy Bird
+
+The website already displays the owner-confirmed opening announcement (S01, week 1) even if the live API is temporarily unavailable. To publish the competition date and connect official results, create or update the **matches** row with ID `S01-E01`, seasonId `S01`, week `1`, title `Flappy Bird`, status `published`, recordType `official`. Use the existing correct match ID if a Flappy Bird row is already published. Leave scheduledAt blank until confirmed. Use that same match ID in results. Practice is at https://flappybird.io/.
+
+There will be three official in-person rounds. The final score method, tie-breakers and placement points are pending. Optional public columns `round1`, `round2`, `round3`, and `gameScore` can be added to the **results** tab for non-negative integer game scores. The existing `points` column is Arena Points and remains separate. Only populate gameScore when the organiser confirms the aggregation method. Do not publish results until placements and points are final.
+
+The Hall of Fame automatically displays up to five official finishers per published match, in season/week order, with no sample data. It uses the same published results as Rankings. No new Sheet tab or Apps Script redeployment is needed for these optional headers.
+
 ## Every week
 
 1. In `matches`, find this season's week, fill game information as draft, set `recordType` to `official`, then change status to `published` when ready. The game is now visible on Home; scores are still pending.

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08090c">
+  <meta name="description" content="THE ARENA 2027 opening challenge: Flappy Bird. One week of practice, three in-person competition rounds.">
+  <title>Flappy Bird — THE ARENA 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="arena-data.js" defer></script><script src="app.js" defer></script><script src="event.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="The Arena 2027 home"><span class="brand-mark" aria-hidden="true">A<span>/</span></span><span class="brand-copy"><strong>THE ARENA</strong><small>SEASON 2027</small></span></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Toggle navigation"><span></span><span></span></button>
+    <nav id="main-nav" class="main-nav" aria-label="Main navigation"><a class="nav-link" href="results.html">RANKINGS</a><a class="nav-link" href="players.html">COMPETITORS</a><a class="nav-link" href="hall-of-fame.html">HALL OF FAME</a></nav>
+    <a class="header-status" href="index.html#match"><span class="status-dot"></span> SEASON STATUS <b>LOADING</b></a>
+  </header>
+  <main id="top">
+    <section class="event-hero">
+      <div class="event-hero-copy">
+        <a class="back-top" href="index.html#match">← MATCH CENTER</a>
+        <p class="eyebrow"><span class="eyebrow-line"></span> SEASON 01 · OPENING CHALLENGE</p>
+        <h1>FLAPPY<br><em>BIRD.</em></h1>
+        <p class="event-tagline">ONE TAP. ONE MISTAKE. GAME OVER.</p>
+        <p>Find your rhythm. Fly through the gaps. Take on your colleagues in the first battle of 2027.</p>
+        <a class="button button-primary" href="https://flappybird.io/" target="_blank" rel="noopener noreferrer">PRACTICE NOW <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+    <div class="event-facts" aria-label="Competition format">
+      <div><span class="micro-label">PRACTICE PERIOD</span><strong>7 DAYS</strong><small>Before Battle Day</small></div>
+      <div><span class="micro-label">FORMAT</span><strong>OFFLINE</strong><small>In-person competition</small></div>
+      <div><span class="micro-label">OFFICIAL ROUNDS</span><strong>3</strong><small>Recorded by organiser</small></div>
+      <div><span class="micro-label">BATTLE DATE</span><strong id="event-date">TBA</strong><small id="event-date-note">To be announced</small></div>
+    </div>
+    <section class="section event-content">
+      <div class="event-column">
+        <p class="eyebrow"><span class="eyebrow-line"></span> GAME GUIDE</p>
+        <h2>HOW TO <em>PLAY.</em></h2>
+        <p>Keep the bird flying by tapping or clicking to flap. Guide it through the gaps between obstacles without hitting them. Each gap you successfully pass increases your game score.</p>
+        <ol class="event-steps">
+          <li><div><strong>Open the game</strong><p>Use the designated browser version at flappybird.io. No game installation is required.</p></div></li>
+          <li><div><strong>Find your rhythm</strong><p>Flap to rise, then let the bird descend. Focus on the next gap rather than the score.</p></div></li>
+          <li><div><strong>Practice consistently</strong><p>Train for one week. Practice runs do not count toward official results or Arena Points.</p></div></li>
+        </ol>
+        <a class="text-link" href="https://flappybird.io/" target="_blank" rel="noopener noreferrer">OPEN THE DESIGNATED GAME ↗</a>
+      </div>
+      <div class="event-column event-rule-panel">
+        <p class="eyebrow"><span class="eyebrow-line"></span> BATTLE DAY</p>
+        <h2>THE <em>RULES.</em></h2>
+        <ul class="event-rule-list">
+          <li><strong>Practice week</strong><span>Train individually before the scheduled competition date.</span></li>
+          <li><strong>In-person competition</strong><span>Competitors attend the designated venue on Battle Day.</span></li>
+          <li><strong>Three official rounds</strong><span>The organiser records each official round. Practice scores are excluded.</span></li>
+          <li><strong>Scoring and standings</strong><span>Final match scoring, tie-breaks and Arena Points allocation will be confirmed based on the number of competitors.</span></li>
+        </ul>
+        <div id="published-event-rules" hidden><h3>ADDITIONAL OFFICIAL RULES</h3><ul id="published-event-rules-list"></ul></div>
+        <p class="event-note">Exact date, venue, equipment and final scoring policy will be announced by the organiser.</p>
+      </div>
+    </section>
+    <section class="section event-results-intro">
+      <div><p class="eyebrow"><span class="eyebrow-line"></span> AFTER THE BATTLE</p><h2>MAKE <em>HISTORY.</em></h2><p>Verified results count toward the standings. The top five finishers will be recorded in the Hall of Fame.</p></div>
+      <div class="opening-actions"><a class="button button-primary" href="hall-of-fame.html">HALL OF FAME <span aria-hidden="true">→</span></a><a class="button button-outline" href="results.html">RANKINGS <span aria-hidden="true">→</span></a></div>
+    </section>
+  </main>
+  <footer class="site-footer"><a class="brand" href="index.html"><span class="brand-mark">A<span>/</span></span><span class="brand-copy"><strong>THE ARENA</strong><small>SEASON 2027</small></span></a><p>NO MERCY. ONLY RANK.</p><a href="#top" class="back-top">BACK TO TOP ↑</a></footer>
+</body>
+</html>

@@ -42,6 +42,10 @@ Keep competition facts separate from page layout. The first prototype uses `data
 
 The current eight-player roster is fictional sample data. Replace it with the organiser-approved list before official publication. A ready-to-fill CSV is available at `data/player-roster-template.csv`.
 
+## Opening challenge and Hall of Fame
+
+The owner-confirmed opening announcement is defined in `arena-data.js` separately from the live results feed. The display-only announcement never validates results. The published Sheet remains authoritative for dates, official placements, and Arena Points. Use match ID `S01-E01` for the Flappy Bird opening challenge unless a correct row already exists. Optional public result fields `round1`, `round2`, `round3` and `gameScore` are non-negative integers; they do not change Arena Points or the existing ranking calculation. The Hall of Fame groups by published match and shows no more than five official finishers ordered by placement, with matches ordered by season and week.
+
 ## Current state
 The initial JSON file contains the confirmed event metadata and four planned season labels. Players, matches, results, awards, and scoring values are intentionally empty or pending.
 

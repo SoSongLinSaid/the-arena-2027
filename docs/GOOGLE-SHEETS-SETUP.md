@@ -20,7 +20,7 @@ Create these tabs with the exact names and header rows:
 | seasons | id, quarter, label, startMonth, endMonth, status |
 | players | id, displayName, department, avatarUrl, active, recordType |
 | matches | id, seasonId, week, title, description, rules, tutorialUrl, scheduledAt, status, recordType |
-| results | matchId, playerId, placement, points, status, recordType |
+| results | matchId, playerId, placement, points, status, recordType (optional public columns: round1, round2, round3, gameScore) |
 | awards | id, seasonId, playerId, title, description, status |
 | scoring | status, pointsByPlacement, tieBreakers |
 
