@@ -23,5 +23,8 @@ The first data backend is Google Sheets + Google Apps Script. There is one organ
 
 The frontend now uses the deployed read-only Apps Script endpoint on each page load. The local JSON is an empty data-contract template, not a production fallback. See the [Organiser guide](docs/ORGANISER-GUIDE.md) for daily roster, match, results, awards and scoring maintenance.
 
+## Automatic page visibility
+The public navigation is data-driven. Competitors appears only when an active official player exists, Rankings when a valid published result exists (including zero points), and Hall of Fame when a published top-five record exists. The homepage ranking preview appears only for a season with ranked competitors. Empty pages are hidden by default, and direct links to confirmed-empty pages return to Home. An API failure does not trigger a redirect; the existing data-unavailable message remains available. New official data automatically enables the relevant pages on the next page load.
+
 ## Security note
 Do not commit employee-sensitive information, credentials, API keys, or private Google Sheets access tokens. A public read-only endpoint must contain only information approved for public display. Confirm company access and hosting requirements before launch.

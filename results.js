@@ -11,7 +11,8 @@ async function initResults(){
   }
   byId('demo-banner').hidden=true;
   filter.innerHTML=data.seasons.map(s=>`<option value="${safe(s.id)}">${safe(s.label.toUpperCase())} · Q${s.quarter}</option>`).join('')+'<option value="ANNUAL">ANNUAL OVERALL</option>';
-  filter.value=ArenaData.currentSeason(data)?.id||'ANNUAL';
+  const current=ArenaData.currentSeason(data);
+  filter.value=current&&ArenaData.standings(data,current.id).length?current.id:'ANNUAL';
   let selectedWeek=1,expandedWeek=null;
   const render=()=>{
     const seasonId=filter.value,annual=seasonId==='ANNUAL';

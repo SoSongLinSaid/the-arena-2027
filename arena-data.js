@@ -6,7 +6,7 @@
   const safe = value => text(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const official = row => text(row.recordType).toLowerCase() === 'official';
   const published = row => text(row.status).toLowerCase() === 'published';
-  const number = value => value === '' || value == null || typeof value === 'boolean' ? NaN : Number(value);
+  const number = value => value == null || typeof value === 'boolean' || (typeof value === 'string' && value.trim() === '') ? NaN : Number(value);
   const unique = (rows, key) => { const seen=new Set(); return rows.filter(row=>{const k=key(row); if(seen.has(k)) return false; seen.add(k); return true;}); };
   const url = value => {try {const u=new URL(value);return u.protocol==='https:'?u.href:'';} catch {return '';}};
   const weekLabel = n => String(n).padStart(2,'0');
@@ -55,6 +55,14 @@
       return {match,top,quarter:quarters.get(match.seasonId)};
     }).filter(entry=>entry.top.length).sort((a,b)=>a.quarter-b.quarter||a.match.week-b.match.week);
   }
+  // Availability is derived only from validated, published live data, never announcements.
+  function pageAvailability(data){
+    return {
+      competitors:data.players.length>0,
+      rankings:data.results.length>0,
+      hallOfFame:hallOfFame(data).length>0
+    };
+  }
   function matchDate(value){
     const date=value?new Date(value):null;
     if(!date||isNaN(date))return 'TO BE ANNOUNCED';
@@ -87,5 +95,5 @@
     });
     return pending;
   }
-  window.ArenaData={load,normalize,standings,currentSeason,safe,weekLabel,url,openingMatch,isOpening,announcedMatches,hallOfFame,matchDate};
+  window.ArenaData={load,normalize,standings,currentSeason,safe,weekLabel,url,openingMatch,isOpening,announcedMatches,hallOfFame,matchDate,pageAvailability};
 })();

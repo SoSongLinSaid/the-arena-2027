@@ -4,11 +4,34 @@ if(menuToggle&&mainNav){menuToggle.addEventListener('click',()=>{const open=menu
 const sectionRailLinks=[...document.querySelectorAll('.section-rail-link')];
 if(sectionRailLinks.length){const sections=sectionRailLinks.map(link=>document.getElementById(link.dataset.section)).filter(Boolean);const setActiveSection=id=>sectionRailLinks.forEach(link=>{const active=link.dataset.section===id;link.classList.toggle('active',active);if(active)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');});const observer=new IntersectionObserver(entries=>{const visible=entries.filter(entry=>entry.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];if(visible)setActiveSection(visible.target.id);},{rootMargin:'-25% 0px -55% 0px',threshold:[0,.15,.35,.6]});sections.forEach(section=>observer.observe(section));sectionRailLinks.forEach(link=>link.addEventListener('click',()=>setActiveSection(link.dataset.section)));}
 const q=selector=>document.querySelector(selector);
+function updatePageVisibility(data){
+  const available=ArenaData.pageAvailability(data);
+  document.querySelectorAll('[data-requires-page]').forEach(element=>{
+    element.hidden=!available[element.dataset.requiresPage];
+  });
+  const hasNavigation=!!mainNav?.querySelector('a:not([hidden])');
+  if(mainNav)mainNav.hidden=!hasNavigation;
+  if(menuToggle){
+    menuToggle.hidden=!hasNavigation;
+    if(!hasNavigation){
+      menuToggle.setAttribute('aria-expanded','false');
+      mainNav?.classList.remove('open');
+    }
+  }
+  const currentPage=document.body.dataset.arenaPage;
+  // Redirect old/direct links only after a successful live response confirms no data.
+  if(currentPage&&available[currentPage]===false){
+    window.location.replace('index.html');
+    return false;
+  }
+  return true;
+}
 async function initArena(){
   const home=!!q('#timeline-track');
   try{
     const data=await ArenaData.load();
     document.documentElement.dataset.dataStatus='loaded';
+    if(!updatePageVisibility(data))return;
     const current=ArenaData.currentSeason(data);
     const displayMatches=ArenaData.announcedMatches(data);
     const hasMatches=displayMatches.some(m=>m.seasonId===current?.id);
@@ -54,13 +77,14 @@ async function initArena(){
       q('#match-rules-list').innerHTML=match?.rules.length?match.rules.map(rule=>`<li>${s(rule)}</li>`).join(''):'<li>Rules will be announced by the organiser.</li>';
       const video=q('#match-tutorial');video.hidden=!match?.tutorialUrl||opening;if(match?.tutorialUrl)video.href=match.tutorialUrl;else video.removeAttribute('href');q('#match-rules').open=false;
       const totals=ArenaData.standings(data,season?.id);
-      q('#home-rankings-empty').hidden=!!totals.length;q('#home-rankings-live').hidden=!totals.length;
+      document.querySelectorAll('[data-home-rankings]').forEach(element=>element.hidden=!totals.length);
+      q('#home-rankings-empty').hidden=true;q('#home-rankings-live').hidden=!totals.length;
       q('#home-rankings-live').innerHTML=totals.slice(0,3).map(p=>`<div class="home-ranking-row"><span>${pad(p.rank)}</span><strong>${s(p.displayName)}</strong><b>${p.points} PTS</b></div>`).join('')+'<a class="text-link" href="results.html">VIEW FULL RANKINGS →</a>';
     }
     document.querySelectorAll('.season-tab').forEach(tab=>tab.addEventListener('click',()=>{selected=Number(tab.dataset.season);week=chooseWeek(data.seasons.find(x=>x.quarter===selected));render();}));render();
   }catch(error){
     document.documentElement.dataset.dataStatus='error';const status=q('.header-status b');if(status)status.textContent='DATA UNAVAILABLE';
-    if(home){q('#home-data-status').hidden=false;q('#home-data-status').textContent='LIVE DATA UNAVAILABLE — THE CONFIRMED OPENING CHALLENGE IS SHOWN BELOW.';q('#home-rankings-empty h3').textContent='RANKINGS UNAVAILABLE.';q('#home-rankings-empty p').textContent='Unable to load live rankings. Please refresh the page.';q('#home-rankings-empty .pill').textContent='CONNECTION UNAVAILABLE';document.querySelectorAll('.season-tab').forEach(tab=>tab.disabled=true);}
+    if(home){q('#home-data-status').hidden=false;q('#home-data-status').textContent='LIVE DATA UNAVAILABLE — THE CONFIRMED OPENING CHALLENGE IS SHOWN BELOW.';document.querySelectorAll('.season-tab').forEach(tab=>tab.disabled=true);}
   }
 }
 initArena();

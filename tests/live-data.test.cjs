@@ -25,3 +25,52 @@ assert.equal(api.hallOfFame(openingData)[1].top[0].gameScore,null);
 assert.equal(api.standings(openingData,'ANNUAL').length,7);
 assert.equal(api.matchDate('2027-01-15').includes('15'),true);
 console.log('PASS: opening announcement, match date, optional round scores, chronological top-five archive, and full standings preserved');
+
+ 
+// Data-driven public navigation: blank/unpublished/sample data never unlocks a page.
+const visible=d=>JSON.parse(JSON.stringify(api.pageAvailability(d)));
+const none={competitors:false,rankings:false,hallOfFame:false};
+const rosterOnly={competitors:true,rankings:false,hallOfFame:false};
+const allVisible={competitors:true,rankings:true,hallOfFame:true};
+assert.deepEqual(visible(api.normalize({...fixture,players:[],matches:[],results:[]})),none);
+assert.deepEqual(visible(api.normalize({...fixture,players:[fixture.players[2]],results:[]})),none);
+assert.deepEqual(visible(api.normalize({...fixture,results:[]})),rosterOnly);
+assert.deepEqual(visible(api.normalize({...fixture,results:fixture.results.map(r=>({...r,status:'draft'}))})),rosterOnly);
+assert.deepEqual(visible(api.normalize({...fixture,results:[{...fixture.results[0],points:''},{...fixture.results[1],points:'   '}]})),rosterOnly);
+assert.deepEqual(visible(api.normalize({...fixture,results:[{...fixture.results[0],placement:6,points:0}]})),{competitors:true,rankings:true,hallOfFame:false});
+assert.deepEqual(visible(api.normalize({...fixture,results:[{...fixture.results[0],points:0}]})),allVisible);
+assert.deepEqual(visible(data),allVisible);
+
+// All pages must start with their data-dependent links and header menu hidden.
+for(const file of ['index.html','players.html','results.html','hall-of-fame.html','flappy-bird.html']){
+  const html=fs.readFileSync(file,'utf8');
+  for(const [href,key] of [['results.html','rankings'],['players.html','competitors'],['hall-of-fame.html','hallOfFame']]){
+    const links=[...html.matchAll(new RegExp('<a\\b[^>]*href="'+href+'"[^>]*>','g'))].map(m=>m[0]);
+    assert.ok(links.length,file+' missing '+href);
+    for(const link of links){assert.ok(link.includes('data-requires-page="'+key+'"'),file+' missing condition');assert.match(link,/\bhidden\b/);}
+  }
+  assert.match(html,/<nav hidden id="main-nav"/);
+  assert.match(html,/<button hidden class="menu-toggle"/);
+}
+assert.match(fs.readFileSync('index.html','utf8'),/id="leaderboard" data-home-rankings hidden/);
+console.log('PASS: automatic visibility for zero scores, draft/sample data, and initially hidden navigation');
+
+
+// Exercise the shared UI logic with a minimal DOM, including mobile menu and direct links.
+const visibilityLinks=['rankings','competitors','hallOfFame','rankings'].map(key=>({dataset:{requiresPage:key},hidden:true,addEventListener(){}}));
+const nav={hidden:true,querySelectorAll:()=>visibilityLinks.slice(0,3),querySelector:()=>visibilityLinks.slice(0,3).find(link=>!link.hidden),classList:{remove(){}}};
+const toggle={hidden:true,addEventListener(){},setAttribute(name,value){this[name]=value;}};
+const body={dataset:{}};const redirects=[];
+const uiContext={ArenaData:{pageAvailability:api.pageAvailability,load:()=>new Promise(()=>{})},window:{location:{replace:path=>redirects.push(path)}},document:{body,querySelector:selector=>selector==='.menu-toggle'?toggle:selector==='#main-nav'?nav:null,querySelectorAll:selector=>selector==='[data-requires-page]'?visibilityLinks:[]}};
+vm.createContext(uiContext);vm.runInContext(fs.readFileSync('app.js','utf8'),uiContext);
+const update=uiContext.updatePageVisibility;
+assert.equal(update(api.normalize({...fixture,players:[],results:[]})),true);
+assert.equal(nav.hidden,true);assert.equal(toggle.hidden,true);assert.ok(visibilityLinks.every(link=>link.hidden));
+assert.equal(update(api.normalize({...fixture,results:[]})),true);
+assert.equal(nav.hidden,false);assert.equal(toggle.hidden,false);
+assert.deepEqual(visibilityLinks.map(link=>link.hidden),[true,false,true,true]);
+assert.equal(update(data),true);assert.ok(visibilityLinks.every(link=>!link.hidden));
+body.dataset.arenaPage='hallOfFame';
+assert.equal(update(api.normalize({...fixture,results:[]})),false);assert.deepEqual(redirects,['index.html']);
+assert.equal(update(data),true);assert.deepEqual(redirects,['index.html']);
+console.log('PASS: shared UI logic, mobile menu visibility, cross-page links, and confirmed-empty redirect');

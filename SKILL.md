@@ -110,7 +110,7 @@ Do not expose private sheet credentials in frontend JavaScript. Use a safe read-
 - Maintain readable contrast and keyboard-accessible controls.
 - Use semantic HTML and descriptive labels.
 - Support small screens without horizontal overflow.
-- Provide loading, empty, and error states for data-driven components.
+- Provide loading and error states for data-driven components. Hide data-dependent public navigation until official data exists: Competitors needs at least one active official player, Rankings needs a verified published result, and Hall of Fame needs a published top-five record. Hide the homepage ranking preview for seasons with no standings. Direct visits to unavailable pages return to Home only after a successful live-data response confirms the absence of data.
 - Test the site at common desktop and mobile viewport sizes.
 
 ## Working method

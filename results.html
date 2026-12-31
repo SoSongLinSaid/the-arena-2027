@@ -40,14 +40,14 @@
 .week-empty{padding:22px;border:1px dashed var(--line);color:var(--ash);font-size:11px;line-height:1.7}
 @media(max-width:640px){.season-match-panel{padding:15px}.season-match-track{gap:4px}.season-week{font-size:8px;padding:9px 0}.week-detail-head{display:block}.week-state{display:block;margin-top:10px}.podium-grid{gap:6px}.podium-card{padding:11px 8px}.podium-name{font-size:15px}.podium-dept{font-size:7px}.podium-points{font-size:8px}.week-detail-head h3{font-size:29px}}
 @media(max-width:900px){.results-hero{padding-left:8%;padding-right:8%}}@media(max-width:640px){.results-hero{padding:62px 22px 35px}.section.results-section{padding:45px 22px}.ranking-summary strong{font-size:24px}.ranking-summary>div{padding:14px 10px}.ranking-table th,.ranking-table td{padding:12px 13px}}
-</style><script src="arena-data.js" defer></script><script src="app.js" defer></script><script src="results.js" defer></script></head><body>
+</style><script src="arena-data.js?v=20261231-visibility" defer></script><script src="app.js?v=20261231-visibility" defer></script><script src="results.js?v=20261231-visibility" defer></script></head><body data-arena-page="rankings">
 <header class="site-header">
   <a class="brand" href="index.html" aria-label="The Arena 2027 home"><span class="brand-mark" aria-hidden="true">A<span>/</span></span><span class="brand-copy"><strong>THE ARENA</strong><small>SEASON 2027</small></span></a>
-  <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Toggle navigation"><span></span><span></span></button>
-  <nav id="main-nav" class="main-nav" aria-label="Main navigation">
-    <a class="nav-link active" href="results.html">RANKINGS</a>
-    <a class="nav-link " href="players.html">COMPETITORS</a>
-      <a class="nav-link" href="hall-of-fame.html">HALL OF FAME</a>
+  <button hidden class="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Toggle navigation"><span></span><span></span></button>
+  <nav hidden id="main-nav" class="main-nav" aria-label="Main navigation">
+    <a class="nav-link active" href="results.html" data-requires-page="rankings" hidden>RANKINGS</a>
+    <a class="nav-link " href="players.html" data-requires-page="competitors" hidden>COMPETITORS</a>
+      <a class="nav-link" href="hall-of-fame.html" data-requires-page="hallOfFame" hidden>HALL OF FAME</a>
   </nav>
   <a class="header-status" href="index.html"><span class="status-dot"></span> SEASON STATUS <b>LOADING</b></a>
 </header>
