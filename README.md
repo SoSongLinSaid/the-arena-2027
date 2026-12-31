@@ -31,3 +31,7 @@ The public navigation is data-driven. Competitors appears only when an active of
 
 ## Security note
 Do not commit employee-sensitive information, credentials, API keys, or private Google Sheets access tokens. A public read-only endpoint must contain only information approved for public display. Confirm company access and hosting requirements before launch.
+
+
+## Challenger invitation and self-registration
+A separate [invitation page](invite/) introduces the competition and links to the official website before registration. Once the owner activates the private Google Form, its responder URL is supplied through the existing public read-only competition record. [Registration and Avatar Forge setup](docs/REGISTRATION-SETUP.md) explains the private triggers, consent, queue, paid image-edit configuration and verification. No existing rankings or game pages are changed.

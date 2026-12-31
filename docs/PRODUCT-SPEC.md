@@ -7,9 +7,9 @@ A browsable internal competition website for invitation-only department game cha
 - Project name: THE ARENA 2027.
 - Tagline: NO MERCY. ONLY RANK.
 - Four independent quarterly seasons with flexible challenge schedules. No fixed number of games.
-- Public browsing without employee login or self-service registration.
-- The organiser pre-creates and maintains the competitor roster.
-- Competition nicknames are assigned and maintained by the organiser.
+- Public browsing without employee login. A separate invitation allows invited challengers to self-register via Google Forms (Google sign-in required for photo upload).
+- The organiser maintains and moderates the competitor roster; consented submissions can populate it automatically.
+- Challengers submit a display name and department code for public display, subject to organiser review. A private Avatar Forge process may generate the public avatar after consent.
 - Match results, historical scores, and leaderboards are public.
 - Exactly one administrator: the organiser. No additional admin roles or multi-admin workflow.
 - The organiser edits competition data through a private Google Spreadsheet.

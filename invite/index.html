@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08090c">
+  <meta name="description" content="You've been summoned to THE ARENA 2027. Four seasons. RM1,000 total prize pool. Accept the challenge.">
+  <title>Challenger Summons — THE ARENA 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="invitation.css">
+  <script src="../arena-data.js" defer></script>
+  <script src="invitation.js" defer></script>
+</head>
+<body>
+  <div class="scene" aria-hidden="true"><div class="beam"></div><div class="floor"></div></div>
+  <header class="header">
+    <a class="brand" href="../" aria-label="The Arena official website">
+      <span class="brand-mark" aria-hidden="true">A<span>/</span></span>
+      <span><strong>THE ARENA</strong><small>SEASON 2027</small></span>
+    </a>
+    <span class="header-note">CHALLENGER INVITATION</span>
+  </header>
+  <main class="stage">
+    <section id="sealed" class="sealed" aria-labelledby="summons-title">
+      <p class="kicker"><span></span> A SUMMONS HAS ARRIVED</p>
+      <h1 id="summons-title">YOU HAVE BEEN <em>SELECTED.</em></h1>
+      <p class="sealed-copy">A sealed challenge awaits. Only you can decide what happens next.</p>
+      <button id="open-envelope" class="envelope-button" type="button" aria-label="Break the seal and open your invitation" aria-controls="letter" aria-expanded="false">
+        <span class="envelope" aria-hidden="true">
+          <span class="envelope-back"></span>
+          <span class="letter-peek"><span>THE ARENA</span><i></i></span>
+          <span class="fold left-fold"></span><span class="fold right-fold"></span><span class="fold bottom-fold"></span>
+          <span class="flap"></span>
+          <span class="seal"><span>A<i>/</i></span></span>
+          <span class="envelope-stamp">PERSONAL SUMMONS<br><b>THE ARENA 2027</b></span>
+        </span>
+        <span class="open-label">BREAK THE SEAL <span aria-hidden="true">↗</span></span>
+      </button>
+      <noscript><p><a href="../">Explore the Arena official website</a>. Enable JavaScript to open the animated summons.</p></noscript>
+    </section>
+    <article id="letter" class="letter" hidden aria-labelledby="letter-title">
+      <div class="letter-top"><span>THE ARENA / 2027</span><button id="replay" type="button" class="replay">RESEAL <span aria-hidden="true">↺</span></button></div>
+      <p class="kicker"><span></span> OFFICIAL CHALLENGER SUMMONS</p>
+      <h1 id="letter-title" tabindex="-1">YOU HAVE BEEN <em>SUMMONED.</em></h1>
+      <p class="challenge-copy">Your department cannot save you.<br>Your job title means nothing here.<br><strong>Only your skills decide your fate.</strong></p>
+      <div class="prize">
+        <div><span class="prize-caption">2027 TOTAL PRIZE POOL</span><strong>RM 1,000</strong></div>
+        <div class="prize-breakdown"><b>4 SEASONS</b><span>RM250 / SEASON CHAMPION</span></div>
+      </div>
+      <p class="legend">Four seasons. Multiple games. Legends are not born. They are ranked.</p>
+      <section class="explore">
+        <h2>KNOW YOUR BATTLEGROUND.</h2>
+        <p>Discover how the Arena works, explore the games and meet your rivals as they join.</p>
+        <a class="action secondary" href="../" target="_blank" rel="noopener">EXPLORE THE ARENA <span aria-hidden="true">↗</span></a>
+      </section>
+      <section class="decision" aria-labelledby="decision-title">
+        <h2 id="decision-title">DO YOU ACCEPT THE CHALLENGE?</h2>
+        <a id="accept" class="action primary" target="_blank" rel="noopener" role="link" aria-disabled="true" tabindex="-1">ACCEPT THE CHALLENGE <span aria-hidden="true">→</span></a>
+        <p id="registration-status" class="registration-status" role="status">Checking registration availability…</p>
+        <button id="decline" class="decline" type="button">I CHOOSE TO REMAIN AN NPC.</button>
+        <p id="decline-response" class="decline-response" role="status" hidden>Even NPCs have side quests. The Arena will be here if you change your mind.</p>
+      </section>
+    </article>
+  </main>
+  <footer><span>NO MERCY. ONLY RANK.</span><span>THE ARENA 2027</span></footer>
+</body>
+</html>

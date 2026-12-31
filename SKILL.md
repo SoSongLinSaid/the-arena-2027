@@ -6,7 +6,7 @@
 Design and build a browser-based internal department competition platform. Employees can browse announced challenges, read rules, watch tutorials, follow match results, and track independent quarterly standings. The experience should feel like a cinematic esports tournament, not a conventional corporate dashboard.
 
 ## Product principles
-- Public browsing requires no employee account or login.
+- Public browsing requires no employee account or login. The separate invitation may link to a Google Form for voluntary challenger registration; photo upload requires a Google sign-in.
 - Administrative changes must use proper authentication; a hidden URL is not security.
 - Keep competition content and scoring data separate from presentation.
 - Make the experience responsive across desktop, tablet, and mobile.
@@ -120,3 +120,8 @@ Do not expose private sheet credentials in frontend JavaScript. Use a safe read-
 - Keep components reusable and data-driven.
 - Document decisions and update this skill when the project direction changes.
 - Never invent player names, results, rankings, or prize allocations.
+
+## Invitation and avatar registration
+- Invitation is a separate link at `/invite/`, with Explore opening the existing site and Accept using the published registration URL only after setup.
+- Invited challengers can self-register via the organiser's Google Form. The owner remains the sole administrator. Require explicit consent before public display of name, department and generated avatar, and before sending a self-uploaded photo to the configured image-edit provider.
+- Preserve the existing players schema and automatic page visibility. Keep raw photo IDs and processing state in a private queue; never expose the original upload. Paid AI processing is disabled until the owner configures and enables it. See `docs/REGISTRATION-SETUP.md`.
