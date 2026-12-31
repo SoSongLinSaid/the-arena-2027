@@ -25,7 +25,7 @@ Do not publish employee numbers, personal email addresses, phone numbers, or int
 |---|---|---|
 | id | Yes | Stable match key, e.g. M001 |
 | seasonId | Yes | S01, S02, S03, or S04 |
-| week | Yes | Week number within the season |
+| week | Yes | Legacy schedule/order slot 1–13 within the season; not a weekly requirement |
 | title | Yes | Public match title |
 | description | Yes | Short overview |
 | rules | Yes | Rules/instructions |
@@ -52,15 +52,18 @@ A result must not appear in public rankings until it is verified and published. 
 4. Organiser verifies the result against the source record.
 5. Organiser publishes the result; public rankings update from published results only.
 
+## Confirmed quarterly ranking policy
+- Each season is standalone. Sum the published Arena Points earned in that season; the highest total wins RM250.
+- Four RM250 prizes, RM1,000 total. No annual championship or cumulative public ranking.
+- Games are published when scheduled; the number of games is not fixed.
+
 ## Ranking rules still awaiting confirmation
 - Points awarded for each placement.
 - Tie-break order.
-- Whether every weekly match counts toward season totals.
 - Treatment of absences, disqualifications, and withdrawals.
 - Whether bonus rounds or dropped lowest scores exist.
-- How quarterly awards and the RM1,000 annual prize pool are allocated.
 
-Do not invent scoring values or prize allocations in the UI or data file. Until confirmed, show a clear pending state rather than a calculated ranking.
+Do not invent per-game scoring or tie-break rules. Calculate season standings from verified published points only; a tie remains unresolved until the organiser confirms the winner.
 
 ## MVP implementation sequence
 1. Finalise the roster fields and collect the approved competitor list.

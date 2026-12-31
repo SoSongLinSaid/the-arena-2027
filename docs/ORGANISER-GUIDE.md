@@ -10,12 +10,12 @@ All public records must be approved for public viewing. The published URL is not
 
 | Tab | Update | Required convention |
 |---|---|---|
-| competition | Annual prize amount and allocation status | Keep `MYR`, 2027; only change amounts when confirmed. |
+| competition | Competition metadata | Keep `MYR`, 2027. The confirmed website prize policy is RM250 per quarter (RM1,000 total); existing Sheet prize fields are legacy metadata. |
 | seasons | Quarterly season status | Use `S01`–`S04` and `planned`, `active`, `completed`. Set at most one active season. |
 | players | Add or update the roster | Unique ID (e.g. `P001`), public nickname, public department, optional HTTPS avatar URL, `active` = TRUE, `recordType` = `official`. |
-| matches | Publish a weekly challenge | Existing match ID, season ID, week 1–13 **within that season**. Fill title, description, rules separated by ` | `, optional HTTPS tutorial URL and date/time. Set `recordType` = `official` and `status` = `published` once ready. |
+| matches | Publish an announced challenge | Unique match ID, season ID, legacy week/order slot 1–13 **within that season**. Multiple games may share a slot; no obligation to play every week. Fill title, description, rules separated by ` | `, optional HTTPS tutorial URL and date/time. Set `recordType` = `official` and `status` = `published` once ready. |
 | results | Enter one final score per competitor per match | Existing match ID and player ID, integer placement (1, 2, 3…), numeric non-negative points, `recordType` = `official`. Use `draft` until checked, then `published`. |
-| awards | Publish chosen award recipients | Unique award ID, season ID (`S01`–`S04` or `ANNUAL`), published player ID, title, public description, `status` = `published`. |
+| awards | Publish chosen award recipients | Unique award ID, season ID (`S01`–`S04`), published player ID, title, public description, `status` = `published`. |
 | scoring | Record approved scoring system | `status` = `pending` until approved. Points and tie-breakers are JSON text; example structure: `{"1":10,"2":8}` and `["Rule"]`. These examples are not the official scoring policy. |
 
 ## First match: Flappy Bird
@@ -26,12 +26,13 @@ There will be three official in-person rounds. The final score method, tie-break
 
 The Hall of Fame automatically displays up to five official finishers per published match, in season/week order, with no sample data. It uses the same published results as Rankings. No new Sheet tab or Apps Script redeployment is needed for these optional headers.
 
-## Every week
+## For each announced challenge
 
-1. In `matches`, find this season's week, fill game information as draft, set `recordType` to `official`, then change status to `published` when ready. The game is now visible on Home; scores are still pending.
+1. In `matches`, add a game with a unique ID and season/order slot, fill game information as draft, set `recordType` to `official`, then change status to `published` when ready. The game is now visible on Home; scores are still pending.
 2. Record results in `results` with `status` = `draft`. Review every result and ensure there is only one row per match/player pair, with correct placements and points. Confirm scoring policy before publishing.
-3. Change reviewed result status to `published`. Reload Rankings to check the weekly podium, full results and totals. Season and annual totals add published points; equal points share the same rank until a tie-break policy is implemented.
-4. Add awards only after they are confirmed. Refresh to verify the published award.
+3. Change reviewed result status to `published`. Reload Rankings to check the challenge podium, full results and season totals. Only points in the selected quarter count; equal points share the same rank until a tie-break policy is implemented.
+4. At season end verify all official challenge results, resolve tied highest points using approved rules, and set the season status to `completed`. Publish the confirmed seasonal award if needed. The highest unique season total is shown as season champion and the prize is RM250.
+5. The next season begins from zero; do not carry prior quarter points into new result rows.
 
 ## Important limitations
 

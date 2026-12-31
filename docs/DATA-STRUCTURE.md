@@ -10,9 +10,9 @@ Keep competition facts separate from page layout. The first prototype uses `data
 | competition | Event metadata and annual prize pool | name, year, tagline, currency, annualPrizePool |
 | seasons | Four quarterly seasons | id, quarter, label, startMonth, endMonth, status |
 | players | Approved public competitor profiles | id, displayName, department, active |
-| matches | Weekly challenge information | id, seasonId, week, title, description, rules, tutorialUrl, scheduledAt, status |
+| matches | Announced challenge information (legacy week is a sort slot) | id, seasonId, week, title, description, rules, tutorialUrl, scheduledAt, status |
 | results | Verified match results | matchId, playerId, placement, points, status |
-| awards | Confirmed seasonal and annual awards | id, seasonId, playerId, awardType, prizeAmount, status |
+| awards | Confirmed season awards | id, seasonId, playerId, awardType, prizeAmount, status |
 | scoring | Published scoring policy | pointsByPlacement, tieBreakers, status |
 | publication | Dataset freshness and publication state | lastUpdated, status |
 
@@ -27,7 +27,7 @@ Keep competition facts separate from page layout. The first prototype uses `data
 - Keep scoring rules configurable until the organiser confirms them.
 - Never put Google service-account credentials, private API keys, or write tokens in browser code.
 - If Google Sheets is used, publish through a read-only endpoint or a server-side integration. Do not expose an editable sheet or privileged credentials.
-- The RM1,000 figure is the stated annual total only. Do not calculate or display quarterly prize allocations until confirmed.
+- The owner has confirmed RM250 for each of the four season champions (RM1,000 total). The public 2027 policy is in `ArenaData.prizePolicy`; the JSON template has confirmed values. Existing Sheet prize metadata is retained for compatibility and is not used to override the confirmed policy. No Sheet schema migration is required.
 
 ## Player field definitions
 
@@ -50,4 +50,4 @@ The owner-confirmed opening announcement is defined in `arena-data.js` separatel
 The initial JSON file contains the confirmed event metadata and four planned season labels. Players, matches, results, awards, and scoring values are intentionally empty or pending.
 
 ## Next integration step
-Confirm the scoring policy, player display policy, prize allocation, and who may publish results. Then connect the approved source and validate the data before enabling live rankings.
+Confirm per-game scoring, tie-break rules, player display policy, and who may publish results. Then connect the approved source and validate the data before enabling live rankings.

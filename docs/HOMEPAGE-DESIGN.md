@@ -36,17 +36,19 @@ Use red as a signal, not a full-page wash. Gold must not become a second primary
 |                                                                  |
 |  NO MERCY. ONLY RANK.                  [ARENA / LIGHT / SMOKE]   |
 |  THE ARENA 2027                                                  |
-|  The season is underway.             CURRENT SEASON / STATUS     |
-|  [VIEW CURRENT MATCH]                 SEASON PROGRESS             |
+|  Play games. Earn points. Win RM250.  CURRENT SEASON / STATUS     |
+|  [HOW IT WORKS]                        [VIEW CHALLENGES]           |
 |                                                                  |
 +------------------------------------------------------------------+
-| CURRENT MATCH                                                    |
+| HOW TO PLAY: ACCEPT INVITE / COMPETE / EARN POINTS & WIN          |
++------------------------------------------------------------------+
+| CURRENT CHALLENGE                                                |
 | [Match title + short description]       [RULES] [WATCH GUIDE]     |
 +--------------------------------------+---------------------------+
 | SEASON TIMELINE                      | PRIZE POOL                |
-| Week 01 — Completed                  | RM1,000 annual pool*      |
-| Week 02 — Current                    | [progress / allocation]   |
-| Week 03 — Upcoming                   |                           |
+| Announced challenge list              | RM250 per season         |
+| Actual game names and status          | Q1  Q2  Q3  Q4             |
+| No empty weekly placeholders          | RM1,000 total              |
 +--------------------------------------+---------------------------+
 | LEADERBOARD PREVIEW                                              |
 | RANK       COMPETITOR                         POINTS              |
@@ -57,13 +59,13 @@ Use red as a signal, not a full-page wash. Gold must not become a second primary
 +------------------------------------------------------------------+
 ```
 
-*RM1,000 is currently described as the annual total pool. Do not imply a per-season allocation until confirmed.
+The owner-confirmed 2027 allocation is RM250 per quarter, RM1,000 total across four independent seasons.
 
 ## Content hierarchy
 1. Brand and current season identity.
-2. Current weekly match and its next useful action.
-3. Season progress and weekly timeline.
-4. Prize-pool information with an explicit annual label.
+2. Invitation-friendly explanation of how to join, play and win.
+3. Quarter selector, actual announced challenge list and selectable game details.
+4. Confirmed RM250 season prize and four-part RM1,000 allocation.
 5. Leaderboard preview.
 
 ## Interaction and motion
@@ -82,7 +84,7 @@ Use red as a signal, not a full-page wash. Gold must not become a second primary
 ## Data and content rules
 - Do not invent match titles, match dates, players, scores, ranks, winners, or prize breakdowns.
 - If the data source is not connected, use clearly labelled demonstration content or neutral placeholders.
-- Display the prize pool as an annual amount only until allocation rules are confirmed.
+- Display the confirmed quarterly award and full programme budget separately.
 - Keep any employee-identifying information within the approved publication policy.
 
 ## Acceptance checklist

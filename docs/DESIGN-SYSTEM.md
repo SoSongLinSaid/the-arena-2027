@@ -17,7 +17,7 @@ Dark Cinematic / Underground Championship. The site should feel tense, premium, 
 - Use a strong editorial hero section with a compact season status label.
 - Prefer asymmetrical but disciplined grids over generic dashboard tiles.
 - Make the current match the primary focal point.
-- Use a clear timeline to connect weekly matches.
+- Use a clear list or timeline to connect announced challenges by season; never fabricate placeholders for unannounced games.
 - Keep leaderboard rows dense but readable, with rank and score easy to scan.
 - Use consistent spacing, alignment, and card borders.
 

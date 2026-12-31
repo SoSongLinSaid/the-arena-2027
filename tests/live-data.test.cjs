@@ -74,3 +74,42 @@ body.dataset.arenaPage='hallOfFame';
 assert.equal(update(api.normalize({...fixture,results:[]})),false);assert.deepEqual(redirects,['index.html']);
 assert.equal(update(data),true);assert.deepEqual(redirects,['index.html']);
 console.log('PASS: shared UI logic, mobile menu visibility, cross-page links, and confirmed-empty redirect');
+
+// Independent quarterly championship, flexible schedule and prize policy.
+assert.equal(api.prizePolicy.quarterPrize,250);
+assert.equal(api.prizePolicy.quarterPrize*api.prizePolicy.seasons,api.prizePolicy.total);
+assert.equal(api.prizePolicy.total,1000);
+const template=JSON.parse(fs.readFileSync('data/competition.json','utf8'));
+assert.equal(template.competition.prizeAllocationStatus,'confirmed');
+assert.equal(template.seasons.reduce((sum,s)=>sum+s.prizePool,0),api.prizePolicy.total);
+assert.equal(api.seasonSummary(data,'S01').leaders.length,2);
+assert.equal(api.seasonSummary(data,'S01').state,'tied');
+assert.equal(api.seasonSummary(data,'S02').leaders[0].points,7);
+assert.equal(api.seasonSummary(data,'S01').scoredCount,1);
+assert.equal(api.seasonSummary(data,'S02').scoredCount,1);
+assert.equal(api.seasonSummary(api.normalize({...fixture,results:[]}),'S02').state,'empty');
+const completed=api.normalize({...fixture,seasons:fixture.seasons.map(s=>({...s,status:'completed'}))});
+assert.equal(api.seasonSummary(completed,'S01').state,'tied-completed');
+assert.equal(api.seasonSummary(completed,'S02').state,'champion');
+assert.equal(api.defaultRankingSeason(data,'S01'),'S01');
+assert.equal(api.defaultRankingSeason(data,'ANNUAL',new Date('2027-09-01T00:00:00Z')),'S01');
+const flexible=api.normalize({...fixture,matches:[...fixture.matches,
+ {id:'M4',seasonId:'S01',week:1,title:'Second game this slot',status:'published',recordType:'official'},
+ {id:'M5',seasonId:'S01',week:8,title:'Later game',status:'published',recordType:'official'}
+],seasons:fixture.seasons.map(s=>({...s,status:'completed'}))});
+assert.equal(api.seasonMatches(flexible,'S01').length,3);
+assert.equal(api.seasonMatches(flexible,'S01',true).length,4);
+assert.equal(api.seasonSummary(flexible,'S01').state,'pending');
+assert.equal(api.seasonMatches(flexible,'S02').length,1);
+assert.equal(api.seasonMatches(flexible,'S03').length,0);
+assert.equal(api.seasonMatches(api.normalize({...fixture,matches:[],results:[]}),'S01',true)[0].title,'Flappy Bird');
+const html=fs.readFileSync('index.html','utf8');
+const rankHtml=fs.readFileSync('results.html','utf8');
+const rankJs=fs.readFileSync('results.js','utf8');
+assert.match(html,/id="about"/);
+assert.match(html,/RM1,000/);
+assert.equal((html.match(/<strong>RM250<\/strong>/g)||[]).length,5);
+assert.doesNotMatch(html,/Fifty-two battles|13 MATCHES PLANNED|APPROX. ANNUAL PLAN/);
+assert.doesNotMatch(rankHtml+rankJs,/ANNUAL OVERALL|13 WEEKLY MATCHES/);
+assert.match(rankHtml,/id="season-prize">RM250/);
+console.log('PASS: confirmed quarterly prize, independent season totals, tie/completion rules and flexible actual challenge lists');

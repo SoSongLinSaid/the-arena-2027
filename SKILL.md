@@ -3,7 +3,7 @@
 **Tagline:** NO MERCY. ONLY RANK.
 
 ## Purpose
-Design and build a browser-based internal department competition platform. Employees can browse weekly challenges, read rules, watch tutorials, follow match results, and track quarterly and annual standings. The experience should feel like a cinematic esports tournament, not a conventional corporate dashboard.
+Design and build a browser-based internal department competition platform. Employees can browse announced challenges, read rules, watch tutorials, follow match results, and track independent quarterly standings. The experience should feel like a cinematic esports tournament, not a conventional corporate dashboard.
 
 ## Product principles
 - Public browsing requires no employee account or login.
@@ -15,11 +15,11 @@ Design and build a browser-based internal department competition platform. Emplo
 
 ## Competition model
 - Annual programme: 2027.
-- Four quarterly seasons, approximately 13 weekly matches per season.
+- Four independent quarterly seasons with flexible, organiser-announced games and dates. No fixed 13-game or 52-game requirement.
 - Each season has its own leaderboard and champion.
-- Maintain an annual overall leaderboard across all four seasons.
-- The currently stated total annual prize pool is RM1,000.
-- Number and value of prizes, scoring rules, tie-breakers, and consolation awards require owner confirmation.
+- Points reset each quarter; no annual overall ranking, annual final or carry-over prize.
+- Confirmed annual programme prize budget: RM1,000, split into four RM250 prizes for the highest-scoring competitor of each season.
+- Placement points, individual game rules and tie-breakers still require owner confirmation. Do not declare a unique champion while final results or a tie remain unresolved.
 
 ## Visual identity — approved direction
 **Dark Cinematic Esports Tournament.** This is the approved design direction. Keep the shared site shell dark. Game-specific artwork, match cards and guides can adopt each game's own colours and visual style.
@@ -62,20 +62,20 @@ Design and build a browser-based internal department competition platform. Emplo
 Read `docs/DESIGN-SKILLS.md` for upstream links, installation guidance, responsibilities, and the required page workflow. External skills must not override this project brief or its approved Dark Cinematic direction.
 
 ## Experience and information architecture
-1. Home / Current Season — season status, current match, prize pool, leaderboard preview, and progress.
-2. Weekly Match Detail — title, description, rules, tutorial video, schedule, and published results.
+1. Home / Current Season — invitation-friendly introduction, how to compete, scheduled challenges, confirmed prize breakdown and leaderboard preview.
+2. Challenge Detail — title, description, rules, tutorial video, schedule, and published results.
 3. Leaderboard — player totals, rank, score changes, and season filter.
 4. Season Overview — match timeline and quarterly standings.
 5. Hall of Fame — chronological vertical timeline of published match records; show at most five official finishers per match.
 
 ## Core homepage modules
-- Cinematic hero with season identity and current week.
-- Current weekly match as the primary focal point.
+- Cinematic hero with a clear explanation of the invited gaming competition and quarterly RM250 prize.
+- Announced games and the current challenge as the primary interactive focus.
 - Clear route to rules and tutorial.
-- Vertical or horizontal season timeline showing weekly matches.
+- Quarter selection and an actual announced challenge list, without placeholder weeks.
 - Current season prize pool, using confirmed figures only.
 - Top competitors and link to the full leaderboard.
-- Season progress indicator.
+- Announced challenge and official result status.
 
 ## Data model direction
 Initial prototype may use Google Sheets as a managed source. Suggested logical tables:
@@ -103,7 +103,7 @@ Do not expose private sheet credentials in frontend JavaScript. Use a safe read-
 ## Motion and interaction
 - Use subtle, purposeful interaction feedback.
 - Animate score changes only when useful and respect reduced-motion preferences.
-- Weekly unlock visuals may communicate publication status, but must not imply real access control.
+- Publication status visuals may communicate publication status, but must not imply real access control.
 - No countdown, live battle board, or achievement system for the first challenge.
 
 ## Accessibility and quality

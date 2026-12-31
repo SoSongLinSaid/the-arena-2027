@@ -10,6 +10,9 @@
   const unique = (rows, key) => { const seen=new Set(); return rows.filter(row=>{const k=key(row); if(seen.has(k)) return false; seen.add(k); return true;}); };
   const url = value => {try {const u=new URL(value);return u.protocol==='https:'?u.href:'';} catch {return '';}};
   const weekLabel = n => String(n).padStart(2,'0');
+  // Owner-confirmed 2027 prize policy. Legacy Sheet metadata may still say pending.
+  const prizePolicy=Object.freeze({currency:'MYR',quarterPrize:250,total:1000,seasons:4});
+  const quarterMonths=Object.freeze({1:'JAN — MAR',2:'APR — JUN',3:'JUL — SEP',4:'OCT — DEC'});
   // Public, owner-confirmed announcement, independent of the live results API.
   const openingMatch=Object.freeze({
     id:'S01-E01', seasonId:'S01', week:1, title:'Flappy Bird',
@@ -20,7 +23,7 @@
   const isOpening=m=>!!m&&m.seasonId==='S01'&&m.week===1&&text(m.title).toLowerCase()==='flappy bird';
   // Announcements are for browsing only, never used to validate or fabricate results.
   function announcedMatches(data){
-    const slot=data.matches.find(m=>m.seasonId==='S01'&&m.week===1);
+    const slot=data.matches.find(isOpening)||data.matches.find(m=>m.id===openingMatch.id);
     if(!slot)return [openingMatch,...data.matches];
     if(!isOpening(slot))return data.matches;
     return data.matches.map(m=>m.id===slot.id?{...openingMatch,...m,description:m.description||openingMatch.description,rules:m.rules.length?m.rules:openingMatch.rules}:m);
@@ -45,6 +48,31 @@
     const rows=data.players.filter(p=>sums.has(p.id)).map(p=>({...p,...sums.get(p.id)})).sort((a,b)=>b.points-a.points||a.displayName.localeCompare(b.displayName));
     return rows.map((p,i)=>({...p,rank:i&&p.points===rows[i-1].points?rows.slice(0,i).findIndex(r=>r.points===p.points)+1:i+1}));
   }
+  // The legacy "week" field establishes match order, not a fixed schedule.
+  function seasonMatches(data,seasonId,includeAnnouncement=false){
+    return (includeAnnouncement?announcedMatches(data):data.matches)
+      .filter(m=>m.seasonId===seasonId)
+      .sort((a,b)=>a.week-b.week||text(a.scheduledAt).localeCompare(text(b.scheduledAt))||a.id.localeCompare(b.id));
+  }
+  function seasonSummary(data,seasonId){
+    const season=data.seasons.find(s=>s.id===seasonId);
+    const matches=seasonMatches(data,seasonId);
+    const ids=new Set(matches.map(m=>m.id));
+    const scored=new Set(data.results.filter(r=>ids.has(r.matchId)).map(r=>r.matchId));
+    const totals=season?standings(data,seasonId):[];
+    const leaders=totals.filter(p=>p.rank===1);
+    const completed=text(season?.status).toLowerCase()==='completed';
+    // A completed season with unresolved tied points must not claim a winner.
+    const allScored=matches.length>0&&scored.size===matches.length;
+    const state=!leaders.length?'empty':completed&&!allScored?'pending':leaders.length>1?(completed?'tied-completed':'tied'):(completed?'champion':'leader');
+    return {season,matches,scoredCount:scored.size,totals,leaders,state,prize:prizePolicy.quarterPrize};
+  }
+  function defaultRankingSeason(data,preferredId,now){
+    if(data.seasons.some(s=>s.id===preferredId))return preferredId;
+    const current=currentSeason(data,now);
+    if(current&&standings(data,current.id).length)return current.id;
+    return [...data.seasons].reverse().find(s=>standings(data,s.id).length)?.id||current?.id||data.seasons[0]?.id;
+  }
   function hallOfFame(data){
     const players=new Map(data.players.map(p=>[p.id,p]));
     const quarters=new Map(data.seasons.map(s=>[s.id,s.quarter]));
@@ -53,7 +81,7 @@
         .map(r=>({...r,player:players.get(r.playerId)}))
         .sort((a,b)=>a.placement-b.placement||a.player.displayName.localeCompare(b.player.displayName)||a.playerId.localeCompare(b.playerId)).slice(0,5);
       return {match,top,quarter:quarters.get(match.seasonId)};
-    }).filter(entry=>entry.top.length).sort((a,b)=>a.quarter-b.quarter||a.match.week-b.match.week);
+    }).filter(entry=>entry.top.length).sort((a,b)=>a.quarter-b.quarter||a.match.week-b.match.week||text(a.match.scheduledAt).localeCompare(text(b.match.scheduledAt))||a.match.id.localeCompare(b.match.id));
   }
   // Availability is derived only from validated, published live data, never announcements.
   function pageAvailability(data){
@@ -95,5 +123,5 @@
     });
     return pending;
   }
-  window.ArenaData={load,normalize,standings,currentSeason,safe,weekLabel,url,openingMatch,isOpening,announcedMatches,hallOfFame,matchDate,pageAvailability};
+  window.ArenaData={load,normalize,standings,currentSeason,safe,weekLabel,url,openingMatch,isOpening,announcedMatches,hallOfFame,matchDate,pageAvailability,prizePolicy,quarterMonths,seasonMatches,seasonSummary,defaultRankingSeason};
 })();

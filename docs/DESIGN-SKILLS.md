@@ -61,7 +61,7 @@ Then restart/reload Codex and run `$impeccable init`. Review generated project c
 
 ## First implementation target: Home
 - Cinematic season masthead and THE ARENA 2027 identity.
-- Current season and current weekly match as the primary content.
+- Invitation-friendly competition explanation and current announced challenge as the primary content.
 - Match rules/tutorial entry point.
 - Season progress and match timeline.
 - Prize-pool information, using only confirmed values.
