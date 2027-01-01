@@ -1,7 +1,7 @@
 # THE ARENA 2027 — Homepage Design Blueprint
 
 ## Design brief
-Create a cinematic esports competition homepage for an internal company tournament. It should feel like entering a live arena before a major match: dramatic, focused, and competitive. It must remain readable and usable as a real information website.
+Create a cinematic esports competition homepage for a personally organised independent tournament unrelated to any company. It should feel like entering a live arena before a major match: dramatic, focused, and competitive. It must remain readable and usable as a real information website.
 
 **Brand line:** THE ARENA 2027
 **Tagline:** NO MERCY. ONLY RANK.
@@ -36,7 +36,7 @@ Use red as a signal, not a full-page wash. Gold must not become a second primary
 |                                                                  |
 |  NO MERCY. ONLY RANK.                  [ARENA / LIGHT / SMOKE]   |
 |  THE ARENA 2027                                                  |
-|  Play games. Earn points. Win RM250.  CURRENT SEASON / STATUS     |
+|  Play games. Earn Arena Points.       CURRENT SEASON / STATUS     |
 |  [HOW IT WORKS]                        [VIEW CHALLENGES]           |
 |                                                                  |
 +------------------------------------------------------------------+
@@ -46,9 +46,9 @@ Use red as a signal, not a full-page wash. Gold must not become a second primary
 | [Match title + short description]       [RULES] [WATCH GUIDE]     |
 +--------------------------------------+---------------------------+
 | SEASON TIMELINE                      | PRIZE POOL                |
-| Announced challenge list              | RM250 per season         |
-| Actual game names and status          | Q1  Q2  Q3  Q4             |
-| No empty weekly placeholders          | RM1,000 total              |
+| Announced challenge list              | Planned RM500           |
+| Actual game names and status          | Season 01 only             |
+| No empty weekly placeholders          | Season podium              |
 +--------------------------------------+---------------------------+
 | LEADERBOARD PREVIEW                                              |
 | RANK       COMPETITOR                         POINTS              |
@@ -59,13 +59,13 @@ Use red as a signal, not a full-page wash. Gold must not become a second primary
 +------------------------------------------------------------------+
 ```
 
-The owner-confirmed 2027 allocation is RM250 per quarter, RM1,000 total across four independent seasons.
+Season 01 has a planned RM500 personal prize pool, split RM300 / RM150 / RM50 for the season podium only, subject to the published prize conditions.
 
 ## Content hierarchy
 1. Brand and current season identity.
 2. Invitation-friendly explanation of how to join, play and win.
-3. Quarter selector, actual announced challenge list and selectable game details.
-4. Confirmed RM250 season prize and four-part RM1,000 allocation.
+3. Actual announced Season 01 challenge list and selectable game details.
+4. Planned season-only prize breakdown and clear terms link.
 5. Leaderboard preview.
 
 ## Interaction and motion
@@ -84,7 +84,7 @@ The owner-confirmed 2027 allocation is RM250 per quarter, RM1,000 total across f
 ## Data and content rules
 - Do not invent match titles, match dates, players, scores, ranks, winners, or prize breakdowns.
 - If the data source is not connected, use clearly labelled demonstration content or neutral placeholders.
-- Display the confirmed quarterly award and full programme budget separately.
+- Display only the planned Season 01 prize policy, with conditions. Do not display annual totals.
 - Keep any employee-identifying information within the approved publication policy.
 
 ## Acceptance checklist

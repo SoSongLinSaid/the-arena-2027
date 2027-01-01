@@ -43,7 +43,7 @@ function arenaPrepareRegistration() {
   }
   if (!form.getItems().length) {
     form.setDescription(
-      "Season 01 · Jan–Mar 2027 · RM500 prize pool\n6 games. One every 2 weeks.\n\nEnter your display name and department code. Upload one clear photo of yourself (JPEG, PNG or WebP; max 10 MB). Google sign-in required.\n\nWhen AI processing is enabled, your photo is sent to OpenAI for avatar redesign. Only the generated avatar is hosted publicly via Cloudinary. Your display name, department code and generated avatar may appear on the public Arena website. The original photo stays private. No photos of others or confidential workplace images. Contact the organiser to withdraw."
+      "Season 01 · Jan–Mar 2027 · planned RM500 season prizes\n6 games. One every 2 weeks.\n\nThis is a free, voluntary event organised by an individual, not affiliated with or sponsored by any company. Season prizes are conditional on final verification and published terms. Read the competition rules before registering: https://sosonglinsaid.github.io/the-arena-2027/index.html#season-rules\n\nEnter your display name and department code. Upload one clear photo of yourself (JPEG, PNG or WebP; max 10 MB). Google sign-in required.\n\nWhen AI processing is enabled, your photo is sent to OpenAI for avatar redesign. Only the generated avatar is hosted publicly via Cloudinary. Your display name, department code and generated avatar may appear on the public Arena website. The original photo stays private. No photos of others or confidential workplace images. Contact the organiser to withdraw."
     );
     form.setCollectEmail(false).setAllowResponseEdits(false).setPublishingSummary(false)
       .setLimitOneResponsePerUser(true)

@@ -30,8 +30,8 @@ async function initResults(){
       const captions={pending:'FINAL RESULTS PENDING',leader:'CURRENT LEADER',champion:'SEASON CHAMPION',tied:'TIED FOR FIRST','tied-completed':'TIED FOR FIRST · RESULT PENDING'};
       const notes={
         pending:'One or more published challenges still have no verified results. The season champion is not yet confirmed.',
-        leader:'Current verified points. The season prize is awarded after the season concludes.',
-        champion:'Highest verified total in this completed season · RM'+ArenaData.prizePolicy.champion+' champion prize.',
+        leader:'Current verified points. Season prizes are subject to the published conditions.',
+        champion:'Highest verified total · planned RM'+ArenaData.prizePolicy.champion+' champion prize, subject to final award confirmation.',
         tied:'Equal points and podium-finish counts share the same rank. A final tie-break may be required.',
         'tied-completed':'The organiser must resolve the tie before confirming the season champion.'
       };
@@ -60,7 +60,7 @@ async function initResults(){
     target.innerHTML=`<div class="season-match-top"><span>${safe(label)} / ${ArenaData.quarterMonths[season?.quarter]||''}</span><span>${matches.length} PUBLISHED CHALLENGE${matches.length===1?'':'S'}</span></div>
       <div class="season-match-track" role="group" aria-label="Select a challenge">${matches.map((m,i)=>`<button type="button" class="challenge-tab ${m.id===selectedMatchId?'current':''} ${hasResult(m)?'completed':''}" data-match-id="${safe(m.id)}" aria-pressed="${m.id===selectedMatchId}"><span class="challenge-number">${pad(m.week)}</span><span class="challenge-title">${safe(m.title)}</span><span class="challenge-state">${hasResult(m)?'RESULTS PUBLISHED':'AWAITING RESULTS'}</span></button>`).join('')}</div>
       <div class="week-detail"><div class="week-detail-head"><div><div class="micro-label">CHALLENGE ${matchNumber} / RESULTS</div><h3>${safe(selectedMatch.title)}</h3><p>${safe(selectedMatch.description||'Official scores are verified by the organiser.')}</p></div><span class="week-state">${matchResults.length?'RESULTS PUBLISHED':'AWAITING RESULTS'}</span></div>
-      ${podium.length?`<div class="podium-grid">${podium.map(r=>`<div class="podium-card ${r.placement===1?'first':''}"><div class="podium-place">${pad(r.placement)}</div><div class="podium-name">${safe(r.player.displayName)}</div><div class="podium-dept">${safe(r.player.department)}</div><div class="podium-points">${r.points} POINTS${r.placement===1&&selectedMatch.week<=5&&podium.filter(p=>p.placement===1).length===1?' · RM20 ROUND PRIZE':''}</div></div>`).join('')}</div>`:''}
+      ${podium.length?`<div class="podium-grid">${podium.map(r=>`<div class="podium-card ${r.placement===1?'first':''}"><div class="podium-place">${pad(r.placement)}</div><div class="podium-name">${safe(r.player.displayName)}</div><div class="podium-dept">${safe(r.player.department)}</div><div class="podium-points">${r.points} POINTS</div></div>`).join('')}</div>`:''}
       ${decision}
       ${matchResults.length?`<button type="button" class="expand-results" id="expand-week-results" aria-expanded="${expandedMatchId===selectedMatchId}"><span>${expandedMatchId===selectedMatchId?'HIDE':'EXPAND'} FULL MATCH RESULTS · ${matchResults.length} COMPETITORS</span><span>${expandedMatchId===selectedMatchId?'−':'+'}</span></button><div class="full-results" ${expandedMatchId===selectedMatchId?'':'hidden'}><div class="table-wrap"><table class="ranking-table"><thead><tr><th>PLACE</th><th>COMPETITOR</th><th>DEPARTMENT</th><th>ARENA POINTS</th></tr></thead><tbody>${full}</tbody></table></div></div>`:'<div class="week-empty">No verified results are available for this challenge yet.</div>'}</div>`;
     target.querySelectorAll('[data-match-id]').forEach(button=>button.addEventListener('click',()=>{

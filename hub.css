@@ -127,7 +127,7 @@
 .rule-content h3{font:800 23px var(--display);color:#f2f2f2;margin:23px 0 6px}
 .rule-content ul{padding-left:20px}
 .rule-content li{margin-bottom:6px}
-.prize-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.prize-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
 .prize-grid div{border:1px solid var(--line);padding:10px;display:grid;gap:3px}
 .prize-grid small{font-size:12px}
 .prize-grid strong{font:800 25px var(--display);color:var(--gold)}
@@ -139,3 +139,5 @@
 .round-selector{border:1px solid #704249;background:#25191d;padding:14px;margin:16px 0}
 .round-selector p{margin:5px 0 0;color:#c6c7ce;font-size:13px}
 @media(max-width:700px){.hub-special{grid-template-columns:1fr;padding:20px}.selector-live{border-left:0;border-top:1px solid #67414a;padding:15px 0 0;width:100%}.hub-rule-details summary{padding:15px}.rule-content{padding:0 15px 16px}.prize-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hub-prize p{line-height:1.55;font-size:11px}}
+
+.prize-terms-link{color:inherit;text-decoration:underline;text-underline-offset:3px}.hub-footer span{display:inline-block;font:12px/1.5 var(--body);letter-spacing:normal;margin-top:6px}

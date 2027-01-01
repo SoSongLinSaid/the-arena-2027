@@ -6,7 +6,7 @@ Use one private Google Spreadsheet as the organiser's data editor. A read-only A
 
 No separate admin account system is required. The Google account that owns the spreadsheet is the only editor.
 
-The 2027 website has a confirmed RM250 prize per season (RM1,000 total). The public prize policy is set in the website; existing prize fields remain compatible. The legacy match `week` column is a 1–13 ordering slot, not a weekly scheduling requirement. No new columns or Apps Script deployment are required for the quarterly change.
+The public Season 01 website has a planned RM500 personal prize pool for the final podium only, subject to published terms. The public prize policy is set in the website; existing prize fields remain compatible. The legacy match `week` column is a 1–13 ordering slot, not a weekly scheduling requirement. No new columns or Apps Script deployment are required for the quarterly change.
 
 ## 1. Create the spreadsheet
 

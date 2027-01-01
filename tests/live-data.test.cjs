@@ -66,10 +66,10 @@ assert.equal(update(data),true);
 console.log('PASS: S01 navigation and confirmed-empty redirect');
 // Independent quarterly championship, flexible schedule and prize policy.
 assert.equal(api.prizePolicy.quarterPrize,500);
-assert.equal(api.prizePolicy.champion+api.prizePolicy.runnerUp+api.prizePolicy.third+api.prizePolicy.roundWinner*api.prizePolicy.regularRounds,500);
+assert.equal(api.prizePolicy.champion+api.prizePolicy.runnerUp+api.prizePolicy.third,500);
 assert.equal(api.prizePolicy.maxPoints,620);
 const template=JSON.parse(fs.readFileSync('data/competition.json','utf8'));
-assert.equal(template.competition.prizeAllocationStatus,'confirmed');
+assert.equal(template.competition.prizeAllocationStatus,'planned_subject_to_terms');
 assert.equal(template.seasons[0].prizePool,api.prizePolicy.quarterPrize);
 assert.equal(api.seasonSummary(data,'S01').leaders.length,1);
 assert.equal(api.seasonSummary(data,'S01').state,'leader');

@@ -10,8 +10,8 @@
   const unique = (rows, key) => { const seen=new Set(); return rows.filter(row=>{const k=key(row); if(seen.has(k)) return false; seen.add(k); return true;}); };
   const url = value => {try {const u=new URL(value);return u.protocol==='https:'?u.href:'';} catch {return '';}};
   const weekLabel = n => String(n).padStart(2,'0');
-  // Owner-confirmed 2027 prize policy. Legacy Sheet metadata may still say pending.
-  const prizePolicy=Object.freeze({currency:'MYR',quarterPrize:500,champion:250,runnerUp:100,third:50,roundWinner:20,regularRounds:5,totalRounds:6,regularCount:4,finalMultiplier:2,attendancePoints:20,maxPoints:620});
+  // Planned S01 prize policy; subject to published prize conditions. Legacy Sheet metadata may still say pending.
+  const prizePolicy=Object.freeze({currency:'MYR',quarterPrize:500,champion:300,runnerUp:150,third:50,regularRounds:5,selectorLastSourceRound:4,totalRounds:6,regularCount:4,finalMultiplier:2,attendancePoints:20,maxPoints:620});
   const quarterMonths=Object.freeze({1:'JAN — MAR',2:'APR — JUN',3:'JUL — SEP',4:'OCT — DEC'});
   // Public, owner-confirmed announcement, independent of the live results API.
   const openingMatch=Object.freeze({
@@ -91,7 +91,7 @@
   // Selectors are published by the organiser in the existing matches Sheet.
   // A tie for the lowest eligible placement requires an organiser decision.
   function selectorCandidates(data,match,used=new Set()){
-    if(!match||match.seasonId!=='S01'||match.week>=6)return [];
+    if(!match||match.seasonId!=='S01'||match.week<1||match.week>prizePolicy.selectorLastSourceRound)return [];
     const eligible=roundResults(data,match.id).filter(r=>r.selectorEligible&&validAttemptCount(r)>=3&&!used.has(r.playerId));
     if(!eligible.length)return [];
     const worst=Math.max(...eligible.map(r=>r.placement));
@@ -101,7 +101,7 @@
     const used=new Set(),played=new Set(),selections=[];
     for(const match of roundSlots(data).sort((a,b)=>a.week-b.week)){
       played.add(match.title.toLowerCase());
-      if(match.week>=6||!['open','selected','admin'].includes(match.selectionStatus))continue;
+      if(match.week>prizePolicy.selectorLastSourceRound||!['open','selected','admin'].includes(match.selectionStatus))continue;
       const options=match.selectionOptions||[];
       if(options.length!==3||options.some(o=>played.has(o.toLowerCase())))continue;
       const candidates=selectorCandidates(data,match,used);
@@ -168,7 +168,7 @@
     const ids=new Set(matches.map(m=>m.id));
     return {...data,seasons:data.seasons.filter(s=>s.id===publicSeasonId),matches,
       results:data.results.filter(r=>ids.has(r.matchId)),
-      awards:data.awards.filter(a=>a.seasonId===publicSeasonId&&!/attendance|survivor|comeback|improv|全勤|进步/i.test([a.title,a.awardType].join(' ')))};
+      awards:data.awards.filter(a=>a.seasonId===publicSeasonId&&!/attendance|survivor|comeback|improv|全勤|进步|(?:round|match|weekly|challenge|individual[ _-]?game)[ _-]*(?:[0-9]+[ _-]*)?(?:winner|champion|prize|award)|(?:winner|champion|prize|award)[ _-]*(?:of[ _-]*)?(?:round|match|weekly|challenge)|单期|单场|每轮/i.test([a.title,a.awardType].join(' ')))};
   }
   function publicAvailability(data){
     const view=publicView(data);

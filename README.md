@@ -2,13 +2,13 @@
 
 **NO MERCY. ONLY RANK.**
 
-An internal department gaming championship platform concept for 2027.
+An independent, personally organised, invitation-only gaming competition for 2027, unrelated to any company.
 
 ## Project direction
 - Public Season 01 (Jan–Mar 2027), six different games, one every two weeks.
-- RM500 prize pool: RM250/100/50 season podium; RM20 per regular round champion (R1–5).
+- Planned RM500 season prize pool: RM300 / RM150 / RM50 season podium only; no regular-round prizes.
 - Best 4 of 5 regular rounds + double final + 20 completion points. No attendance or improvement cash awards.
-- Battlefield Selector: the lowest eligible finisher chooses the next game from three options.
+- Battlefield Selector: lowest eligible finisher of rounds 1–4 chooses the next regular game; Grand Final exclusively organiser-selected.
 - Preserve private multi-season architecture, historical data, existing Google Sheets and read-only API.
 
 ## Project documentation

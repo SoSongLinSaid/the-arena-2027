@@ -10,12 +10,12 @@ All public records must be approved for public viewing. The published URL is not
 
 | Tab | Update | Required convention |
 |---|---|---|
-| competition | Competition metadata | Keep `MYR`, 2027. The confirmed S01 pool is RM500; existing Sheet prize fields are legacy metadata. |
+| competition | Competition metadata | Keep `MYR`, 2027. The planned S01 pool is RM500, subject to prize conditions; existing Sheet prize fields are legacy metadata. |
 | seasons | Quarterly season status | Use `S01`–`S04` and `planned`, `active`, `completed`. Set at most one active season. |
 | players | Add or update the roster | Unique ID (e.g. `P001`), public nickname, public department, optional HTTPS avatar URL, `active` = TRUE, `recordType` = `official`. |
 | matches | Publish an announced challenge | Unique match ID, season ID, S01 legacy week field = unique round order 1–6, each game different, two weeks per round. Retain historical season slots. Fill title, description, rules separated by ` | `, optional HTTPS tutorial URL and date/time. Set `recordType` = `official` and `status` = `published` once ready. |
 | results | Enter one final score per competitor per match | Existing match ID and player ID, integer placement (1, 2, 3…), numeric non-negative points, `recordType` = `official`. Use `draft` until checked, then `published`. |
-| awards | Publish chosen award recipients | Unique award ID, season ID (`S01`–`S04`), published player ID, title, public description, `status` = `published`. |
+| awards | Publish confirmed season podium award recipients only | Unique award ID, season ID (`S01`–`S04`), published player ID, title, public description, `status` = `published`. |
 | scoring | Record approved scoring system | `status` = `confirmed` for S01; scoring policy is documented in Season 01 Rules. |
 
 ## First match: Flappy Bird
@@ -31,11 +31,11 @@ Ranking uses published official results only. No Hall of Fame. See [Season 01 Ru
 1. In `matches`, add a game with a unique ID and season/order slot, fill game information as draft, set `recordType` to `official`, then change status to `published` when ready. The game is now visible on Home; scores are still pending.
 2. Record results in `results` with `status` = `draft`. Review every result and ensure there is only one row per match/player pair, with correct placements and points. Use the approved season scoring policy before publishing.
 3. Change reviewed result status to `published`. Reload Rankings to check the challenge podium, full results and season totals. The public standings use only S01 results and compute the best 4 + double final + completion points policy.
-4. At season end verify all official challenge results, resolve tied highest points using approved rules, and set the season status to `completed`. Publish the confirmed seasonal award if needed. Only after all six rounds have verified results, confirm the season podium (RM250/100/50). Each regular round winner receives RM20.
+4. At season end verify all official challenge results, resolve tied highest points using approved rules, and set the season status to `completed`. Publish the confirmed seasonal award if needed. Only after all six rounds have verified results, confirm the season podium (RM300 / RM150 / RM50) subject to the published prize conditions. No cash is awarded for individual rounds.
 5. The next season begins from zero; do not carry prior quarter points into new result rows.
 
 ## Battlefield Selector
-Follow [Season 01 Rules & Operations](SEASON-01-RULES.md) to publish the next-game decision from the existing private Sheet. Players contact the organiser; the public site never writes to the Sheet.
+Follow [Season 01 Rules & Operations](SEASON-01-RULES.md) to publish the next-game decision from the existing private Sheet. Players contact the organiser only after Rounds 1–4; the organiser directly selects Round 6 and publishes it. The public site never writes to the Sheet.
 
 ## Important limitations
 
