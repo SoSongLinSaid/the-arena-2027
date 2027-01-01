@@ -43,19 +43,13 @@ function arenaPrepareRegistration() {
   }
   if (!form.getItems().length) {
     form.setDescription(
-      "Your legend begins here. Enter your chosen display name and your department code. "+
-      "There are four independent quarterly seasons, each with an RM250 champion prize (RM1,000 total). "+
-      "Upload one clear photo of yourself. Your original stays private; it will be sent to OpenAI for AI redesign. "+
-      "Only the redesigned avatar is hosted publicly through Cloudinary. Your display name, department code and "+
-      "generated avatar may be visible to anyone visiting the public Arena website. Contact the organiser to withdraw. "+
-      "Google sign-in is required to upload a file. Do not upload another person or a confidential workplace image."
+      "Season 01 · Jan–Mar 2027 · RM500 prize pool\n6 games. One every 2 weeks.\n\nEnter your display name and department code. Upload one clear photo of yourself (JPEG, PNG or WebP; max 10 MB). Google sign-in required.\n\nWhen AI processing is enabled, your photo is sent to OpenAI for avatar redesign. Only the generated avatar is hosted publicly via Cloudinary. Your display name, department code and generated avatar may appear on the public Arena website. The original photo stays private. No photos of others or confidential workplace images. Contact the organiser to withdraw."
     );
     form.setCollectEmail(false).setAllowResponseEdits(false).setPublishingSummary(false)
       .setLimitOneResponsePerUser(true)
-      .setConfirmationMessage("YOUR LEGEND BEGINS NOW. Your registration has been received. "+
-        "Your battle avatar will be forged once the system is ready. Return to THE ARENA: "+ARENA_REG.home);
+      .setConfirmationMessage("CHALLENGE ACCEPTED. Registration received. Your battle avatar will be forged when AI processing is ready. Return to THE ARENA: "+ARENA_REG.home);
     form.addTextItem().setTitle(ARENA_REG.name).setHelpText("Your public display name.").setRequired(true);
-    form.addTextItem().setTitle(ARENA_REG.dept).setHelpText("Enter your department number/code, not your employee ID.").setRequired(true);
+    form.addTextItem().setTitle(ARENA_REG.dept).setHelpText("Department code, not employee ID.").setRequired(true);
     form.addMultipleChoiceItem().setTitle(ARENA_REG.style).setChoiceValues(ARENA_REG.styles).setRequired(true);
     form.addCheckboxItem().setTitle(ARENA_REG.consent)
       .setChoiceValues([ARENA_REG.consentAnswer]).setRequired(true);

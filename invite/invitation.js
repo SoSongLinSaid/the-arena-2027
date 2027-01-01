@@ -50,15 +50,15 @@
   Promise.resolve().then(() => ArenaData.load()).then(data => {
     const href = registrationLink(data.competition.registrationUrl);
     if (!href) {
-      status.textContent = "Registration is not open yet. Check back later.";
+      status.textContent = "Registration not open. Check back later.";
       return;
     }
     accept.href = href;
     accept.removeAttribute("aria-disabled");
     accept.removeAttribute("tabindex");
     accept.removeAttribute("role");
-    status.textContent = "Google sign-in is required for uploading your profile photo.";
+    status.textContent = "Google sign-in required for photo upload.";
   }).catch(() => {
-    status.textContent = "Registration availability could not be checked. Refresh to try again.";
+    status.textContent = "Registration could not be checked. Refresh to retry.";
   });
 })();

@@ -117,3 +117,5 @@ Do not expose private sheet credentials in frontend JavaScript. Use a safe read-
 - Invitation is a separate link at `/invite/`, with Explore opening the existing site and Accept using the published registration URL only after setup.
 - Invited challengers can self-register via the organiser's Google Form. The owner remains the sole administrator. Require explicit consent before public display of name, department and generated avatar, and before sending a self-uploaded photo to the configured image-edit provider.
 - Preserve the existing players schema and automatic page visibility. Keep raw photo IDs and processing state in a private queue; never expose the original upload. Paid AI processing is disabled until the owner configures and enables it. See `docs/REGISTRATION-SETUP.md`.
+
+- Use the shared red-and-white brush wordmark throughout public pages and invitation. Keep public copy short, action-led and consistent with the published season; retain complete competition terms and explicit photo consent. Keep registration form copy aligned with the published season without changing question titles or consent answer.

@@ -4,7 +4,7 @@
 
 - Public invitation: https://sosonglinsaid.github.io/the-arena-2027/invite/
 - Explore opens the existing home page in a new tab, preserving the invitation. The existing data-driven Competitors, Rankings and Hall of Fame remain unchanged.
-- RM1,000 total programme budget is four independent RM250 quarter champion prizes, not RM1,000 paid to one winner.
+- Public invitation and form: Season 01 (Jan–Mar 2027), RM500 total prize pool. Keep later seasons private.
 - The Accept button reads `competition.registrationUrl` from the existing live, read-only API. It is intentionally inactive until the actual registration form is published and connected. No placeholder form or fabricated registrations.
 - Registration does not change the six-column players schema: id, displayName, department, avatarUrl, active, recordType.
 - This is an owner-operated setup. Google Forms and the script editor must be signed in as the owner. The code repository itself cannot execute Apps Script or create a file-upload question. The one-time setup below does that.

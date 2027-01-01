@@ -43,7 +43,7 @@ async function initArena(){
       q('#match-art').setAttribute('aria-label',opening?'Opening challenge promotional artwork':'Challenge artwork');
       q('#match-state').textContent=done(match)?'RESULTS PUBLISHED':'ANNOUNCED';
       q('#match-title').textContent=match.title;
-      q('#match-description').textContent=opening&&match.description===ArenaData.openingMatch.description?'Practice for one week. Compete in three official rounds.':match.description||'Details to be announced.';
+      q('#match-description').textContent=opening&&match.description===ArenaData.openingMatch.description?'7 days to practice. 3 official rounds.':match.description||'Details to be announced.';
       q('#match-date').textContent=ArenaData.matchDate(match.scheduledAt);
       q('#match-format').textContent=opening?'OFFLINE · 3 ROUNDS':match.week===6?'GRAND FINAL · 2× POINTS':'SEASON CHALLENGE';
       q('#opening-details').hidden=!opening;
