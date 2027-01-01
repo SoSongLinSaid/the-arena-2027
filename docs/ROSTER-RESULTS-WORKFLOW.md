@@ -53,7 +53,7 @@ A result must not appear in public rankings until it is verified and published. 
 5. Organiser publishes the result; public rankings update from published results only.
 
 ## Confirmed S01 ranking and selection policy
-Follow [Season 01 Rules & Operations](SEASON-01-RULES.md). RM500 prize pool, six distinct games in two-week rounds, best four regular scores plus double final plus 20 completion points. Do not award cash for attendance or improvement. Match positions (legacy `week`) must be unique 1–6 for S01. Preserve other season records. Publish selector details only when confirmed by the organiser.
+Follow [Season 01 Rules & Operations](SEASON-01-RULES.md). RM500 prize pool, six distinct games in two-week rounds, best four regular scores plus double final plus 20 completion points. Do not award cash for regular rounds, attendance or improvement. The only cash prizes are planned season podium awards, subject to the published terms. Match positions (legacy `week`) must be unique 1–6 for S01. Preserve other season records. Publish player selector details only for source rounds 1–4 and only when confirmed by the organiser. The organiser alone selects the final.
 
 ## MVP implementation sequence
 1. Finalise the roster fields and collect the approved competitor list.

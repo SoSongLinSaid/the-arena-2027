@@ -23,3 +23,5 @@
 /* Compact invitation layout; keep the logo, prize and two actions prominent. */
 .letter{padding:clamp(22px,4vw,42px)}.letter-top{padding-bottom:18px}.challenge-copy{margin:18px 0;line-height:1.55}.prize{padding:14px 0}.legend{margin:11px 0 18px}.explore{padding:17px 0}.explore p{margin:6px 0 10px}.decision{padding:17px 0 0}.primary{margin-top:10px}.registration-status{margin:7px 0 5px}.action{min-height:48px}.sealed-copy{margin:15px 0 24px}
 @media(max-width:520px){.letter{padding:22px 20px}.letter-top{padding-bottom:16px}.letter h1{font-size:clamp(40px,10.5vw,60px)}.prize strong{font-size:56px}.prize{gap:8px}.letter h2{font-size:24px}.letter-logo{width:132px}}
+
+.invitation-terms{font-size:13px;line-height:1.5;color:#c1c2c8;margin:9px 0}.invitation-terms a{color:var(--chalk);text-decoration:underline;text-underline-offset:3px}

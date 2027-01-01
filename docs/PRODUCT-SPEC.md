@@ -1,12 +1,12 @@
 # THE ARENA 2027 — Product Requirements
 
 ## Product goal
-A browsable internal competition website for invitation-only department game challenges and four independent quarterly championships.
+An invitation-only independent personal gaming competition, unaffiliated with any company. Public Season 01 only; preserve the internal multi-season backend.
 
 ## Confirmed direction
 - Project name: THE ARENA 2027.
 - Tagline: NO MERCY. ONLY RANK.
-- Four independent quarterly seasons with flexible challenge schedules. No fixed number of games.
+- Public Season 01: six different games, two weeks per round, five regular rounds and an organiser-selected final.
 - Public browsing without employee login. A separate invitation allows invited challengers to self-register via Google Forms (Google sign-in required for photo upload).
 - The organiser maintains and moderates the competitor roster; consented submissions can populate it automatically.
 - Challengers submit a display name and department code for public display, subject to organiser review. A private Avatar Forge process may generate the public avatar after consent.
@@ -17,24 +17,24 @@ A browsable internal competition website for invitation-only department game cha
 - Challenge pages include descriptions, rules, and optional tutorial videos.
 - Results feed individual scores and leaderboards.
 - Quarterly standings only; points reset each quarter, and there is no annual overall championship.
-- Confirmed total programme budget: RM1,000, split equally as RM250 to the highest total-points competitor of each quarter.
+- Planned Season 01 RM500 pool: RM300 / RM150 / RM50 season podium only; no per-round prizes. Personal contribution conditional on verified season outcome and published terms.
 - Initial repository: SoSongLinSaid/the-arena-2027.
 
 ## Proposed pages
 ### Home
-Intro explaining the invited gaming competition, how to join/play/earn points, current season, announced game list, four RM250 prizes, and a data-dependent season leaderboard preview.
+Intro explaining the invited gaming competition, how to join/play/earn points, current season, announced game list, planned season podium prizes, selector and collapsed terms.
 
 ### Match detail
 Match title, how to play, rules, tutorial video, schedule, status, and results once published.
 
 ### Leaderboard
-Quarter selector, current leader or completed champion, RM250 season prize, rank, competitor, match count, and season Arena Points; no annual aggregation.
+Season 01 only, current leader or completed champion, planned prize pool, rank, competitor, match count and Arena Points; no annual aggregation.
 
 ### Season page
 Quarterly match history, season leaderboard, champion, and awards.
 
 ### Hall of Fame
-A vertical timeline ordered by season and match week, showing at most the top five officially published finishers per match. The ranking page shows independent season standings.
+Not included in the public site.
 
 ## Opening challenge — S01, Week 01
 - Flappy Bird, using the designated external game at https://flappybird.io/.
@@ -51,8 +51,8 @@ A vertical timeline ordered by season and match week, showing at most the top fi
 - See [Google Sheets Setup](GOOGLE-SHEETS-SETUP.md) and [Admin Architecture](ADMIN-ARCHITECTURE.md).
 
 ## Decisions still required
-- Final scoring system and tie-breaker rules.
-- Exact game count, schedules, placement points and any future changes to the confirmed total-points rule.
+- Use confirmed season scoring and tie-break rules; see SEASON-01-RULES.md.
+- Confirm exact game titles, schedules and any future changes before publishing.
 - Final player roster, department labels, and approved public nicknames.
 - Match scheduling and publication workflow.
 - Whether the website is genuinely restricted to company users. A public JSON endpoint and public static website can be accessed by anyone who has the URL; confirm company policy before adding employee information.
@@ -61,6 +61,6 @@ A vertical timeline ordered by season and match week, showing at most the top fi
 - Home page clearly identifies the active season and current match.
 - Visitors can open match rules and tutorial links.
 - Leaderboard totals are calculated consistently from published results in the selected season only. Do not name a champion if a completed season still lacks match results or has tied top points.
-- Users can navigate between all four seasons.
+- Public navigation limited to Season 01 only.
 - Layout works on desktop and mobile.
 - No private credentials or restricted employee data are exposed.

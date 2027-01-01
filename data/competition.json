@@ -4,8 +4,9 @@
     "year": 2027,
     "tagline": "NO MERCY. ONLY RANK.",
     "currency": "MYR",
-    "prizeAllocationStatus": "confirmed",
-    "quarterPrizePool": 500
+    "prizeAllocationStatus": "planned_subject_to_terms",
+    "quarterPrizePool": 500,
+    "organiserType": "independent_individual"
   },
   "seasons": [
     {
@@ -76,17 +77,18 @@
       "Tie-break challenge"
     ],
     "seasonPrize": {
-      "champion": 250,
-      "runnerUp": 100,
-      "third": 50,
-      "regularRoundWinner": 20
+      "champion": 300,
+      "runnerUp": 150,
+      "third": 50
     },
     "selector": {
       "options": 3,
       "minOfficialAttempts": 3,
       "maxPrivilegesPerPlayer": 1,
-      "hours": 24
-    }
+      "hours": 24,
+      "lastSourceRound": 4
+    },
+    "finalGameSelection": "organiser"
   },
   "publication": {
     "lastUpdated": null,
