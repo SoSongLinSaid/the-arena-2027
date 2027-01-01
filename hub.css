@@ -86,3 +86,21 @@
   .hub-footer{padding:17px}
   .ranking-table{min-width:510px!important}
 }
+/* Keep the game CTA in the desktop first view and its own colours in the artwork. */
+.hub-hero{padding-top:30px;padding-bottom:30px}
+.hub-intro h1{font-size:clamp(54px,6.5vw,88px)}
+.hub-prize strong{font-size:clamp(84px,10vw,128px)}
+.hub-game-art.opening-art{background-image:url("assets/flight-day.webp");background-position:64% center}
+@media(min-width:1000px){
+  .hub-game{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .hub-game-art{height:auto;min-height:280px}
+  .hub-game-info{padding:20px}
+  .hub-game-info h3{font-size:40px}
+  .hub-game-facts{gap:12px}
+}
+@media(max-width:700px){
+  .hub-hero{padding-top:23px;padding-bottom:23px}
+  .hub-intro h1{font-size:clamp(49px,13vw,76px)}
+  .hub-prize strong{font-size:76px}
+  .hub-game-art.opening-art{background-position:center 46%}
+}
