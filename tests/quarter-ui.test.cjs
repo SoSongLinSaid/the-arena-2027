@@ -19,8 +19,8 @@ const nodes=new Map(),get=k=>{if(!nodes.has(k))nodes.set(k,node());return nodes.
  const rankingNodes=new Map(),rank=k=>{if(!rankingNodes.has(k))rankingNodes.set(k,node());return rankingNodes.get(k);};
  const rankingContext={document:{getElementById:rank},ArenaData:{...api,load:async()=>data},window:{location:{href:'https://example.test/results.html?season=S02',search:'?season=S02'}},URL,URLSearchParams};
  vm.createContext(rankingContext);vm.runInContext(fs.readFileSync('results.js','utf8'),rankingContext);await wait();
- assert.equal(rank('leader-points').textContent,'12');
- assert.equal(rank('season-prize').textContent,'RM250');
+ assert.equal(rank('leader-points').textContent,'100');
+ assert.equal(rank('season-prize').textContent,'RM500');
  assert.match(rank('match-results-list').innerHTML,/Flappy Bird/);
  assert.doesNotMatch(rank('match-results-list').innerHTML,/Quarter two challenge|Later challenge/);
  console.log('PASS: only Season 01 timeline and scored matches, ignores other season URL parameters');

@@ -10,29 +10,32 @@ All public records must be approved for public viewing. The published URL is not
 
 | Tab | Update | Required convention |
 |---|---|---|
-| competition | Competition metadata | Keep `MYR`, 2027. The confirmed website prize policy is RM250 per quarter (RM1,000 total); existing Sheet prize fields are legacy metadata. |
+| competition | Competition metadata | Keep `MYR`, 2027. The confirmed S01 pool is RM500; existing Sheet prize fields are legacy metadata. |
 | seasons | Quarterly season status | Use `S01`–`S04` and `planned`, `active`, `completed`. Set at most one active season. |
 | players | Add or update the roster | Unique ID (e.g. `P001`), public nickname, public department, optional HTTPS avatar URL, `active` = TRUE, `recordType` = `official`. |
-| matches | Publish an announced challenge | Unique match ID, season ID, legacy week/order slot 1–13 **within that season**. Multiple games may share a slot; no obligation to play every week. Fill title, description, rules separated by ` | `, optional HTTPS tutorial URL and date/time. Set `recordType` = `official` and `status` = `published` once ready. |
+| matches | Publish an announced challenge | Unique match ID, season ID, S01 legacy week field = unique round order 1–6, each game different, two weeks per round. Retain historical season slots. Fill title, description, rules separated by ` | `, optional HTTPS tutorial URL and date/time. Set `recordType` = `official` and `status` = `published` once ready. |
 | results | Enter one final score per competitor per match | Existing match ID and player ID, integer placement (1, 2, 3…), numeric non-negative points, `recordType` = `official`. Use `draft` until checked, then `published`. |
 | awards | Publish chosen award recipients | Unique award ID, season ID (`S01`–`S04`), published player ID, title, public description, `status` = `published`. |
-| scoring | Record approved scoring system | `status` = `pending` until approved. Points and tie-breakers are JSON text; example structure: `{"1":10,"2":8}` and `["Rule"]`. These examples are not the official scoring policy. |
+| scoring | Record approved scoring system | `status` = `confirmed` for S01; scoring policy is documented in Season 01 Rules. |
 
 ## First match: Flappy Bird
 
 The website already displays the owner-confirmed opening announcement (S01, week 1) even if the live API is temporarily unavailable. To publish the competition date and connect official results, create or update the **matches** row with ID `S01-E01`, seasonId `S01`, week `1`, title `Flappy Bird`, status `published`, recordType `official`. Use the existing correct match ID if a Flappy Bird row is already published. Leave scheduledAt blank until confirmed. Use that same match ID in results. Practice is at https://flappybird.io/.
 
-There will be three official in-person rounds. The final score method, tie-breakers and placement points are pending. Optional public columns `round1`, `round2`, `round3`, and `gameScore` can be added to the **results** tab for non-negative integer game scores. The existing `points` column is Arena Points and remains separate. Only populate gameScore when the organiser confirms the aggregation method. Do not publish results until placements and points are final.
+There will be three official in-person rounds. The raw game-score aggregation method is pending; placement points and season tie-breakers are confirmed. Optional public columns `round1`, `round2`, `round3`, and `gameScore` can be added to the **results** tab for non-negative integer game scores. The existing `points` column is Arena Points and remains separate. Only populate gameScore when the organiser confirms the aggregation method. Do not publish results until placements and points are final.
 
-The Hall of Fame automatically displays up to five official finishers per published match, in season/week order, with no sample data. It uses the same published results as Rankings. No new Sheet tab or Apps Script redeployment is needed for these optional headers.
+Ranking uses published official results only. No Hall of Fame. See [Season 01 Rules](SEASON-01-RULES.md) for optional selector fields and operational checks.
 
 ## For each announced challenge
 
 1. In `matches`, add a game with a unique ID and season/order slot, fill game information as draft, set `recordType` to `official`, then change status to `published` when ready. The game is now visible on Home; scores are still pending.
-2. Record results in `results` with `status` = `draft`. Review every result and ensure there is only one row per match/player pair, with correct placements and points. Confirm scoring policy before publishing.
-3. Change reviewed result status to `published`. Reload Rankings to check the challenge podium, full results and season totals. Only points in the selected quarter count; equal points share the same rank until a tie-break policy is implemented.
-4. At season end verify all official challenge results, resolve tied highest points using approved rules, and set the season status to `completed`. Publish the confirmed seasonal award if needed. The highest unique season total is shown as season champion and the prize is RM250.
+2. Record results in `results` with `status` = `draft`. Review every result and ensure there is only one row per match/player pair, with correct placements and points. Use the approved season scoring policy before publishing.
+3. Change reviewed result status to `published`. Reload Rankings to check the challenge podium, full results and season totals. The public standings use only S01 results and compute the best 4 + double final + completion points policy.
+4. At season end verify all official challenge results, resolve tied highest points using approved rules, and set the season status to `completed`. Publish the confirmed seasonal award if needed. Only after all six rounds have verified results, confirm the season podium (RM250/100/50). Each regular round winner receives RM20.
 5. The next season begins from zero; do not carry prior quarter points into new result rows.
+
+## Battlefield Selector
+Follow [Season 01 Rules & Operations](SEASON-01-RULES.md) to publish the next-game decision from the existing private Sheet. Players contact the organiser; the public site never writes to the Sheet.
 
 ## Important limitations
 

@@ -11,13 +11,13 @@
   const url = value => {try {const u=new URL(value);return u.protocol==='https:'?u.href:'';} catch {return '';}};
   const weekLabel = n => String(n).padStart(2,'0');
   // Owner-confirmed 2027 prize policy. Legacy Sheet metadata may still say pending.
-  const prizePolicy=Object.freeze({currency:'MYR',quarterPrize:250,total:1000,seasons:4});
+  const prizePolicy=Object.freeze({currency:'MYR',quarterPrize:500,champion:250,runnerUp:100,third:50,roundWinner:20,regularRounds:5,totalRounds:6,regularCount:4,finalMultiplier:2,attendancePoints:20,maxPoints:620});
   const quarterMonths=Object.freeze({1:'JAN — MAR',2:'APR — JUN',3:'JUL — SEP',4:'OCT — DEC'});
   // Public, owner-confirmed announcement, independent of the live results API.
   const openingMatch=Object.freeze({
     id:'S01-E01', seasonId:'S01', week:1, title:'Flappy Bird',
     description:'One tap changes everything. Train for one week, then compete in three official rounds at our in-person opening battle.',
-    rules:Object.freeze(['Practice for one week using the designated browser game.','Attend the in-person competition and complete three official rounds.','The organiser will record the official results. The scoring and points allocation will be confirmed based on the number of competitors.']),
+    rules:Object.freeze(['Practice for one week using the designated browser game.','Attend the in-person competition and complete three official rounds.','The organiser will record the official results. Season points follow the published placement-based scoring table.']),
     tutorialUrl:'', scheduledAt:'', status:'announced', practiceUrl:'https://flappybird.io/', format:'OFFLINE · 3 ROUNDS'
   });
   const isOpening=m=>!!m&&m.seasonId==='S01'&&m.week===1&&text(m.title).toLowerCase()==='flappy bird';
@@ -35,18 +35,88 @@
     const seasonIds=new Set(seasons.map(s=>s.id));
     const players=unique(raw.players.filter(p=>p&&official(p)&&p.active===true&&text(p.id)&&text(p.displayName)).map(p=>({id:text(p.id),displayName:text(p.displayName),department:text(p.department),avatarUrl:url(p.avatarUrl)})),p=>p.id);
     const playerIds=new Set(players.map(p=>p.id));
-    const matches=unique(raw.matches.filter(m=>m&&official(m)&&published(m)&&text(m.id)&&seasonIds.has(text(m.seasonId))&&Number.isInteger(number(m.week))&&number(m.week)>=1&&number(m.week)<=13&&text(m.title)).map(m=>({id:text(m.id),seasonId:text(m.seasonId),week:number(m.week),title:text(m.title),description:text(m.description),rules:(Array.isArray(m.rules)?m.rules:text(m.rules).split('|')).map(text).filter(Boolean),tutorialUrl:url(m.tutorialUrl),scheduledAt:text(m.scheduledAt),status:'published'})),m=>m.id);
+    const matches=unique(raw.matches.filter(m=>m&&official(m)&&published(m)&&text(m.id)&&seasonIds.has(text(m.seasonId))&&Number.isInteger(number(m.week))&&number(m.week)>=1&&number(m.week)<=13&&text(m.title)).map(m=>({id:text(m.id),seasonId:text(m.seasonId),week:number(m.week),title:text(m.title),description:text(m.description),rules:(Array.isArray(m.rules)?m.rules:text(m.rules).split('|')).map(text).filter(Boolean),tutorialUrl:url(m.tutorialUrl),scheduledAt:text(m.scheduledAt),status:'published',selectorPlayerId:text(m.selectorPlayerId),selectionOptions:unique(text(m.selectionOptions).split('|').map(text).filter(Boolean),x=>x.toLowerCase()),selectedGame:text(m.selectedGame),selectionDeadline:text(m.selectionDeadline),selectionStatus:text(m.selectionStatus).toLowerCase()})),m=>m.id);
     const matchIds=new Set(matches.map(m=>m.id));
-    const results=unique(raw.results.filter(r=>r&&official(r)&&published(r)&&matchIds.has(text(r.matchId))&&playerIds.has(text(r.playerId))&&Number.isInteger(number(r.placement))&&number(r.placement)>0&&Number.isFinite(number(r.points))&&number(r.points)>=0).map(r=>({matchId:text(r.matchId),playerId:text(r.playerId),placement:number(r.placement),points:number(r.points),round1:score(r.round1),round2:score(r.round2),round3:score(r.round3),gameScore:score(r.gameScore)})),r=>JSON.stringify([r.matchId,r.playerId]));
-    const awards=unique(raw.awards.filter(a=>a&&published(a)&&text(a.id)&&playerIds.has(text(a.playerId))&&text(a.title)&&(seasonIds.has(text(a.seasonId))||text(a.seasonId)==='ANNUAL')).map(a=>({id:text(a.id),seasonId:text(a.seasonId),playerId:text(a.playerId),title:text(a.title),description:text(a.description)})),a=>a.id);
+    const results=unique(raw.results.filter(r=>r&&official(r)&&published(r)&&matchIds.has(text(r.matchId))&&playerIds.has(text(r.playerId))&&Number.isInteger(number(r.placement))&&number(r.placement)>0&&Number.isFinite(number(r.points))&&number(r.points)>=0).map(r=>({matchId:text(r.matchId),playerId:text(r.playerId),placement:number(r.placement),points:number(r.points),round1:score(r.round1),round2:score(r.round2),round3:score(r.round3),gameScore:score(r.gameScore),attemptCount:score(r.attemptCount),selectorEligible:!['false','0','no'].includes(text(r.selectorEligible).toLowerCase())})),r=>JSON.stringify([r.matchId,r.playerId]));
+    const awards=unique(raw.awards.filter(a=>a&&published(a)&&text(a.id)&&playerIds.has(text(a.playerId))&&text(a.title)&&(seasonIds.has(text(a.seasonId))||text(a.seasonId)==='ANNUAL')).map(a=>({id:text(a.id),seasonId:text(a.seasonId),playerId:text(a.playerId),title:text(a.title),description:text(a.description),awardType:text(a.awardType).toLowerCase()})),a=>a.id);
     return {competition:raw.competition,seasons,players,matches,results,awards,scoring:raw.scoring||{},publication:raw.publication||{}};
   }
+  // S01 standings are derived from verified placements, not incomparable game scores
+  // or stale legacy Sheet points. Other seasons keep their historical points.
+  const basePoints=rank=>rank<=10?110-rank*10:5;
+  function roundResults(data,matchId){
+    const match=data.matches.find(m=>m.id===matchId);
+    const rows=data.results.filter(r=>r.matchId===matchId).sort((a,b)=>a.placement-b.placement);
+    if(!match||match.seasonId!=='S01'||match.week>6)return rows;
+    const multiplier=match.week===6?prizePolicy.finalMultiplier:1;
+    const groups=new Map();
+    rows.forEach(r=>{if(!groups.has(r.placement))groups.set(r.placement,[]);groups.get(r.placement).push(r);});
+    return rows.map(r=>{
+      const tied=groups.get(r.placement).length;
+      const average=Array.from({length:tied},(_,i)=>basePoints(r.placement+i)).reduce((a,b)=>a+b,0)/tied;
+      return {...r,points:Math.round(average*multiplier*100)/100,weight:multiplier};
+    });
+  }
+  const roundSlots=data=>data.matches.filter(m=>m.seasonId==='S01'&&m.week>=1&&m.week<=6);
+  const fmt=n=>Math.round(n*100)/100;
   function standings(data,seasonId) {
+    if(seasonId==='S01'){
+      const matches=roundSlots(data);
+      const rows=data.players.map(p=>{
+        const entries=matches.flatMap(m=>roundResults(data,m.id).filter(r=>r.playerId===p.id).map(r=>({...r,round:m.week})));
+        const byRound=new Map();
+        entries.forEach(r=>{if(!byRound.has(r.round)||byRound.get(r.round).points<r.points)byRound.set(r.round,r);});
+        const uniqueRounds=[...byRound.values()];
+        const regular=uniqueRounds.filter(r=>r.round<=5).sort((a,b)=>b.points-a.points);
+        const bestRegular=regular.slice(0,4).reduce((sum,r)=>sum+r.points,0);
+        const final=uniqueRounds.find(r=>r.round===6)?.points||0;
+        const attendance=uniqueRounds.length===6?prizePolicy.attendancePoints:0;
+        const finishes=[1,2,3].map(i=>uniqueRounds.filter(r=>r.placement===i).length);
+        const points=fmt(bestRegular+final+attendance);
+        return {...p,points,matches:uniqueRounds.length,bestRegular:fmt(bestRegular),final,attendance,finishes};
+      }).filter(p=>p.matches);
+      const compare=(a,b)=>b.points-a.points||b.finishes[0]-a.finishes[0]||b.finishes[1]-a.finishes[1]||b.finishes[2]-a.finishes[2];
+      rows.sort((a,b)=>compare(a,b)||a.displayName.localeCompare(b.displayName));
+      return rows.map((p,i)=>({...p,rank:i&&compare(rows[i-1],p)===0?rows.findIndex(r=>compare(r,p)===0)+1:i+1}));
+    }
     const matchIds=new Set(data.matches.filter(m=>!seasonId||seasonId==='ANNUAL'||m.seasonId===seasonId).map(m=>m.id));
     const sums=new Map();
     data.results.filter(r=>matchIds.has(r.matchId)).forEach(r=>{const s=sums.get(r.playerId)||{points:0,matches:0}; s.points+=r.points;s.matches++;sums.set(r.playerId,s);});
     const rows=data.players.filter(p=>sums.has(p.id)).map(p=>({...p,...sums.get(p.id)})).sort((a,b)=>b.points-a.points||a.displayName.localeCompare(b.displayName));
     return rows.map((p,i)=>({...p,rank:i&&p.points===rows[i-1].points?rows.slice(0,i).findIndex(r=>r.points===p.points)+1:i+1}));
+  }
+  function validAttemptCount(result){
+    return result.attemptCount??[result.round1,result.round2,result.round3].filter(n=>n!==null&&n!==undefined).length;
+  }
+  // Selectors are published by the organiser in the existing matches Sheet.
+  // A tie for the lowest eligible placement requires an organiser decision.
+  function selectorCandidates(data,match,used=new Set()){
+    if(!match||match.seasonId!=='S01'||match.week>=6)return [];
+    const eligible=roundResults(data,match.id).filter(r=>r.selectorEligible&&validAttemptCount(r)>=3&&!used.has(r.playerId));
+    if(!eligible.length)return [];
+    const worst=Math.max(...eligible.map(r=>r.placement));
+    return eligible.filter(r=>r.placement===worst);
+  }
+  function battlefieldSelections(data){
+    const used=new Set(),played=new Set(),selections=[];
+    for(const match of roundSlots(data).sort((a,b)=>a.week-b.week)){
+      played.add(match.title.toLowerCase());
+      if(match.week>=6||!['open','selected','admin'].includes(match.selectionStatus))continue;
+      const options=match.selectionOptions||[];
+      if(options.length!==3||options.some(o=>played.has(o.toLowerCase())))continue;
+      const candidates=selectorCandidates(data,match,used);
+      const player=candidates.find(r=>r.playerId===match.selectorPlayerId);
+      const deadline=new Date(match.selectionDeadline);
+      const chosen=options.find(o=>o.toLowerCase()===match.selectedGame.toLowerCase());
+      if(!roundResults(data,match.id).length||!Number.isFinite(deadline.getTime()))continue;
+      if(match.selectionStatus!=='admin'&&!player)continue;
+      if(match.selectionStatus!=='open'&&!chosen)continue;
+      // For an organiser fallback, retain an eligible player if one was awarded
+      // the privilege and timed out; do not create a fake selector.
+      if(player)used.add(player.playerId);
+      selections.push({matchId:match.id,round:match.week,nextRound:match.week+1,playerId:player?.playerId||null,options,selectedGame:match.selectionStatus==='open'?'':chosen||'',deadline:match.selectionDeadline,status:match.selectionStatus});
+    }
+    return selections;
   }
   // The legacy "week" field establishes match order, not a fixed schedule.
   function seasonMatches(data,seasonId,includeAnnouncement=false){
@@ -63,9 +133,9 @@
     const leaders=totals.filter(p=>p.rank===1);
     const completed=text(season?.status).toLowerCase()==='completed';
     // A completed season with unresolved tied points must not claim a winner.
-    const allScored=matches.length>0&&scored.size===matches.length;
+    const allScored=seasonId==='S01'?matches.length===6&&new Set(matches.map(m=>m.week)).size===6&&scored.size===6:matches.length>0&&scored.size===matches.length;
     const state=!leaders.length?'empty':completed&&!allScored?'pending':leaders.length>1?(completed?'tied-completed':'tied'):(completed?'champion':'leader');
-    return {season,matches,scoredCount:scored.size,totals,leaders,state,prize:prizePolicy.quarterPrize};
+    return {season,matches,scoredCount:scored.size,totals,leaders,state,prize:seasonId==='S01'?prizePolicy.quarterPrize:season?.prizePool||250};
   }
   function defaultRankingSeason(data,preferredId,now){
     if(data.seasons.some(s=>s.id===preferredId))return preferredId;
@@ -94,11 +164,11 @@
   // Public Gaming Hub is intentionally pinned to the organiser-announced season.
   const publicSeasonId='S01';
   function publicView(data){
-    const matches=data.matches.filter(m=>m.seasonId===publicSeasonId);
+    const matches=roundSlots(data);
     const ids=new Set(matches.map(m=>m.id));
     return {...data,seasons:data.seasons.filter(s=>s.id===publicSeasonId),matches,
       results:data.results.filter(r=>ids.has(r.matchId)),
-      awards:data.awards.filter(a=>a.seasonId===publicSeasonId)};
+      awards:data.awards.filter(a=>a.seasonId===publicSeasonId&&!/attendance|survivor|comeback|improv|全勤|进步/i.test([a.title,a.awardType].join(' ')))};
   }
   function publicAvailability(data){
     const view=publicView(data);
@@ -136,6 +206,6 @@
     });
     return pending;
   }
-  window.ArenaData={publicSeasonId,publicView,publicAvailability,load,normalize,standings,currentSeason,safe,weekLabel,url,openingMatch,isOpening,announcedMatches,hallOfFame,matchDate,pageAvailability,prizePolicy,quarterMonths,seasonMatches,seasonSummary,defaultRankingSeason};
+  window.ArenaData={roundResults,selectorCandidates,battlefieldSelections,publicSeasonId,publicView,publicAvailability,load,normalize,standings,currentSeason,safe,weekLabel,url,openingMatch,isOpening,announcedMatches,hallOfFame,matchDate,pageAvailability,prizePolicy,quarterMonths,seasonMatches,seasonSummary,defaultRankingSeason};
 })();
 

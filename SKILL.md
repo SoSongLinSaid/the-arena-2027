@@ -13,13 +13,14 @@ Design and build a browser-based internal department competition platform. Emplo
 - Do not publish confidential employee or company information.
 - Treat unconfirmed rules as configurable, not fixed requirements.
 
-## Competition model
-- Annual programme: 2027.
-- Four independent quarterly seasons with flexible, organiser-announced games and dates. No fixed 13-game or 52-game requirement.
-- Each season has its own leaderboard and champion.
-- Points reset each quarter; no annual overall ranking, annual final or carry-over prize.
-- Confirmed annual programme prize budget: RM1,000, split into four RM250 prizes for the highest-scoring competitor of each season.
-- Placement points, individual game rules and tie-breakers still require owner confirmation. Do not declare a unique champion while final results or a tie remain unresolved.
+## Competition model — confirmed 2027-01-01
+- Publish only Season 01 (Jan–Mar 2027). Preserve the internal multi-season data architecture and historical data; do not publish annual planning or annual prize totals. Points reset each season.
+- Season 01 has six different games, one every two weeks. Rounds 1–5 are regular games, Round 6 is a new Grand Final game. Publish games and exact dates only after organiser confirmation.
+- RM500 total: season champion RM250, runner-up RM100, third RM50, and Round 1–5 champions RM20 each. No cash attendance award, best-improvement award, Hall of Fame, lottery or elimination. Retain the 20-point completion bonus only.
+- Normal placement points: 1–10 = 100,90,80,70,60,50,40,30,20,10; 11+ = 5 for verified participation; absence = 0. Grand Final ×2. Average the points for occupied tied places. Calculate season total as best four of first five + final points + 20 for all six valid results (maximum 620). Season ties compare total firsts, seconds, thirds, then organiser-run tie-break. Confirm prize ties before payout. Never declare a champion before all six results and adjudication are complete.
+- Unlimited practice; default unlimited official attempts, highest verified score, unless game-specific rules override. Preserve Flappy Bird's confirmed one-week practice and three official in-person rounds; organiser still determines raw game score aggregation.
+- **The Underdog’s Choice / Battlefield Selector:** lowest-ranked eligible verified finisher from each of Rounds 1–5 selects the next round's game (including final) from three organiser-approved unplayed options. Require ≥3 valid official attempts. One privilege per player per season; skip prior recipients and disqualified/nonparticipating players. Resolve lowest-place ties fairly with organiser adjudication. Give 24 hours after notification; if no eligible recipient or time expires, organiser chooses. Avoid humiliating labels. Publish choices only from official records; prevent deliberate underperformance with evidence-based review.
+- Maintain a candidate game pool; remove chosen games and add new ones, varying skill types for fairness. Keep selection and score publication admin-only. See `docs/SEASON-01-RULES.md` for running the policy, data entry and edge cases.
 
 ## Visual identity — approved direction
 **Dark Cinematic Esports Tournament.** This is the approved design direction. Keep the shared site shell dark. Game-specific artwork, match cards and guides can adopt each game's own colours and visual style.
@@ -62,27 +63,18 @@ Design and build a browser-based internal department competition platform. Emplo
 Read `docs/DESIGN-SKILLS.md` for upstream links, installation guidance, responsibilities, and the required page workflow. External skills must not override this project brief or its approved Dark Cinematic direction.
 
 ## Experience and information architecture
-1. Home / Current Season — invitation-friendly introduction, how to compete, scheduled challenges, confirmed prize breakdown and leaderboard preview.
-2. Challenge Detail — title, description, rules, tutorial video, schedule, and published results.
-3. Leaderboard — player totals, rank, score changes, and season filter.
-4. Season Overview — match timeline and quarterly standings.
-5. Hall of Fame — chronological vertical timeline of published match records; show at most five official finishers per match.
-
-## Core homepage modules
-- Cinematic hero with a clear explanation of the invited gaming competition and quarterly RM250 prize.
-- Announced games and the current challenge as the primary interactive focus.
-- Clear route to rules and tutorial.
-- Quarter selection and an actual announced challenge list, without placeholder weeks.
-- Current season prize pool, using confirmed figures only.
-- Top competitors and link to the full leaderboard.
-- Announced challenge and official result status.
+1. Home — concise Season 01 intro, RM500 prize pool, current game, actual announced timeline, Battlefield Selector and collapsed competition terms.
+2. Ranking — only when verified S01 results exist; standings, gaps to next rank, score report and published selector.
+3. Competitors — only when official active players exist.
+4. Challenge details — entered from the game card, not a main nav item.
+- Only Home, Ranking and Competitors in primary navigation. No Hall of Fame or public season picker. Preserve approved red-white brush logo, dark shell, game-specific colors and invitation registration flow.
 
 ## Data model direction
 Initial prototype may use Google Sheets as a managed source. Suggested logical tables:
 - Players: stable player ID, display name, optional team or department, optional avatar URL, active status.
 - Seasons: season ID, year, quarter, start date, end date, status, prize pool.
-- Matches: match ID, season ID, week number, title, description, rules, tutorial URL, scheduled date, status.
-- Results: match ID, player ID, placement, points, result status.
+- Matches: match ID, season ID, round order (legacy week field), title, description, rules, tutorial URL, scheduled date, status; optional selectorPlayerId, selectionOptions, selectionDeadline, selectionStatus, selectedGame.
+- Results: match ID, player ID, placement, points, result status, optional attemptCount and selectorEligible.
 - Awards: season ID, player ID, award type, prize amount, publication status.
 Do not expose private sheet credentials in frontend JavaScript. Use a safe read-only published data source or a server-side/API layer. Validate and sanitize all displayed content.
 
@@ -110,7 +102,7 @@ Do not expose private sheet credentials in frontend JavaScript. Use a safe read-
 - Maintain readable contrast and keyboard-accessible controls.
 - Use semantic HTML and descriptive labels.
 - Support small screens without horizontal overflow.
-- Provide loading and error states for data-driven components. Hide data-dependent public navigation until official data exists: Competitors needs at least one active official player, Rankings needs a verified published result, and Hall of Fame needs a published top-five record. Hide the homepage ranking preview for seasons with no standings. Direct visits to unavailable pages return to Home only after a successful live-data response confirms the absence of data.
+- Provide loading and error states for data-driven components. Hide data-dependent public navigation until official data exists: Competitors needs at least one active official player, Rankings needs a verified published result; Hall of Fame is never in public navigation. Never expose other seasons in public pages. Direct visits to unavailable pages return to Home only after a successful live-data response confirms the absence of data.
 - Test the site at common desktop and mobile viewport sizes.
 
 ## Working method

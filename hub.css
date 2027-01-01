@@ -104,3 +104,38 @@
   .hub-prize strong{font-size:76px}
   .hub-game-art.opening-art{background-position:center 46%}
 }
+
+/* Compact, responsive season rules and verified game-selection announcement. */
+.hub-rule-section{margin-top:24px;display:grid;gap:12px}
+.hub-special{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px;align-items:center;padding:24px 26px;border:1px solid #56343b;background:linear-gradient(120deg,#1c141a,#121419)}
+.hub-special .hub-kicker{margin:0 0 9px;color:#ed626d}
+.hub-special h2{font:800 clamp(28px,4vw,42px)/1 var(--display);margin:0;overflow-wrap:anywhere}
+.hub-special h2 em{font-style:normal;color:#f04450}
+.hub-special p:not(.hub-kicker){font-size:15px;line-height:1.55;color:#c4c4ca;margin:10px 0 0;max-width:55ch}
+.selector-live{min-width:0;border-left:1px solid #67414a;padding-left:20px;width:min(100%,285px)}
+.selector-label{font:600 12px var(--mono);display:block;color:var(--gold);margin-bottom:5px}
+.selector-live strong,.round-selector strong{font:800 25px/1.1 var(--display);display:block;overflow-wrap:anywhere}
+.selector-live ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:4px}
+.selector-live li{font-size:13px;background:#101116;padding:7px 10px;overflow-wrap:anywhere;border:1px solid var(--line)}
+.selector-live li.chosen{border-color:var(--gold);color:var(--gold)}
+.hub-rule-details{border:1px solid var(--line);background:#14161b}
+.hub-rule-details summary{padding:17px 23px;list-style:none;display:flex;justify-content:space-between;gap:12px;cursor:pointer;font:700 16px var(--display);letter-spacing:.06em}
+.hub-rule-details summary::-webkit-details-marker{display:none}
+.hub-rule-details summary span{color:var(--red)}
+.hub-rule-details[open] summary span{transform:rotate(45deg)}
+.rule-content{padding:0 23px 22px;max-width:78ch;font-size:15px;line-height:1.65;color:#c6c7ce}
+.rule-content h3{font:800 23px var(--display);color:#f2f2f2;margin:23px 0 6px}
+.rule-content ul{padding-left:20px}
+.rule-content li{margin-bottom:6px}
+.prize-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.prize-grid div{border:1px solid var(--line);padding:10px;display:grid;gap:3px}
+.prize-grid small{font-size:12px}
+.prize-grid strong{font:800 25px var(--display);color:var(--gold)}
+.points-scroll{overflow-x:auto}
+.points-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.points-table th,.points-table td{padding:7px 12px;border-bottom:1px solid var(--line);text-align:left}
+.points-table th{color:#eee;background:#1c1e24;font-weight:600}
+.rank-gap{display:block;color:#aeb0b8;font:10px/1.4 var(--mono);margin-top:5px;white-space:nowrap}
+.round-selector{border:1px solid #704249;background:#25191d;padding:14px;margin:16px 0}
+.round-selector p{margin:5px 0 0;color:#c6c7ce;font-size:13px}
+@media(max-width:700px){.hub-special{grid-template-columns:1fr;padding:20px}.selector-live{border-left:0;border-top:1px solid #67414a;padding:15px 0 0;width:100%}.hub-rule-details summary{padding:15px}.rule-content{padding:0 15px 16px}.prize-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hub-prize p{line-height:1.55;font-size:11px}}

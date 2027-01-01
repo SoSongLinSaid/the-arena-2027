@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#08090c">
-  <meta name="description" content="THE ARENA Season 01 — play games, earn points and compete for RM250. January–March 2027.">
+  <meta name="description" content="THE ARENA Season 01 — play games, earn points and compete for RM500. January–March 2027.">
   <title>THE ARENA 2027 — No Mercy. Only Rank.</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,8 +12,8 @@
   <link rel="stylesheet" href="styles.css?v=20270101-logo">
   <link rel="stylesheet" href="flight.css">
   <link rel="stylesheet" href="quarter.css?v=20261231-quarter">
-  <script src="arena-data.js?v=gaming-hub-1" defer></script><script src="app.js?v=gaming-hub-1" defer></script>
-<link rel="stylesheet" href="hub.css?v=1">
+  <script src="arena-data.js?v=season01-rules-2" defer></script><script src="app.js?v=season01-rules-2" defer></script>
+<link rel="stylesheet" href="hub.css?v=2">
 </head>
 <body class="gaming-hub">
 <header class="site-header hub-header">
@@ -33,17 +33,17 @@
       <p>Invitation-only gaming competition. Play against colleagues and earn Arena Points.</p>
     </div>
     <div class="hub-prize">
-      <span>SEASON CHAMPION PRIZE</span>
-      <strong><small>RM</small>250</strong>
-      <p>Highest total points wins.</p>
+      <span>SEASON PRIZE POOL</span>
+      <strong><small>RM</small>500</strong>
+      <p>RM250 champion · RM100 runner-up · RM50 third<br>RM20 × 5 round winners</p>
     </div>
   </section>
   <section class="hub-flow" aria-label="How it works">
-    <div><strong>PLAY</strong><span>Compete in games</span></div>
+    <div><strong>PLAY</strong><span>New game every 2 weeks</span></div>
     <span class="hub-arrow" aria-hidden="true">→</span>
-    <div><strong>RANK</strong><span>Collect points</span></div>
+    <div><strong>RANK</strong><span>Best 4 + double final</span></div>
     <span class="hub-arrow" aria-hidden="true">→</span>
-    <div><strong>WIN</strong><span>Finish on top</span></div>
+    <div><strong>WIN</strong><span>Round & season prizes</span></div>
   </section>
   <section id="match" class="hub-matches" aria-labelledby="match-heading">
     <div class="hub-section-heading"><h2 id="match-heading">CURRENT <em>MATCH</em></h2><span id="home-data-status" role="status">Updating…</span></div>
@@ -62,9 +62,21 @@
       <aside class="hub-timeline" aria-labelledby="timeline-heading">
         <h2 id="timeline-heading">SEASON TIMELINE</h2>
         <div id="timeline-track" class="hub-rounds"><button class="hub-round current" type="button" aria-pressed="true" disabled><b>01</b><span>Flappy Bird<small>Announced</small></span></button></div>
-        <p>More games revealed as announced.</p>
+        <p>6 rounds · Grand Final ×2<br>New games revealed as selected.</p>
       </aside>
     </div>
+  </section>
+  <section class="hub-rule-section" aria-labelledby="selector-title">
+    <div class="hub-special"><div><p class="hub-kicker">THE UNDERDOG’S CHOICE</p><h2 id="selector-title">CHOOSE THE NEXT <em>BATTLEFIELD.</em></h2><p>The lowest-ranked eligible competitor chooses the next game from three organiser-approved options. Every round is a new chance.</p></div><div id="battlefield-status" class="selector-live" hidden aria-live="polite"></div></div>
+    <details class="hub-rule-details" id="season-rules"><summary>COMPETITION RULES &amp; TERMS <span>+</span></summary>
+      <div class="rule-content"><h3>Season 01 · Jan–Mar 2027</h3><p>Free, invitation-only competition. Six different games, one every two weeks. Dates and game-specific rules are announced by the organiser. No elimination.</p>
+      <h3>Prize pool · RM500</h3><div class="prize-grid"><div><small>Champion</small><strong>RM250</strong></div><div><small>Runner-up</small><strong>RM100</strong></div><div><small>Third</small><strong>RM50</strong></div><div><small>Round 1–5 winner</small><strong>RM20 each</strong></div></div>
+      <h3>Arena Points</h3><p>Best four of the first five rounds + double points in Round 6 + 20 points for completing all six. A missed round earns zero. Maximum: 620 points. No attendance or improvement cash prizes.</p>
+      <div class="points-scroll"><table class="points-table"><thead><tr><th>Place</th><th>Rounds 1–5</th><th>Round 6</th></tr></thead><tbody><tr><td>1</td><td>100</td><td>200</td></tr><tr><td>2</td><td>90</td><td>180</td></tr><tr><td>3</td><td>80</td><td>160</td></tr><tr><td>4</td><td>70</td><td>140</td></tr><tr><td>5</td><td>60</td><td>120</td></tr><tr><td>6</td><td>50</td><td>100</td></tr><tr><td>7</td><td>40</td><td>80</td></tr><tr><td>8</td><td>30</td><td>60</td></tr><tr><td>9</td><td>20</td><td>40</td></tr><tr><td>10</td><td>10</td><td>20</td></tr><tr><td>11+</td><td>5</td><td>10</td></tr></tbody></table></div>
+      <p>Equal scores share the average points of the occupied places. Season ties compare counts of first, second and third places, then a tie-break challenge. Cash prize ties require an organiser-approved tie-break before payout.</p>
+      <h3>Battlefield Selector</h3><ul><li>The lowest eligible verified finisher in Rounds 1–5 chooses the next game, including the Grand Final.</li><li>Complete at least three valid attempts. Practice scores never count as official attempts; non-participants and disqualified competitors are ineligible.</li><li>One selection privilege per season. If already used, pass it to the next-lowest eligible finisher. The organiser resolves ties for selection fairly.</li><li>Choose within 24 hours of notification from three different, unplayed, organiser-approved games. Contact the organiser privately; the confirmed decision will be published here. If no eligible selector or the deadline passes, the organiser chooses.</li><li>No deliberate underperformance or score manipulation; the organiser may revoke selection eligibility based on evidence.</li></ul>
+      <h3>Fair play &amp; verification</h3><p>Unlimited practice and, unless a match specifies otherwise, unlimited official attempts; the highest verified score counts. The opening match has three official in-person rounds. Use the designated version and device rules. Bots, macros, tampering, submitting another player’s score and other cheating are prohibited. The organiser may request evidence and reject or disqualify invalid submissions.</p><p>Published dates and deadlines use Malaysia time. Submit disputes within 48 hours of result publication; prizes are paid within seven days of verified final results. Significant technical issues may require an announced extension, restart or cancellation. Participation must not interfere with work or company policy. Only approved display names, scores and rankings are published.</p></div>
+    </details>
   </section>
 </main>
 <footer class="hub-footer">THE ARENA · SEASON 01</footer>
