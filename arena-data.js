@@ -16,9 +16,9 @@
   // Public, owner-confirmed announcement, independent of the live results API.
   const openingMatch=Object.freeze({
     id:'S01-E01', seasonId:'S01', week:1, title:'Flappy Bird',
-    description:'One tap changes everything. Train for one week, then compete in three official rounds at our in-person opening battle.',
-    rules:Object.freeze(['Practice for one week using the designated browser game.','Attend the in-person competition and complete three official rounds.','The organiser will record the official results. Season points follow the published placement-based scoring table.']),
-    tutorialUrl:'', scheduledAt:'', status:'announced', practiceUrl:'https://flappybird.io/', format:'OFFLINE · 3 ROUNDS'
+    description:'One tap changes everything. Train for one week, then compete in three official in-person rounds on mobile phones only.',
+    rules:Object.freeze(['Practice for one week using the designated browser game.','Attend the in-person competition and complete three official rounds on a mobile phone only. Computers and laptops are not permitted.','Absent players receive zero Arena Points and no participation credit for the missed match.','The organiser will record the official results. Season points follow the published placement-based scoring table.']),
+    tutorialUrl:'', scheduledAt:'', status:'announced', practiceUrl:'https://flappybird.io/', format:'MOBILE ONLY · 3 ROUNDS'
   });
   const isOpening=m=>!!m&&m.seasonId==='S01'&&m.week===1&&text(m.title).toLowerCase()==='flappy bird';
   // Announcements are for browsing only, never used to validate or fabricate results.
@@ -37,7 +37,11 @@
     const playerIds=new Set(players.map(p=>p.id));
     const matches=unique(raw.matches.filter(m=>m&&official(m)&&published(m)&&text(m.id)&&seasonIds.has(text(m.seasonId))&&Number.isInteger(number(m.week))&&number(m.week)>=1&&number(m.week)<=13&&text(m.title)).map(m=>({id:text(m.id),seasonId:text(m.seasonId),week:number(m.week),title:text(m.title),description:text(m.description),rules:(Array.isArray(m.rules)?m.rules:text(m.rules).split('|')).map(text).filter(Boolean),tutorialUrl:url(m.tutorialUrl),scheduledAt:text(m.scheduledAt),status:'published',selectorPlayerId:text(m.selectorPlayerId),selectionOptions:unique(text(m.selectionOptions).split('|').map(text).filter(Boolean),x=>x.toLowerCase()),selectedGame:text(m.selectedGame),selectionDeadline:text(m.selectionDeadline),selectionStatus:text(m.selectionStatus).toLowerCase()})),m=>m.id);
     const matchIds=new Set(matches.map(m=>m.id));
-    const results=unique(raw.results.filter(r=>r&&official(r)&&published(r)&&matchIds.has(text(r.matchId))&&playerIds.has(text(r.playerId))&&Number.isInteger(number(r.placement))&&number(r.placement)>0&&Number.isFinite(number(r.points))&&number(r.points)>=0).map(r=>({matchId:text(r.matchId),playerId:text(r.playerId),placement:number(r.placement),points:number(r.points),round1:score(r.round1),round2:score(r.round2),round3:score(r.round3),gameScore:score(r.gameScore),attemptCount:score(r.attemptCount),selectorEligible:!['false','0','no'].includes(text(r.selectorEligible).toLowerCase())})),r=>JSON.stringify([r.matchId,r.playerId]));
+    const seasonOneMatchIds=new Set(matches.filter(m=>m.seasonId==='S01').map(m=>m.id));
+    // Absent players and players with explicitly zero official attempts have no verified result.
+    // A genuine raw game score of zero is still valid; existing legacy records stay unchanged.
+    const isAbsent=r=>seasonOneMatchIds.has(text(r.matchId))&&(['absent','dns','no-show','no show'].includes(text(r.attendanceStatus).toLowerCase())||score(r.attemptCount)===0);
+    const results=unique(raw.results.filter(r=>r&&official(r)&&published(r)&&!isAbsent(r)&&matchIds.has(text(r.matchId))&&playerIds.has(text(r.playerId))&&Number.isInteger(number(r.placement))&&number(r.placement)>0&&Number.isFinite(number(r.points))&&number(r.points)>=0).map(r=>({matchId:text(r.matchId),playerId:text(r.playerId),placement:number(r.placement),points:number(r.points),round1:score(r.round1),round2:score(r.round2),round3:score(r.round3),gameScore:score(r.gameScore),attemptCount:score(r.attemptCount),selectorEligible:!['false','0','no'].includes(text(r.selectorEligible).toLowerCase())})),r=>JSON.stringify([r.matchId,r.playerId]));
     const awards=unique(raw.awards.filter(a=>a&&published(a)&&text(a.id)&&playerIds.has(text(a.playerId))&&text(a.title)&&(seasonIds.has(text(a.seasonId))||text(a.seasonId)==='ANNUAL')).map(a=>({id:text(a.id),seasonId:text(a.seasonId),playerId:text(a.playerId),title:text(a.title),description:text(a.description),awardType:text(a.awardType).toLowerCase()})),a=>a.id);
     return {competition:raw.competition,seasons,players,matches,results,awards,scoring:raw.scoring||{},publication:raw.publication||{}};
   }

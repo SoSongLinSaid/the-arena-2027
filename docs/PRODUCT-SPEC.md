@@ -38,7 +38,7 @@ Not included in the public site.
 
 ## Opening challenge — S01, Week 01
 - Flappy Bird, using the designated external game at https://flappybird.io/.
-- One week of individual practice followed by an in-person competition on a date to be announced. Three official rounds.
+- One week of individual practice followed by an in-person competition on a date to be announced. Three official rounds on mobile phones only; computers and laptops are not permitted. Absent players receive zero Arena Points for the missed match and no participation credit.
 - The match scoring method, tie-breakers, venue, equipment and Arena Points allocation remain unconfirmed. Points allocation is to be planned based on participant count.
 - No countdown, live battle board or achievement system.
 - Original campaign banner is promotional artwork, not game assets; the game is linked, not cloned or embedded.

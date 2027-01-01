@@ -66,3 +66,23 @@ test('public copy and invitation present prize conditions, independent organiser
  assert.equal(template.scoring.seasonPrize.runnerUp,api.prizePolicy.runnerUp);
  assert.equal(template.scoring.seasonPrize.third,api.prizePolicy.third);
 });
+
+test('absences and explicit zero attempts receive no S01 result or completion credit; a verified zero score counts',()=>{
+ const rows=[];
+ for(let round=1;round<=6;round++)rows.push(row(round,1,1));
+ rows[5]=row(6,1,1,{attendanceStatus:'absent',points:0});
+ rows[4]=row(5,1,1,{attemptCount:0,points:0});
+ rows.push(row(1,2,2,{gameScore:0,round1:0,round2:0,round3:0,attemptCount:3}));
+ rows.push(row(1,3,3,{attendanceStatus:'absent',points:0}));
+ const data=fixture(rows),rank=api.standings(data,'S01');
+ assert.equal(rank.find(p=>p.id==='P1').points,400);
+ assert.equal(rank.find(p=>p.id==='P1').matches,4);
+ assert.equal(rank.find(p=>p.id==='P1').attendance,0);
+ assert.equal(rank.find(p=>p.id==='P2').points,90);
+ assert.equal(rank.some(p=>p.id==='P3'),false);
+ assert.equal(api.roundResults(data,'M6').length,0);
+ assert.equal(api.roundResults(data,'M5').length,0);
+ assert.equal(api.selectorCandidates(data,data.matches[0]).some(p=>p.playerId==='P3'),false);
+ assert.ok(api.openingMatch.rules.some(r=>/mobile phone only/i.test(r)));
+ assert.ok(api.openingMatch.rules.some(r=>/zero Arena Points/i.test(r)));
+});
