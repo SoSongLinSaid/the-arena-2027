@@ -1,0 +1,47 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),test=require('node:test');
+const ctx={window:{},URL,Intl,Date,Set,Map,Number,Math};vm.createContext(ctx);vm.runInContext(fs.readFileSync('arena-data.js','utf8'),ctx);const api=ctx.window.ArenaData;
+const players=Array.from({length:12},(_,i)=>({id:'P'+(i+1),displayName:'Player '+(i+1),active:true,recordType:'official'}));
+const matches=Array.from({length:6},(_,i)=>({id:'M'+(i+1),week:i+1,seasonId:'S01',title:'Game '+(i+1),status:'published',recordType:'official'}));
+const row=(i,j,placement,overrides={})=>({matchId:'M'+i,playerId:'P'+j,placement,points:1,attemptCount:3,status:'published',recordType:'official',...overrides});
+const fixture=(results,ms=matches,overrides={})=>api.normalize({datasetMode:'live',competition:{year:2027},seasons:[{id:'S01',quarter:1,status:'completed'}],players,matches:ms,results,awards:[],...overrides});
+const plain=x=>JSON.parse(JSON.stringify(x));
+test('RM500 balance, best 4 of 5 + double final and completion points, missing final, 620 cap',()=>{
+ const rows=[];
+ for(let i=1;i<=6;i++)rows.push(row(i,1,1),row(i,2,i===3?10:2));
+ for(let i=1;i<=5;i++)rows.push(row(i,3,3));
+ const data=fixture(rows),s=api.standings(data,'S01');
+ assert.equal(s[0].points,620);
+ assert.equal(s[1].points,560); // 4×90 + 180 + 20
+ assert.equal(s[2].points,320);
+ assert.equal(api.seasonSummary(data,'S01').state,'champion');
+ assert.equal(api.prizePolicy.champion+api.prizePolicy.runnerUp+api.prizePolicy.third+api.prizePolicy.roundWinner*5,500);
+ assert.equal(api.seasonSummary(fixture(rows.filter(r=>r.matchId!=='M6')),'S01').state,'pending');
+});
+test('placement ties average occupied points; lower ranks and final multiplier',()=>{
+ const d=fixture([row(1,1,1),row(1,2,1),row(1,3,3),row(1,4,11),row(6,1,9),row(6,2,9),row(6,3,11)]);
+ assert.deepEqual(plain(api.roundResults(d,'M1').map(r=>r.points)),[95,95,80,5]);
+ assert.deepEqual(plain(api.roundResults(d,'M6').map(r=>r.points)),[30,30,10]);
+ assert.equal(api.standings(d,'S01')[0].rank,1);
+ assert.equal(api.standings(d,'S01')[1].rank,1);
+});
+test('selector: require valid attempts, exclude marked ineligible, skip prior recipients, no final selector',()=>{
+ const selection={selectionOptions:'New A|New B|New C',selectionDeadline:'2027-01-15T12:00:00+08:00',selectionStatus:'selected',selectedGame:'New A'};
+ const ms=matches.map((m,i)=>i===0?{...m,...selection,selectorPlayerId:'P2'}:i===1?{...m,...selection,selectorPlayerId:'P1'}:i===5?{...m,...selection,selectorPlayerId:'P3'}:m);
+ const results=[row(1,1,1),row(1,2,2),row(1,3,3,{attemptCount:2}),row(1,4,4,{selectorEligible:false}),row(2,2,3),row(2,1,2),row(2,3,1),row(6,3,3)];
+ const d=fixture(results,ms);
+ assert.deepEqual(plain(api.selectorCandidates(d,d.matches[0]).map(r=>r.playerId)),['P2']);
+ assert.deepEqual(plain(api.battlefieldSelections(d).map(s=>s.playerId)),['P2','P1']);
+ assert.equal(api.battlefieldSelections(d).some(s=>s.round===6),false);
+ const invalid=fixture(results,ms.map((m,i)=>i===0?{...m,selectorPlayerId:'P3'}:m));
+ assert.equal(api.battlefieldSelections(invalid).some(s=>s.round===1),false);
+ const bad=fixture(results,ms.map((m,i)=>i===0?{...m,selectionOptions:'Game 1|New B|New C'}:m));
+ assert.equal(api.battlefieldSelections(bad).some(s=>s.round===1),false);
+});
+test('no public awards for removed attendance/improvement or other seasons; nonparticipant absent',()=>{
+ const d=fixture([row(1,1,1)],matches,{awards:[
+  {id:'a',seasonId:'S01',playerId:'P1',title:'Best Improvement',status:'published'},
+  {id:'b',seasonId:'S01',playerId:'P1',title:'Attendance Bonus',status:'published'},
+  {id:'c',seasonId:'S01',playerId:'P1',title:'Round Winner',status:'published'}]});
+ assert.deepEqual(plain(api.publicView(d).awards.map(a=>a.id)),['c']);
+ assert.equal(api.standings(d,'S01').length,1);
+});

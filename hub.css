@@ -1,0 +1,141 @@
+/* Season 01 public Gaming Hub — compact responsive shell */
+.hub-header{height:76px;padding:0 max(24px,calc((100vw - 1120px)/2));gap:24px}
+.hub-header .brand-logo{width:148px}
+.hub-nav{display:flex;position:static;align-items:center;gap:28px;padding:0;background:none;border:0}
+.hub-nav .nav-link{font:600 12px var(--body);letter-spacing:.06em;position:relative;padding:12px 0}
+.hub-nav .nav-link.active:after{position:absolute;bottom:2px;left:0;right:0;margin:0}
+.hub-main{width:min(1120px,calc(100% - 48px));margin:28px auto 40px}
+.hub-hero{position:relative;overflow:hidden;border:1px solid #353035;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:center;gap:28px;padding:38px 42px;background:radial-gradient(ellipse at 82% 38%,#48121b 0,transparent 62%),linear-gradient(110deg,#111217,#1b1116)}
+.hub-hero .arena-lights{opacity:.5;pointer-events:none}
+.hub-intro,.hub-prize{position:relative;z-index:1}
+.hub-kicker{font:600 12px var(--mono);letter-spacing:.1em;color:#ded8d9;margin:0 0 18px}
+.hub-kicker span{color:var(--red)}
+.hub-intro h1{font:900 clamp(54px,7.3vw,100px)/.84 var(--display);letter-spacing:-1.5px;margin:0;text-transform:uppercase}
+.hub-intro h1 em,.hub-section-heading h2 em{color:#f04450;font-style:normal}
+.hub-intro>p:last-child{font-size:14px;line-height:1.6;max-width:380px;color:#c9c7cc;margin:20px 0 0}
+.hub-prize{border-left:1px solid rgba(215,180,106,.4);padding-left:28px;display:grid;gap:8px;justify-content:center}
+.hub-prize>span{font:600 11px var(--mono);letter-spacing:.08em;color:var(--gold)}
+.hub-prize strong{font:900 clamp(84px,12vw,146px)/.84 var(--display);color:var(--gold);letter-spacing:-4px;white-space:nowrap}
+.hub-prize strong small{font-size:.37em;letter-spacing:0;margin-right:6px}
+.hub-prize p{margin:5px 0 0;font-size:13px;color:#e0d6c9}
+.hub-flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:16px;padding:18px 24px;margin:0 0 30px;border:1px solid var(--line);border-top:0;background:#111217;text-align:center}
+.hub-flow div{display:grid;gap:3px}
+.hub-flow strong{font:800 25px/1 var(--display);letter-spacing:.04em}
+.hub-flow div span{color:#b1b2b9;font-size:12px}
+.hub-arrow{color:var(--red);font-size:22px}
+.hub-section-heading{display:flex;justify-content:space-between;align-items:center;gap:15px;margin:0 0 14px}
+.hub-section-heading h2{font:800 35px/1 var(--display);margin:0}
+#home-data-status{font-size:12px;color:var(--gold);text-align:right}
+.hub-match-grid{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);gap:18px;align-items:start}
+.hub-game,.hub-timeline{border:1px solid var(--line);background:#14161b;min-width:0}
+.hub-game-art{height:clamp(220px,26vw,310px);position:relative;background:radial-gradient(ellipse at 55% 45%,#681b25,transparent 65%),#13151a}
+.hub-game-art.opening-art{background:url("assets/flappy-bird-banner.webp") center 46%/cover no-repeat}
+#match-round{position:absolute;left:14px;top:14px;background:#111217e8;color:white;padding:8px 11px;font:600 11px var(--mono);letter-spacing:.07em}
+.hub-game-info{padding:22px 26px}
+.hub-game-status{color:var(--gold);font:600 11px var(--mono);letter-spacing:.08em}
+.hub-game-info h3{font:800 47px/.96 var(--display);text-transform:uppercase;margin:8px 0 10px;overflow-wrap:anywhere}
+.hub-game-info p{color:#c2c3c9;font-size:14px;line-height:1.55;margin:0 0 20px;overflow-wrap:anywhere}
+.hub-game-facts{display:grid;grid-template-columns:1fr 1fr;gap:16px;border-top:1px solid var(--line);padding:14px 0 18px}
+.hub-game-facts>div{display:grid;gap:6px}
+.hub-game-facts span{font:10px var(--mono);color:#a7a8ae}
+.hub-game-facts strong{font-size:12px;overflow-wrap:anywhere}
+.hub-cta{width:100%;justify-content:space-between;font-size:12px;cursor:pointer}
+.hub-details summary{list-style:none}.hub-details summary::-webkit-details-marker{display:none}
+.hub-details ol{font-size:14px;line-height:1.6;padding-left:22px;color:#d2d3d8;overflow-wrap:anywhere}
+.hub-timeline{padding:20px}
+.hub-timeline h2{font:800 27px/1 var(--display);margin:0 0 18px}
+.hub-rounds{display:grid;gap:9px}
+.hub-round{width:100%;padding:13px 12px;display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:center;text-align:left;border:1px solid var(--line);background:#101116;color:#eee;cursor:pointer}
+.hub-round.current{border-color:var(--red);background:#39171d}
+.hub-round:disabled{cursor:default}
+.hub-round b{font:800 29px/1 var(--display);color:#f04450}
+.hub-round span{font-weight:700;font-size:15px;overflow-wrap:anywhere}
+.hub-round small{display:block;font-size:11px;font-weight:400;color:#bbb;line-height:1.5}
+.hub-timeline>p{color:#aeb0b8;font-size:12px;line-height:1.5;margin:18px 0 0}
+.hub-footer{padding:22px;text-align:center;border-top:1px solid var(--line);font:10px var(--mono);color:#abadb6;letter-spacing:.1em}
+.results-hero,.roster-hero{padding-top:48px!important;padding-bottom:30px!important}
+.results-hero h1,.roster-hero h1{font-size:clamp(48px,8vw,82px)!important;overflow-wrap:anywhere}
+.results-section,.roster-section{padding-top:28px!important;padding-bottom:40px!important}
+@media(max-width:700px){
+  body:has(.hub-nav){padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+  .hub-header{height:63px;justify-content:center;padding:0 20px;z-index:20}
+  .hub-header .brand-logo{width:124px}
+  .hub-nav{display:flex;position:fixed;z-index:20;top:auto;bottom:0;left:0;right:0;flex-direction:row;justify-content:center;gap:0;padding:5px 8px calc(5px + env(safe-area-inset-bottom,0px));background:#101116;border-top:1px solid #414148;min-height:60px}
+  .hub-nav .nav-link{flex:1;text-align:center;padding:16px 2px;font-size:11px;letter-spacing:.02em}
+  .hub-nav .nav-link.active:after{display:block;left:30%;right:30%;bottom:7px}
+  .hub-main{width:calc(100% - 30px);margin:15px auto 24px}
+  .hub-hero{grid-template-columns:1fr;padding:23px 20px;gap:20px}
+  .hub-kicker{font-size:10px;margin-bottom:14px}
+  .hub-intro h1{font-size:clamp(49px,13vw,76px)}
+  .hub-intro>p:last-child{font-size:13px;margin-top:13px}
+  .hub-prize{border-left:0;border-top:1px solid rgba(215,180,106,.35);padding:16px 0 0;justify-content:start;grid-template-columns:auto 1fr;gap:5px 12px;align-items:center}
+  .hub-prize>span{grid-column:2;font-size:10px;align-self:end}
+  .hub-prize strong{grid-column:1;grid-row:1/3;font-size:76px;letter-spacing:-2px}
+  .hub-prize p{grid-column:2;font-size:12px;margin:0;align-self:start}
+  .hub-flow{gap:6px;padding:14px 8px;margin-bottom:23px}
+  .hub-flow strong{font-size:22px}
+  .hub-flow div span{font-size:10px}
+  .hub-arrow{font-size:15px}
+  .hub-section-heading h2{font-size:30px}
+  .hub-match-grid{grid-template-columns:1fr;gap:13px}
+  .hub-game-art{height:clamp(180px,53vw,280px)}
+  .hub-game-info{padding:18px}
+  .hub-game-info h3{font-size:38px}
+  .hub-timeline{padding:16px}
+  .hub-timeline h2{font-size:24px}
+  .hub-footer{padding:17px}
+  .ranking-table{min-width:510px!important}
+}
+/* Keep the game CTA in the desktop first view and its own colours in the artwork. */
+.hub-hero{padding-top:30px;padding-bottom:30px}
+.hub-intro h1{font-size:clamp(54px,6.5vw,88px)}
+.hub-prize strong{font-size:clamp(84px,10vw,128px)}
+.hub-game-art.opening-art{background-image:url("assets/flight-day.webp");background-position:64% center}
+@media(min-width:1000px){
+  .hub-game{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .hub-game-art{height:auto;min-height:280px}
+  .hub-game-info{padding:20px}
+  .hub-game-info h3{font-size:40px}
+  .hub-game-facts{gap:12px}
+}
+@media(max-width:700px){
+  .hub-hero{padding-top:23px;padding-bottom:23px}
+  .hub-intro h1{font-size:clamp(49px,13vw,76px)}
+  .hub-prize strong{font-size:76px}
+  .hub-game-art.opening-art{background-position:center 46%}
+}
+
+/* Compact, responsive season rules and verified game-selection announcement. */
+.hub-rule-section{margin-top:24px;display:grid;gap:12px}
+.hub-special{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px;align-items:center;padding:24px 26px;border:1px solid #56343b;background:linear-gradient(120deg,#1c141a,#121419)}
+.hub-special .hub-kicker{margin:0 0 9px;color:#ed626d}
+.hub-special h2{font:800 clamp(28px,4vw,42px)/1 var(--display);margin:0;overflow-wrap:anywhere}
+.hub-special h2 em{font-style:normal;color:#f04450}
+.hub-special p:not(.hub-kicker){font-size:15px;line-height:1.55;color:#c4c4ca;margin:10px 0 0;max-width:55ch}
+.selector-live{min-width:0;border-left:1px solid #67414a;padding-left:20px;width:min(100%,285px)}
+.selector-label{font:600 12px var(--mono);display:block;color:var(--gold);margin-bottom:5px}
+.selector-live strong,.round-selector strong{font:800 25px/1.1 var(--display);display:block;overflow-wrap:anywhere}
+.selector-live ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:4px}
+.selector-live li{font-size:13px;background:#101116;padding:7px 10px;overflow-wrap:anywhere;border:1px solid var(--line)}
+.selector-live li.chosen{border-color:var(--gold);color:var(--gold)}
+.hub-rule-details{border:1px solid var(--line);background:#14161b}
+.hub-rule-details summary{padding:17px 23px;list-style:none;display:flex;justify-content:space-between;gap:12px;cursor:pointer;font:700 16px var(--display);letter-spacing:.06em}
+.hub-rule-details summary::-webkit-details-marker{display:none}
+.hub-rule-details summary span{color:var(--red)}
+.hub-rule-details[open] summary span{transform:rotate(45deg)}
+.rule-content{padding:0 23px 22px;max-width:78ch;font-size:15px;line-height:1.65;color:#c6c7ce}
+.rule-content h3{font:800 23px var(--display);color:#f2f2f2;margin:23px 0 6px}
+.rule-content ul{padding-left:20px}
+.rule-content li{margin-bottom:6px}
+.prize-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.prize-grid div{border:1px solid var(--line);padding:10px;display:grid;gap:3px}
+.prize-grid small{font-size:12px}
+.prize-grid strong{font:800 25px var(--display);color:var(--gold)}
+.points-scroll{overflow-x:auto}
+.points-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.points-table th,.points-table td{padding:7px 12px;border-bottom:1px solid var(--line);text-align:left}
+.points-table th{color:#eee;background:#1c1e24;font-weight:600}
+.rank-gap{display:block;color:#aeb0b8;font:10px/1.4 var(--mono);margin-top:5px;white-space:nowrap}
+.round-selector{border:1px solid #704249;background:#25191d;padding:14px;margin:16px 0}
+.round-selector p{margin:5px 0 0;color:#c6c7ce;font-size:13px}
+@media(max-width:700px){.hub-special{grid-template-columns:1fr;padding:20px}.selector-live{border-left:0;border-top:1px solid #67414a;padding:15px 0 0;width:100%}.hub-rule-details summary{padding:15px}.rule-content{padding:0 15px 16px}.prize-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hub-prize p{line-height:1.55;font-size:11px}}

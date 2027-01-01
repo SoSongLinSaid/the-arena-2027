@@ -4,9 +4,8 @@
     "year": 2027,
     "tagline": "NO MERCY. ONLY RANK.",
     "currency": "MYR",
-    "annualPrizePool": 1000,
     "prizeAllocationStatus": "confirmed",
-    "quarterPrizePool": 250
+    "quarterPrizePool": 500
   },
   "seasons": [
     {
@@ -16,7 +15,7 @@
       "startMonth": 1,
       "endMonth": 3,
       "status": "planned",
-      "prizePool": 250
+      "prizePool": 500
     },
     {
       "id": "S02",
@@ -25,7 +24,7 @@
       "startMonth": 4,
       "endMonth": 6,
       "status": "planned",
-      "prizePool": 250
+      "prizePool": null
     },
     {
       "id": "S03",
@@ -34,7 +33,7 @@
       "startMonth": 7,
       "endMonth": 9,
       "status": "planned",
-      "prizePool": 250
+      "prizePool": null
     },
     {
       "id": "S04",
@@ -43,7 +42,7 @@
       "startMonth": 10,
       "endMonth": 12,
       "status": "planned",
-      "prizePool": 250
+      "prizePool": null
     }
   ],
   "players": [],
@@ -51,9 +50,43 @@
   "results": [],
   "awards": [],
   "scoring": {
-    "status": "pending",
-    "pointsByPlacement": {},
-    "tieBreakers": []
+    "status": "confirmed",
+    "seasonId": "S01",
+    "pointsByPlacement": {
+      "1": 100,
+      "2": 90,
+      "3": 80,
+      "4": 70,
+      "5": 60,
+      "6": 50,
+      "7": 40,
+      "8": 30,
+      "9": 20,
+      "10": 10
+    },
+    "participationPointsAfter10": 5,
+    "regularRounds": 5,
+    "countBestRegular": 4,
+    "finalMultiplier": 2,
+    "attendancePoints": 20,
+    "tieBreakers": [
+      "First-place finishes",
+      "Second-place finishes",
+      "Third-place finishes",
+      "Tie-break challenge"
+    ],
+    "seasonPrize": {
+      "champion": 250,
+      "runnerUp": 100,
+      "third": 50,
+      "regularRoundWinner": 20
+    },
+    "selector": {
+      "options": 3,
+      "minOfficialAttempts": 3,
+      "maxPrivilegesPerPlayer": 1,
+      "hours": 24
+    }
   },
   "publication": {
     "lastUpdated": null,

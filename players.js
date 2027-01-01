@@ -3,11 +3,11 @@ async function renderRoster() {
   const count=document.querySelector('#player-count');
   const notice=document.querySelector('#demo-notice');
   try {
-    const data=await ArenaData.load();
+    const data=ArenaData.publicView(await ArenaData.load());
     const players=data.players;
     notice.hidden=true;
     count.textContent=ArenaData.weekLabel(players.length)+' LISTED';
-    if(!players.length){grid.innerHTML='<div class="roster-empty">No competitors have been published yet.</div>';return;}
+    if(!players.length)return;
     grid.innerHTML=players.map((player,index)=>{
       const initials=player.displayName.split(/\s+/).map(part=>part[0]||'').slice(0,2).join('').toUpperCase();
       const s=ArenaData.safe;
@@ -21,3 +21,4 @@ async function renderRoster() {
   }
 }
 renderRoster();
+

@@ -7,8 +7,8 @@ Keep competition facts separate from page layout. The first prototype uses `data
 
 | Collection | Purpose | Required fields |
 |---|---|---|
-| competition | Event metadata and annual prize pool | name, year, tagline, currency, annualPrizePool |
-| seasons | Four quarterly seasons | id, quarter, label, startMonth, endMonth, status |
+| competition | Event metadata and current season prize pool | name, year, tagline, currency, quarterPrizePool |
+| seasons | Independent season records | id, quarter, label, startMonth, endMonth, status |
 | players | Approved public competitor profiles | id, displayName, department, active |
 | matches | Announced challenge information (legacy week is a sort slot) | id, seasonId, week, title, description, rules, tutorialUrl, scheduledAt, status |
 | results | Verified match results | matchId, playerId, placement, points, status |
@@ -27,7 +27,7 @@ Keep competition facts separate from page layout. The first prototype uses `data
 - Keep scoring rules configurable until the organiser confirms them.
 - Never put Google service-account credentials, private API keys, or write tokens in browser code.
 - If Google Sheets is used, publish through a read-only endpoint or a server-side integration. Do not expose an editable sheet or privileged credentials.
-- The owner has confirmed RM250 for each of the four season champions (RM1,000 total). The public 2027 policy is in `ArenaData.prizePolicy`; the JSON template has confirmed values. Existing Sheet prize metadata is retained for compatibility and is not used to override the confirmed policy. No Sheet schema migration is required.
+- The confirmed S01 policy is RM500 total and defined in `ArenaData.prizePolicy`. Legacy Sheet fields are retained for compatibility and never override S01 policy. Add optional selector fields using the existing read-only match and result tabs; see [Season 01 Rules](SEASON-01-RULES.md).
 
 ## Player field definitions
 
@@ -42,12 +42,12 @@ Keep competition facts separate from page layout. The first prototype uses `data
 
 The current eight-player roster is fictional sample data. Replace it with the organiser-approved list before official publication. A ready-to-fill CSV is available at `data/player-roster-template.csv`.
 
-## Opening challenge and Hall of Fame
+## Opening challenge
 
-The owner-confirmed opening announcement is defined in `arena-data.js` separately from the live results feed. The display-only announcement never validates results. The published Sheet remains authoritative for dates, official placements, and Arena Points. Use match ID `S01-E01` for the Flappy Bird opening challenge unless a correct row already exists. Optional public result fields `round1`, `round2`, `round3` and `gameScore` are non-negative integers; they do not change Arena Points or the existing ranking calculation. The Hall of Fame groups by published match and shows no more than five official finishers ordered by placement, with matches ordered by season and week.
+The owner-confirmed opening announcement is defined in `arena-data.js` separately from the live results feed. The display-only announcement never validates results. The published Sheet remains authoritative for dates, official placements, and Arena Points. Use match ID `S01-E01` for the Flappy Bird opening challenge unless a correct row already exists. Optional public result fields `round1`, `round2`, `round3` and `gameScore` are non-negative integers; they do not change Arena Points or the existing ranking calculation. Hall of Fame is not shown publicly.
 
 ## Current state
-The initial JSON file contains the confirmed event metadata and four planned season labels. Players, matches, results, awards, and scoring values are intentionally empty or pending.
+The template contains the confirmed Season 01 rules and empty players, matches, results and awards. Other season labels remain internal.
 
 ## Next integration step
-Confirm per-game scoring, tie-break rules, player display policy, and who may publish results. Then connect the approved source and validate the data before enabling live rankings.
+Confirm individual game score aggregation, player display policy, and dates. S01 placement points and tie-break rules are confirmed. Then connect the approved source and validate the data before enabling live rankings.
