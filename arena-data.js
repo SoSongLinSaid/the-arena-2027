@@ -91,6 +91,19 @@
       hallOfFame:hallOfFame(data).length>0
     };
   }
+  // Public Gaming Hub is intentionally pinned to the organiser-announced season.
+  const publicSeasonId='S01';
+  function publicView(data){
+    const matches=data.matches.filter(m=>m.seasonId===publicSeasonId);
+    const ids=new Set(matches.map(m=>m.id));
+    return {...data,seasons:data.seasons.filter(s=>s.id===publicSeasonId),matches,
+      results:data.results.filter(r=>ids.has(r.matchId)),
+      awards:data.awards.filter(a=>a.seasonId===publicSeasonId)};
+  }
+  function publicAvailability(data){
+    const view=publicView(data);
+    return {competitors:view.players.length>0,rankings:view.results.length>0,hallOfFame:false};
+  }
   function matchDate(value){
     const date=value?new Date(value):null;
     if(!date||isNaN(date))return 'TO BE ANNOUNCED';
@@ -123,5 +136,6 @@
     });
     return pending;
   }
-  window.ArenaData={load,normalize,standings,currentSeason,safe,weekLabel,url,openingMatch,isOpening,announcedMatches,hallOfFame,matchDate,pageAvailability,prizePolicy,quarterMonths,seasonMatches,seasonSummary,defaultRankingSeason};
+  window.ArenaData={publicSeasonId,publicView,publicAvailability,load,normalize,standings,currentSeason,safe,weekLabel,url,openingMatch,isOpening,announcedMatches,hallOfFame,matchDate,pageAvailability,prizePolicy,quarterMonths,seasonMatches,seasonSummary,defaultRankingSeason};
 })();
+

@@ -41,40 +41,29 @@ assert.deepEqual(visible(api.normalize({...fixture,results:[{...fixture.results[
 assert.deepEqual(visible(api.normalize({...fixture,results:[{...fixture.results[0],points:0}]})),allVisible);
 assert.deepEqual(visible(data),allVisible);
 
-// All pages must start with their data-dependent links and header menu hidden.
-for(const file of ['index.html','players.html','results.html','hall-of-fame.html','flappy-bird.html']){
+// All public pages show Home immediately and reveal data-dependent links only from live S01 data.
+for(const file of ['index.html','players.html','results.html','flappy-bird.html']){
   const html=fs.readFileSync(file,'utf8');
-  for(const [href,key] of [['results.html','rankings'],['players.html','competitors'],['hall-of-fame.html','hallOfFame']]){
-    const links=[...html.matchAll(new RegExp('<a\\b[^>]*href="'+href+'"[^>]*>','g'))].map(m=>m[0]);
-    assert.ok(links.length,file+' missing '+href);
-    for(const link of links){assert.ok(link.includes('data-requires-page="'+key+'"'),file+' missing condition');assert.match(link,/\bhidden\b/);}
-  }
-  assert.match(html,/<nav hidden id="main-nav"/);
-  assert.match(html,/<button hidden class="menu-toggle"/);
+  assert.match(html,/href="index.html"[^>]*>HOME/);
+  assert.match(html,/href="results.html" data-requires-page="rankings" hidden/);
+  assert.match(html,/href="players.html" data-requires-page="competitors" hidden/);
+  assert.doesNotMatch(html,/hall-of-fame\.html|HALL OF FAME|Q2 ·|Q3 ·|Q4 ·|RM1,000|FOUR SEASONS/i);
 }
-assert.match(fs.readFileSync('index.html','utf8'),/id="leaderboard" data-home-rankings hidden/);
-console.log('PASS: automatic visibility for zero scores, draft/sample data, and initially hidden navigation');
-
-
-// Exercise the shared UI logic with a minimal DOM, including mobile menu and direct links.
-const visibilityLinks=['rankings','competitors','hallOfFame','rankings'].map(key=>({dataset:{requiresPage:key},hidden:true,addEventListener(){}}));
-const nav={hidden:true,querySelectorAll:()=>visibilityLinks.slice(0,3),querySelector:()=>visibilityLinks.slice(0,3).find(link=>!link.hidden),classList:{remove(){}}};
-const toggle={hidden:true,addEventListener(){},setAttribute(name,value){this[name]=value;}};
+assert.equal(fs.existsSync('hall-of-fame.html'),false);
+const visibilityLinks=['rankings','competitors'].map(key=>({dataset:{requiresPage:key},hidden:true}));
 const body={dataset:{}};const redirects=[];
-const uiContext={ArenaData:{pageAvailability:api.pageAvailability,load:()=>new Promise(()=>{})},window:{location:{replace:path=>redirects.push(path)}},document:{body,querySelector:selector=>selector==='.menu-toggle'?toggle:selector==='#main-nav'?nav:null,querySelectorAll:selector=>selector==='[data-requires-page]'?visibilityLinks:[]}};
+const uiContext={ArenaData:{...api,load:()=>new Promise(()=>{})},window:{location:{replace:path=>redirects.push(path)}},document:{body,querySelector:()=>null,querySelectorAll:()=>visibilityLinks}};
 vm.createContext(uiContext);vm.runInContext(fs.readFileSync('app.js','utf8'),uiContext);
 const update=uiContext.updatePageVisibility;
 assert.equal(update(api.normalize({...fixture,players:[],results:[]})),true);
-assert.equal(nav.hidden,true);assert.equal(toggle.hidden,true);assert.ok(visibilityLinks.every(link=>link.hidden));
-assert.equal(update(api.normalize({...fixture,results:[]})),true);
-assert.equal(nav.hidden,false);assert.equal(toggle.hidden,false);
-assert.deepEqual(visibilityLinks.map(link=>link.hidden),[true,false,true,true]);
+assert.ok(visibilityLinks.every(link=>link.hidden));
+assert.equal(update(api.normalize({...fixture,results:[fixture.results[2]]})),true);
+assert.deepEqual(visibilityLinks.map(link=>link.hidden),[true,false]);
 assert.equal(update(data),true);assert.ok(visibilityLinks.every(link=>!link.hidden));
-body.dataset.arenaPage='hallOfFame';
-assert.equal(update(api.normalize({...fixture,results:[]})),false);assert.deepEqual(redirects,['index.html']);
-assert.equal(update(data),true);assert.deepEqual(redirects,['index.html']);
-console.log('PASS: shared UI logic, mobile menu visibility, cross-page links, and confirmed-empty redirect');
-
+body.dataset.arenaPage='rankings';
+assert.equal(update(api.normalize({...fixture,results:[fixture.results[2]]})),false);assert.deepEqual(redirects,['index.html']);
+assert.equal(update(data),true);
+console.log('PASS: S01 navigation and confirmed-empty redirect');
 // Independent quarterly championship, flexible schedule and prize policy.
 assert.equal(api.prizePolicy.quarterPrize,250);
 assert.equal(api.prizePolicy.quarterPrize*api.prizePolicy.seasons,api.prizePolicy.total);
@@ -106,10 +95,9 @@ assert.equal(api.seasonMatches(api.normalize({...fixture,matches:[],results:[]})
 const html=fs.readFileSync('index.html','utf8');
 const rankHtml=fs.readFileSync('results.html','utf8');
 const rankJs=fs.readFileSync('results.js','utf8');
-assert.match(html,/id="about"/);
-assert.match(html,/RM1,000/);
-assert.equal((html.match(/<strong>RM250<\/strong>/g)||[]).length,5);
-assert.doesNotMatch(html,/Fifty-two battles|13 MATCHES PLANNED|APPROX. ANNUAL PLAN/);
-assert.doesNotMatch(rankHtml+rankJs,/ANNUAL OVERALL|13 WEEKLY MATCHES/);
+assert.match(html,/SEASON 01/);
+assert.match(html,/<small>RM<\/small>250/);
+assert.doesNotMatch(html+rankHtml,/RM1,000|Q2|Q3|Q4|FOUR SEASONS|season-filter/i);
 assert.match(rankHtml,/id="season-prize">RM250/);
 console.log('PASS: confirmed quarterly prize, independent season totals, tie/completion rules and flexible actual challenge lists');
+
