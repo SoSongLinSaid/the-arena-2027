@@ -37,7 +37,7 @@ Do not copy the fictional demo names or demo scores into the live sheet as offic
 3. Replace the starter code with the contents of `apps-script/Code.gs`.
 4. Save the project.
 
-The script is bound to the spreadsheet and reads its tabs. It exposes only a GET endpoint and filters draft matches, results, and awards.
+The script is bound to the spreadsheet and exposes only a GET endpoint. It publishes Season 01 only, allows only approved fields, preserves the registration responder URL, and filters drafts, other-season records and unpublished or inactive related records. Private Sheet data is not changed.
 
 ## 3. Deploy the read-only endpoint
 
@@ -50,11 +50,15 @@ The script is bound to the spreadsheet and reads its tabs. It exposes only a GET
 
 The public endpoint is read-only, but anyone who can access it can read the published response. The script supports JSONP using a simple callback name in the `prefix` query parameter so a browser can load the response without relying on cross-origin fetch. JSONP executes returned JavaScript, so use it only for non-sensitive, public-approved data. Only put public-approved information in the published dataset.
 
+For an existing live installation, save the revised `Code.gs` without modifying `Registration.gs`, then choose **Deploy → Manage deployments**, edit the existing web app, select **New version**, and deploy. Keep the existing `/exec` URL and access configuration; a GitHub commit alone does not update Apps Script.
+
 ## 4. Test the endpoint
 
 Open the `/exec` URL in a browser. It should return JSON containing competition, seasons, active players, published matches, published results, awards, scoring, and publication metadata.
 
 Check that:
+- Only Season 01 is present; no annual prize or future season data is returned.
+- The existing `competition.registrationUrl`, if configured, is unchanged.
 - Draft matches are absent.
 - Results belonging to unpublished matches are absent.
 - Inactive players are absent from the public roster.
