@@ -4,7 +4,7 @@
 
 Edit the private workbook **THE ARENA 2027 — Competition Data** in Google Drive → ChatGPT. Do not share the workbook or add confidential data. The public Apps Script endpoint is read-only; the website reads it whenever a page is opened or refreshed. No GitHub edits or redeployment are required for ordinary data updates.
 
-All public records must be approved for public viewing. The published URL is not restricted to the company network. The currently deployed script reads all non-empty column headers in its seven tabs, so **never add confidential columns (or private notes) to these tabs**. Keep any private mapping in a separate private workbook.
+All public records must be approved for public viewing. The published URL is not restricted to the company network. The Season 01 API source uses a fixed season filter and an explicit public-field allowlist. After saving the revised `Code.gs` and updating the existing Apps Script web app deployment to a new version, the live endpoint no longer exports future seasons, legacy annual prizes or arbitrary sheet columns. Keep any private mapping in a separate private workbook. The approved registration responder URL remains public.
 
 ## Which tab to edit
 
